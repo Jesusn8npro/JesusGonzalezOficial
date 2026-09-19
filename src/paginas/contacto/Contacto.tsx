@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { CalendarDays, MapPin, MessageSquareText, Clock } from 'lucide-react';
 import Revelar from '../../componentes/ui/Revelar';
 import BotonWhatsapp from '../../componentes/ui/BotonWhatsapp';
+import CampoTrampa, { useAntiBot } from '../../componentes/ui/CampoTrampa';
 import { config } from '../../utilidades/configuracion';
 import { enviarLead } from '../../utilidades/leads';
 
@@ -14,6 +15,7 @@ interface ContactoProps {
 
 const Contacto: React.FC<ContactoProps> = () => {
     const router = useRouter();
+    const senalesAntiBot = useAntiBot();
     const [formData, setFormData] = useState({
         nombre: '',
         telefono: '',
@@ -30,8 +32,9 @@ const Contacto: React.FC<ContactoProps> = () => {
         }
     };
 
-    const handleSubmit = async (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        const antiBot = senalesAntiBot(e.currentTarget);
 
         const numeroSanitizado = formData.telefono.replace(/\D/g, '');
         const numeroCompleto = `+57${numeroSanitizado}`;
@@ -55,7 +58,7 @@ const Contacto: React.FC<ContactoProps> = () => {
             ciudadEvento: formData.ciudad,
             mensaje: formData.mensaje,
             origen: 'formulario_contacto',
-        });
+        }, antiBot);
 
         // Abrimos WhatsApp (vía rápida) y, en paralelo, llevamos al usuario
         // a /gracias como confirmación clara dentro del sitio.
@@ -128,6 +131,7 @@ const Contacto: React.FC<ContactoProps> = () => {
                         </div>
 
                         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                            <CampoTrampa />
                             <div>
                                 <label htmlFor="nombre" className={claseLabel}>
                                     Nombre completo

@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { abrirWhatsApp } from '../../utilidades/whatsapp';
 import { enviarLead } from '../../utilidades/leads';
+import CampoTrampa, { useAntiBot } from './CampoTrampa';
 
 const EVENTOS = [
   'Boda',
@@ -38,12 +39,14 @@ const CotizadorRapido: React.FC<Props> = ({
     fecha: '',
   });
   const [enviando, setEnviando] = useState(false);
+  const senalesAntiBot = useAntiBot();
 
   const set = (k: keyof typeof datos, v: string) =>
     setDatos((d) => ({ ...d, [k]: v }));
 
-  const onSubmit = async (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const antiBot = senalesAntiBot(e.currentTarget);
     setEnviando(true);
 
     const fechaTxt = datos.fecha
@@ -67,7 +70,7 @@ const CotizadorRapido: React.FC<Props> = ({
       fechaEvento: datos.fecha,
       mensaje,
       origen: 'cotizador_rapido',
-    });
+    }, antiBot);
 
     abrirWhatsApp(mensaje, evento);
     setEnviando(false);
@@ -81,6 +84,7 @@ const CotizadorRapido: React.FC<Props> = ({
       onSubmit={onSubmit}
       className={`rounded-[var(--radius-tarjeta)] border border-[color:var(--linea)] bg-[color:var(--color-tinta-2)] p-6 shadow-[var(--shadow-suave)] sm:p-8 ${className}`}
     >
+      <CampoTrampa />
       <p className="kicker mb-2">Respuesta personal por WhatsApp</p>
       <h3 className="mb-5 font-display text-2xl font-semibold text-hueso sm:text-[1.7rem]">
         {titulo}
