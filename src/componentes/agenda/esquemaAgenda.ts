@@ -1,5 +1,5 @@
 // Constructores JSON-LD (schema.org) para la agenda pública.
-// Solo lectura sobre configuracion.ts; valores reales, sin input de usuario.
+// Título y ciudad vienen de la tabla eventos (Supabase): JsonLd los escapa.
 import { config } from '../../utilidades/configuracion';
 import type { Evento } from '../../contenido/agenda';
 
