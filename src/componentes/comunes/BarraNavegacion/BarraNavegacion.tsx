@@ -49,7 +49,7 @@ const Marca: React.FC<{ compacto?: boolean }> = ({ compacto = false }) => (
             alt="Jesús González"
             width={compacto ? 40 : 44}
             height={compacto ? 40 : 44}
-            priority={!compacto}
+            loading={compacto ? 'lazy' : 'eager'}
             className={`${
                 compacto ? 'h-10 w-10' : 'h-11 w-11'
             } rounded-full object-cover ring-1 ring-[color:var(--linea-fuerte)] transition-transform duration-500 ease-[var(--ease-salida)] group-hover:scale-105`}

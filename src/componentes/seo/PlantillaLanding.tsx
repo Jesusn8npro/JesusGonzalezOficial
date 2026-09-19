@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import BotonWhatsapp from '../ui/BotonWhatsapp';
 import Revelar from '../ui/Revelar';
 import {
@@ -41,12 +42,15 @@ const PlantillaLanding: React.FC<Props> = ({
     <article className="bg-tinta text-hueso">
       {/* HERO */}
       <header className="grano relative overflow-hidden border-b border-[color:var(--linea)] px-5 py-24 md:px-10 md:py-32">
-        <img
+        {/* Imagen del LCP: WebP al ancho de la pantalla, no el JPG original */}
+        <Image
           src={cont.imagen}
           alt={`Jesús González, ${s.etiqueta.toLowerCase()} en ${c.nombre}`}
-          width={1280}
-          height={720}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25"
+          fill
+          priority
+          fetchPriority="high"
+          sizes="100vw"
+          className="pointer-events-none object-cover opacity-25"
         />
         <div
           aria-hidden="true"

@@ -99,8 +99,7 @@ const Hero: React.FC = () => {
                                 src="/Imagenes/Foto de perfil para JESUS GONZALEZ.jpg"
                                 alt="Jesús González, acordeonista vallenato profesional"
                                 width={620}
-                                height={760}
-                                priority
+                                height={620}
                                 sizes="(min-width: 1024px) 46vw, (min-width: 640px) 28rem, 100vw"
                                 className="block h-full w-full object-cover"
                             />

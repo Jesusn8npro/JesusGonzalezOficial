@@ -9,9 +9,8 @@ interface Props {
 }
 
 /**
- * Galería de fotos en alta resolución. Imágenes locales, lazy (el hero
- * ya tiene priority), sin CLS gracias a width/height fijos en un grid
- * masonry-light. Server component.
+ * Galería de fotos en alta resolución. Imágenes locales, lazy, sin CLS
+ * gracias a width/height fijos en un grid masonry-light. Server component.
  */
 const GaleriaPress: React.FC<Props> = ({ datos }) => (
   <SeccionPress

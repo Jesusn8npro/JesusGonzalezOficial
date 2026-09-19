@@ -23,6 +23,7 @@ const Inicio: React.FC = () => {
                         alt=""
                         fill
                         priority
+                        fetchPriority="high"
                         sizes="100vw"
                         className="fondo-hero-foto object-cover object-[70%_20%] opacity-[0.16] saturate-[0.85]"
                     />
@@ -146,7 +147,6 @@ const Inicio: React.FC = () => {
                                     alt="Jesús González tocando el acordeón en concierto"
                                     width={1000}
                                     height={1000}
-                                    priority
                                     sizes="(min-width: 1024px) 45vw, (min-width: 640px) 28rem, 100vw"
                                     className="aspect-square w-full object-cover"
                                 />

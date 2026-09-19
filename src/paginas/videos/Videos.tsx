@@ -96,6 +96,7 @@ const Videos: React.FC = () => {
                     aria-hidden="true"
                     fill
                     priority
+                    fetchPriority="high"
                     sizes="100vw"
                     className="absolute inset-0 -z-10 h-full w-full object-cover opacity-20"
                 />

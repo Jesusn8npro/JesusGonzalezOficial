@@ -8,8 +8,8 @@ interface Props {
 }
 
 /**
- * Hero del EPK: nombre grande, rol de "otro nivel", foto hi-res con
- * prioridad de carga y métricas de credibilidad. Server component.
+ * Hero del EPK: nombre grande, rol de "otro nivel", foto hi-res y
+ * métricas de credibilidad. Server component.
  */
 const HeroPress: React.FC<Props> = ({ datos }) => (
   <section className="grano relative isolate overflow-hidden bg-tinta px-5 pb-20 pt-16 md:px-10 md:pb-28 md:pt-24">
@@ -77,8 +77,7 @@ const HeroPress: React.FC<Props> = ({ datos }) => (
               src={datos.fotoHero.src}
               alt={datos.fotoHero.alt}
               width={760}
-              height={900}
-              priority
+              height={760}
               sizes="(min-width: 1024px) 46vw, (min-width: 640px) 28rem, 100vw"
               className="block h-full w-full object-cover"
             />

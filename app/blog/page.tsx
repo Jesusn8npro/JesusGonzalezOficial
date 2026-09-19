@@ -87,7 +87,7 @@ export default async function BlogPage() {
             <div className="space-y-8">
               {ARTICULOS.map((a, i) => (
                 <Revelar key={a.slug} retardo={i === 0 ? 0 : 0.05}>
-                  <TarjetaArticulo articulo={a} prioridad={i === 0} />
+                  <TarjetaArticulo articulo={a} />
                 </Revelar>
               ))}
             </div>

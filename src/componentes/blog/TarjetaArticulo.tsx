@@ -7,11 +7,10 @@ import { fechaLarga } from './formato';
 
 interface Props {
   articulo: Articulo;
-  prioridad?: boolean;
 }
 
 /** Tarjeta de artículo para el feed del listado. */
-const TarjetaArticulo: React.FC<Props> = ({ articulo: a, prioridad = false }) => {
+const TarjetaArticulo: React.FC<Props> = ({ articulo: a }) => {
   const min = tiempoLectura(a.cuerpo);
   return (
     <article className="group overflow-hidden rounded-[var(--radius-grande)] border border-[color:var(--linea)] bg-tinta-2 transition-colors duration-300 hover:border-[color:var(--linea-fuerte)]">
@@ -21,8 +20,7 @@ const TarjetaArticulo: React.FC<Props> = ({ articulo: a, prioridad = false }) =>
             src={a.portada}
             alt={a.portadaAlt}
             fill
-            priority={prioridad}
-            loading={prioridad ? undefined : 'lazy'}
+            loading="lazy"
             sizes="(max-width: 768px) 100vw, (max-width: 1100px) 60vw, 640px"
             className="object-cover transition-transform duration-700 ease-[var(--ease-salida)] group-hover:scale-[1.04]"
           />

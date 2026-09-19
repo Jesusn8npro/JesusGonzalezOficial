@@ -173,7 +173,7 @@ const Perfil: React.FC = () => (
                 alt="Jesús González, maestro del acordeón vallenato"
                 width={132}
                 height={132}
-                priority
+                loading="eager"
                 className="relative h-[132px] w-[132px] rounded-full object-cover ring-4 ring-[color:var(--color-tinta)]"
             />
         </div>

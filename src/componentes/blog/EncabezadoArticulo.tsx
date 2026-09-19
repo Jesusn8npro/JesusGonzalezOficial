@@ -55,6 +55,7 @@ const EncabezadoArticulo: React.FC<Props> = ({ articulo: a }) => {
             alt={a.portadaAlt}
             fill
             priority
+            fetchPriority="high"
             sizes="(max-width: 1100px) 100vw, 860px"
             className="object-cover"
           />
