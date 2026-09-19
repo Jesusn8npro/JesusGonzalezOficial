@@ -24,9 +24,7 @@ export function eventosSchema(eventos: Evento[]): Record<string, unknown>[] {
         'https://schema.org/OfflineEventAttendanceMode',
       image: IMG,
       url: `${URL}/agenda`,
-      description:
-        e.notas ??
-        `Presentación en vivo de Jesús González, acordeonista vallenato, en ${e.ciudad}.`,
+      description: `Presentación en vivo de Jesús González, acordeonista vallenato, en ${e.ciudad}.`,
       location: {
         '@type': 'Place',
         name: e.ciudad,

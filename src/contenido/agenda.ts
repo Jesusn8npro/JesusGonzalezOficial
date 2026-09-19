@@ -19,9 +19,6 @@ export interface Evento {
   /** ISO date (YYYY-MM-DD). */
   fecha: string;
   estado: EstadoEvento;
-  notas: string | null;
-  creado_at: string | null;
-  updated_at: string | null;
 }
 
 /** Fecha de hoy en formato YYYY-MM-DD (zona del servidor). */
@@ -32,6 +29,8 @@ function hoyISO(): string {
 /**
  * Próximos eventos públicos: solo 'confirmado'/'tentativo' y fecha >= hoy,
  * ordenados por fecha ascendente. Ante cualquier problema => [] (sin crash).
+ * Sin `notas`: son detalles internos y, con la migración 0002, anon ya no
+ * puede leer esa columna (pedirla haría fallar la consulta entera).
  */
 export async function proximosEventos(): Promise<Evento[]> {
   if (!supabaseConfigurado) return [];
@@ -41,7 +40,7 @@ export async function proximosEventos(): Promise<Evento[]> {
     });
     const { data, error } = await sb
       .from('eventos')
-      .select('id, titulo, ciudad, fecha, estado, notas, creado_at, updated_at')
+      .select('id, titulo, ciudad, fecha, estado')
       .in('estado', ['confirmado', 'tentativo'])
       .gte('fecha', hoyISO())
       .order('fecha', { ascending: true });

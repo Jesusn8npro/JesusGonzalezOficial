@@ -76,11 +76,6 @@ const ListaEventos: React.FC<Props> = ({ eventos }) => (
               <p className="mt-1 text-[0.95rem] text-hueso-tenue">
                 {ev.ciudad} · <span className="capitalize">{f.completa}</span>
               </p>
-              {ev.notas && (
-                <p className="mt-2 text-[0.9rem] leading-relaxed text-hueso-tenue/90">
-                  {ev.notas}
-                </p>
-              )}
             </div>
 
             {/* CTA por evento */}
