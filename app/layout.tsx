@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import Script from 'next/script';
 import { Fraunces, Poppins } from 'next/font/google';
 import './globals.css';
 
@@ -21,7 +20,7 @@ const fuenteSans = Poppins({
 import BarraNavegacion from '../src/componentes/comunes/BarraNavegacion/BarraNavegacion';
 import PieDePagina from '../src/componentes/comunes/PieDePagina/PieDePagina';
 import BotonWhatsappFlotante from '../src/componentes/contrataciones/BotonWhatsappFlotante';
-import InicializadorEtiquetas from './InicializadorEtiquetas';
+import ScriptsMedicion from './ScriptsMedicion';
 import JsonLd from '../src/componentes/seo/JsonLd';
 import {
   musicGroupSchema,
@@ -119,53 +118,12 @@ export default function RootLayout({
               "(function(){try{var k='tema',t=localStorage.getItem(k);if(t!=='claro'&&t!=='oscuro'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'claro':'oscuro';}document.documentElement.dataset.tema=t;}catch(e){document.documentElement.dataset.tema='oscuro';}})();",
           }}
         />
-        {/* Google tag (gtag.js) */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-HX4CNELDGR"
-          strategy="afterInteractive"
-        />
-        <Script id="gtag-init" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag() { dataLayer.push(arguments); }
-            gtag('js', new Date());
-
-            gtag('config', 'G-HX4CNELDGR');
-          `}
-        </Script>
-        <Script id="gtag-conversion" strategy="afterInteractive">
-          {`
-            function gtag_report_conversion(url) {
-              var callback = function () {
-                if (typeof (url) != 'undefined') {
-                  window.location = url;
-                }
-              };
-              gtag('event', 'conversion', {
-                'send_to': 'AW-17235584981/BRKXCPmspcobENXPyJpA',
-                'value': 30000.0,
-                'currency': 'COP',
-                'event_callback': callback
-              });
-              return false;
-            }
-          `}
-        </Script>
-        {/* Microsoft Clarity */}
-        <Script id="ms-clarity" strategy="afterInteractive">
-          {`
-            (function (c, l, a, r, i, t, y) {
-              c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
-              t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-              y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-            })(window, document, "clarity", "script", "upoa7lbpdr");
-          `}
-        </Script>
       </head>
       <body>
         <JsonLd id="ld-musicgroup" data={musicGroupSchema()} />
         <JsonLd id="ld-business" data={localBusinessSchema()} />
-        <InicializadorEtiquetas />
+        {/* GA4, Google Ads, Clarity y etiquetas: solo fuera de /admin */}
+        <ScriptsMedicion />
         <div className="app-container">
           <BarraNavegacion />
           <main>{children}</main>
