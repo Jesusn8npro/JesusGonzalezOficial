@@ -80,7 +80,13 @@ export async function categoriasBlog(): Promise<Categoria[]> {
     .sort((a, b) => b.cantidad - a.cantidad);
 }
 
-/** Slugs garantizados para generateStaticParams (build-time). */
-export function slugsEstaticos(): { slug: string }[] {
-  return ESTATICOS.map((a) => ({ slug: a.slug }));
+/**
+ * Slugs para generateStaticParams (build): los estáticos + los publicados en
+ * Supabase en ese momento. Con dynamicParams = false son los únicos que
+ * existen; cualquier otro da 404 sin renderizar nada.
+ */
+export async function slugsPublicados(): Promise<{ slug: string }[]> {
+  const deBd = (await desdeSupabase()) ?? [];
+  const slugs = new Set([...ESTATICOS, ...deBd].map((a) => a.slug));
+  return [...slugs].map((slug) => ({ slug }));
 }

@@ -4,7 +4,7 @@ import JsonLd from '../../../src/componentes/seo/JsonLd';
 import {
   obtenerArticulo,
   articulosRelacionados,
-  slugsEstaticos,
+  slugsPublicados,
 } from '../../../src/contenido/blog/fuente';
 import BarraProgreso from '../../../src/componentes/blog/BarraProgreso';
 import EncabezadoArticulo from '../../../src/componentes/blog/EncabezadoArticulo';
@@ -18,13 +18,16 @@ import {
   breadcrumbBlogSchema,
 } from '../../../src/componentes/blog/esquemasBlog';
 
-// Prerender de los slugs estáticos garantizados; ISR para los nuevos
-// que se publiquen desde el admin (Supabase) sin redeploy.
-export const dynamicParams = true;
+// Solo existen los slugs conocidos al construir (estáticos + publicados en
+// Supabase): una URL inventada da 404 sin renderizar ni dejar una página
+// nueva en la caché ISR por cada slug. Los artículos nacen en el código y se
+// sincronizan desde el admin, así que el deploy que los trae ya los incluye;
+// editar, publicar y despublicar sigue refrescando por ISR (600 s).
+export const dynamicParams = false;
 export const revalidate = 600;
 
 export function generateStaticParams() {
-  return slugsEstaticos();
+  return slugsPublicados();
 }
 
 interface Params {
