@@ -2,8 +2,11 @@ import type { Metadata, Viewport } from 'next';
 import { Fraunces, Poppins } from 'next/font/google';
 import './globals.css';
 
+// `subsets` solo decide qué se PRECARGA: latin cubre todo el español
+// (á, ñ, ¿, ¡, «», rayas). latin-ext se sigue bajando solo si una página
+// usa esos caracteres; precargarlo eran 6 archivos (~96 KB) sin usar.
 const fuenteDisplay = Fraunces({
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   weight: ['400', '500', '600', '700', '900'],
   style: ['normal', 'italic'],
   variable: '--fuente-display',
@@ -11,7 +14,7 @@ const fuenteDisplay = Fraunces({
 });
 
 const fuenteSans = Poppins({
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--fuente-sans',
   display: 'swap',
