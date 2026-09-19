@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { crearClienteServidor } from '../../src/utilidades/supabase/servidor';
 import { supabaseConfigurado, ADMIN_EMAIL } from '../../src/utilidades/supabase/config';
+import { esCorreoAdmin } from '../../src/utilidades/supabase/admin';
 import BotonSalir from './BotonSalir';
 
 export const metadata: Metadata = {
@@ -59,7 +60,17 @@ export default async function AdminLayout({
   // Sin sesión → es la pantalla de login (el middleware ya protege el resto).
   if (!user) return <>{children}</>;
 
-  if (ADMIN_EMAIL && user.email !== ADMIN_EMAIL) {
+  // Falla cerrado: sin ADMIN_EMAIL no entra nadie, ni con sesión válida.
+  if (!ADMIN_EMAIL.trim()) {
+    return (
+      <Aviso
+        titulo="Panel no disponible"
+        texto="Falta la variable de entorno ADMIN_EMAIL con el correo del admin. Configúrala en EasyPanel y vuelve a desplegar."
+      />
+    );
+  }
+
+  if (!esCorreoAdmin(user.email)) {
     return (
       <div className="flex min-h-[70vh] flex-col items-center justify-center gap-5 px-6 text-center">
         <h1 className="font-display text-2xl font-semibold text-hueso">

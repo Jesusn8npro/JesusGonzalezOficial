@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { crearClienteServidor } from '../../../src/utilidades/supabase/servidor';
+import { exigirAdmin } from '../../../src/utilidades/supabase/admin';
 import type { Articulo, Bloque } from '../../../src/contenido/blog/tipos';
 
 /* ============================================================
@@ -35,6 +36,8 @@ function nombreSeguro(s: string): string {
 export async function subirImagenBlog(
   fd: FormData,
 ): Promise<ResultadoSubida> {
+  const denegado = await exigirAdmin();
+  if (denegado) return denegado;
   const slug = String(fd.get('slug') ?? '').trim();
   const archivo = fd.get('archivo');
   if (!slug) return { ok: false, error: 'Falta el slug del artículo.' };
@@ -78,6 +81,8 @@ function esCuerpoValido(v: unknown): v is Bloque[] {
 export async function guardarCuerpoArticulo(
   fd: FormData,
 ): Promise<ResultadoCuerpo> {
+  const denegado = await exigirAdmin();
+  if (denegado) return denegado;
   const slug = String(fd.get('slug') ?? '').trim();
   const crudo = String(fd.get('cuerpo') ?? '');
   if (!slug) return { ok: false, error: 'Falta el slug del artículo.' };

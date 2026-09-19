@@ -2,12 +2,15 @@
 
 import { revalidatePath } from 'next/cache';
 import { crearClienteServidor } from '../../src/utilidades/supabase/servidor';
+import { exigirAdmin } from '../../src/utilidades/supabase/admin';
 import { ARTICULOS } from '../../src/contenido/blog/indice';
 import type { Articulo } from '../../src/contenido/blog/tipos';
 
 /* ============================================================
-   Server Actions del panel admin. Todas usan el cliente de
-   servidor (sesión por cookies, RLS de admin = acceso total).
+   Server Actions del panel admin. Todas empiezan con
+   exigirAdmin() (se pueden invocar por POST directo: el layout
+   no las protege) y usan el cliente de servidor (sesión por
+   cookies + RLS solo-admin).
    Nunca lanzan crudo al usuario: devuelven { ok, error?, ... }.
    ============================================================ */
 
@@ -40,6 +43,8 @@ function aSlug(s: string): string {
 const ESTADOS_LEAD = ['nuevo', 'contactado', 'cotizado', 'cerrado', 'perdido'];
 
 export async function actualizarLead(fd: FormData): Promise<Resultado> {
+  const denegado = await exigirAdmin();
+  if (denegado) return denegado;
   const id = texto(fd, 'id');
   const estado = texto(fd, 'estado');
   if (!id) return fallo('Falta el identificador del lead.');
@@ -89,6 +94,8 @@ function leerEvento(fd: FormData): Validado<FilaEvento> {
 }
 
 export async function crearEvento(fd: FormData): Promise<Resultado> {
+  const denegado = await exigirAdmin();
+  if (denegado) return denegado;
   const r = leerEvento(fd);
   if ('error' in r) return fallo(r.error);
   const supabase = await crearClienteServidor();
@@ -99,6 +106,8 @@ export async function crearEvento(fd: FormData): Promise<Resultado> {
 }
 
 export async function actualizarEvento(fd: FormData): Promise<Resultado> {
+  const denegado = await exigirAdmin();
+  if (denegado) return denegado;
   const id = texto(fd, 'id');
   if (!id) return fallo('Falta el identificador del evento.');
   const r = leerEvento(fd);
@@ -114,6 +123,8 @@ export async function actualizarEvento(fd: FormData): Promise<Resultado> {
 }
 
 export async function eliminarEvento(fd: FormData): Promise<Resultado> {
+  const denegado = await exigirAdmin();
+  if (denegado) return denegado;
   const id = texto(fd, 'id');
   if (!id) return fallo('Falta el identificador del evento.');
   const supabase = await crearClienteServidor();
@@ -152,6 +163,8 @@ function leerNovedad(fd: FormData): Validado<FilaNovedad> {
 }
 
 export async function crearNovedad(fd: FormData): Promise<Resultado> {
+  const denegado = await exigirAdmin();
+  if (denegado) return denegado;
   const r = leerNovedad(fd);
   if ('error' in r) return fallo(r.error);
   const supabase = await crearClienteServidor();
@@ -162,6 +175,8 @@ export async function crearNovedad(fd: FormData): Promise<Resultado> {
 }
 
 export async function actualizarNovedad(fd: FormData): Promise<Resultado> {
+  const denegado = await exigirAdmin();
+  if (denegado) return denegado;
   const id = texto(fd, 'id');
   if (!id) return fallo('Falta el identificador de la novedad.');
   const r = leerNovedad(fd);
@@ -177,6 +192,8 @@ export async function actualizarNovedad(fd: FormData): Promise<Resultado> {
 }
 
 export async function eliminarNovedad(fd: FormData): Promise<Resultado> {
+  const denegado = await exigirAdmin();
+  if (denegado) return denegado;
   const id = texto(fd, 'id');
   if (!id) return fallo('Falta el identificador de la novedad.');
   const supabase = await crearClienteServidor();
@@ -187,6 +204,8 @@ export async function eliminarNovedad(fd: FormData): Promise<Resultado> {
 }
 
 export async function alternarNovedad(fd: FormData): Promise<Resultado> {
+  const denegado = await exigirAdmin();
+  if (denegado) return denegado;
   const id = texto(fd, 'id');
   if (!id) return fallo('Falta el identificador de la novedad.');
   const supabase = await crearClienteServidor();
@@ -205,6 +224,8 @@ export async function alternarNovedad(fd: FormData): Promise<Resultado> {
 /* ----------------------------- BLOG ------------------------------ */
 
 export async function alternarArticulo(fd: FormData): Promise<Resultado> {
+  const denegado = await exigirAdmin();
+  if (denegado) return denegado;
   const slug = texto(fd, 'slug');
   if (!slug) return fallo('Falta el slug del artículo.');
   const supabase = await crearClienteServidor();
@@ -223,6 +244,8 @@ export async function alternarArticulo(fd: FormData): Promise<Resultado> {
 export async function actualizarOrdenArticulo(
   fd: FormData,
 ): Promise<Resultado> {
+  const denegado = await exigirAdmin();
+  if (denegado) return denegado;
   const slug = texto(fd, 'slug');
   if (!slug) return fallo('Falta el slug del artículo.');
   const orden = Number.parseInt(texto(fd, 'orden'), 10);
@@ -238,6 +261,8 @@ export async function actualizarOrdenArticulo(
 }
 
 export async function eliminarArticulo(fd: FormData): Promise<Resultado> {
+  const denegado = await exigirAdmin();
+  if (denegado) return denegado;
   const slug = texto(fd, 'slug');
   if (!slug) return fallo('Falta el slug del artículo.');
   const supabase = await crearClienteServidor();
@@ -256,6 +281,8 @@ export async function eliminarArticulo(fd: FormData): Promise<Resultado> {
  * sincronizadas las columnas espejo usadas por listados/consultas.
  */
 export async function actualizarArticulo(fd: FormData): Promise<Resultado> {
+  const denegado = await exigirAdmin();
+  if (denegado) return denegado;
   const slug = texto(fd, 'slug');
   if (!slug) return fallo('Falta el slug del artículo.');
   const titulo = texto(fd, 'titulo');
@@ -321,6 +348,8 @@ export async function actualizarArticulo(fd: FormData): Promise<Resultado> {
  * Guarda el objeto Articulo completo en la columna jsonb `datos`.
  */
 export async function sincronizarArticulos(): Promise<Resultado> {
+  const denegado = await exigirAdmin();
+  if (denegado) return denegado;
   const supabase = await crearClienteServidor();
   const filas = ARTICULOS.map((a, i) => ({
     slug: a.slug,

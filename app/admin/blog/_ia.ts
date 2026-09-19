@@ -2,6 +2,7 @@
 
 import OpenAI from 'openai';
 import { crearClienteServidor } from '../../../src/utilidades/supabase/servidor';
+import { exigirAdmin } from '../../../src/utilidades/supabase/admin';
 import {
   OPENAI_API_KEY,
   IA_MODELO,
@@ -97,6 +98,9 @@ function esResultado(v: unknown): v is SugerenciaSeo & {
 export async function analizarSeoArticulo(
   slug: string,
 ): Promise<ResultadoSeo> {
+  // Gasta la clave de OpenAI: solo el admin, nunca «cualquier sesión».
+  const denegado = await exigirAdmin();
+  if (denegado) return denegado;
   if (!slug) return { ok: false, error: 'Falta el slug del artículo.' };
   if (!iaSeoDisponible) {
     return {
