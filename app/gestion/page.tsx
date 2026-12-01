@@ -52,6 +52,9 @@ export default function PanelGestion() {
         <Link href="/gestion/propuesta" className="mt-2 inline-flex items-center gap-1 font-semibold text-oro-claro">
           Ver qué incluye y cuándo se entrega <ArrowRight size={14} />
         </Link>
+        <Link href="/gestion/artistas" className="mt-2 flex items-center gap-1 font-semibold text-oro-claro">
+          Ver el catálogo público de artistas <ArrowRight size={14} />
+        </Link>
       </section>
 
       <section>
@@ -184,7 +187,9 @@ export default function PanelGestion() {
                   </p>
                 </div>
                 <div className="shrink-0 text-right">
-                  <p className="font-semibold tabular-nums">{pesosCortos(c.valor)}</p>
+                  <p className="font-semibold tabular-nums">
+                    {c.valor > 0 ? pesosCortos(c.valor) : 'Por cotizar'}
+                  </p>
                   <Etiqueta estado={c.estado} />
                 </div>
               </Tarjeta>

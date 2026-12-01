@@ -35,6 +35,7 @@ interface Acciones {
   registrarGasto(g: Omit<Gasto, 'id'>): void;
   crearCotizacion(c: Omit<Cotizacion, 'id' | 'estado' | 'creada'>): void;
   cambiarEstadoCotizacion(cotizacionId: string, estado: EstadoCotizacion): void;
+  fijarValorCotizacion(cotizacionId: string, valor: number): void;
   aprobarCotizacion(cotizacionId: string): void;
   registrarAdelanto(a: Omit<Adelanto, 'id' | 'nominaId'>): void;
   pagarNomina(musicoId: string): void;
@@ -172,6 +173,13 @@ export function ProveedorGestion({ children }: { children: React.ReactNode }) {
             ...d.cotizaciones,
             { ...c, id: id(), estado: 'pendiente', creada: hoyIso() },
           ],
+        }));
+      },
+      // Las solicitudes del sitio público llegan sin valor: lo pone el manager.
+      fijarValorCotizacion(cotizacionId, valor) {
+        setDatos((d) => ({
+          ...d,
+          cotizaciones: d.cotizaciones.map((c) => (c.id === cotizacionId ? { ...c, valor } : c)),
         }));
       },
       cambiarEstadoCotizacion(cotizacionId, estado) {
