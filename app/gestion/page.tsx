@@ -1,11 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, RotateCcw } from 'lucide-react';
+import { ArrowRight, RotateCcw, Sparkles } from 'lucide-react';
 import { useGestion } from '../../src/gestion/almacen';
 import {
   fechaCorta,
   flujo30Dias,
+  gananciaDueno,
+  recomendaciones,
   hoyIso,
   mesDe,
   nombreMes,
@@ -22,6 +24,8 @@ export default function PanelGestion() {
   const mes = mesDe(hoy);
   const t = totales(datos);
   const flujo = flujo30Dias(datos);
+  const ganancia = gananciaDueno(datos);
+  const consejos = recomendaciones(datos);
   const nombreAgrupacion = (id: string) =>
     datos.agrupaciones.find((a) => a.id === id)?.nombre ?? '—';
 
@@ -38,6 +42,18 @@ export default function PanelGestion() {
 
   return (
     <div className="space-y-6">
+      <section className="rounded-[var(--radius-tarjeta)] border border-oro/50 bg-oro/10 p-4 text-sm">
+        <p className="font-semibold text-oro-claro">Esta es una muestra para que la pruebes</p>
+        <p className="mt-1 text-hueso-tenue">
+          Los datos son de ejemplo: crea shows, registra adelantos y paga nóminas sin miedo. La
+          versión real funciona con tu información, conectada a una base de datos privada, y tú
+          tienes el control de todo.
+        </p>
+        <Link href="/gestion/propuesta" className="mt-2 inline-flex items-center gap-1 font-semibold text-oro-claro">
+          Ver qué incluye y cuándo se entrega <ArrowRight size={14} />
+        </Link>
+      </section>
+
       <section>
         <p className="text-sm text-hueso-tenue">Últimos 30 días</p>
         <h1 className="font-display text-2xl font-semibold">Así va el negocio</h1>
@@ -51,6 +67,55 @@ export default function PanelGestion() {
           {showsMes} shows en {nombreMes(mes)} · {pesos(t.adelantosVivos)} en adelantos sin descontar
         </p>
       </section>
+
+      <section>
+        <Titulo>Tu ganancia como dueño</Titulo>
+        <Tarjeta>
+          <p className="text-3xl font-semibold tabular-nums text-oro-claro">
+            {pesos(ganancia.total)}
+          </p>
+          <p className="mt-1 text-sm text-hueso-tenue">
+            Lo que te queda de {ganancia.shows} shows realizados, después de pagar músicos y
+            gastos.
+          </p>
+          <dl className="mt-3 space-y-1 border-t border-[color:var(--linea)] pt-3 text-sm text-hueso-tenue">
+            <div className="flex justify-between">
+              <dt>Utilidad de los shows</dt>
+              <dd className="tabular-nums text-hueso">{pesos(ganancia.deShows)}</dd>
+            </div>
+            <div className="flex justify-between">
+              <dt>Gastos generales de la empresa</dt>
+              <dd className="tabular-nums text-hueso">− {pesos(ganancia.generales)}</dd>
+            </div>
+          </dl>
+          <Link href="/gestion/finanzas" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-oro-claro">
+            Ver por agrupación <ArrowRight size={14} />
+          </Link>
+        </Tarjeta>
+      </section>
+
+      {consejos.length > 0 && (
+        <section>
+          <Titulo>
+            <span className="flex items-center gap-2">
+              <Sparkles size={18} className="text-oro-claro" /> Asistente
+            </span>
+          </Titulo>
+          <div className="space-y-2.5">
+            {consejos.map((c) => (
+              <Tarjeta key={c.titulo}>
+                <p className="font-medium">{c.titulo}</p>
+                <p className="mt-1 text-sm text-hueso-tenue">{c.detalle}</p>
+              </Tarjeta>
+            ))}
+          </div>
+          <p className="mt-2 text-xs text-hueso-tenue">
+            En la muestra estas recomendaciones salen de reglas fijas. En la versión real, una
+            inteligencia artificial revisa tu información y te dice qué cobrar, qué mejorar y dónde
+            se te está yendo la plata.
+          </p>
+        </section>
+      )}
 
       <section>
         <Titulo
@@ -129,8 +194,7 @@ export default function PanelGestion() {
 
       <section className="border-t border-[color:var(--linea)] pt-5 text-sm text-hueso-tenue">
         <p>
-          Esta es una demo con datos de ejemplo. Todo lo que cambies se guarda solo en este
-          celular o computador.
+          Todo lo que cambies en la muestra se guarda solo en este celular o computador.
         </p>
         <Boton
           variante="secundario"
@@ -139,7 +203,7 @@ export default function PanelGestion() {
             if (window.confirm('¿Volver a los datos de ejemplo iniciales?')) reiniciar();
           }}
         >
-          <RotateCcw size={16} /> Reiniciar la demo
+          <RotateCcw size={16} /> Volver a los datos de ejemplo
         </Boton>
       </section>
     </div>

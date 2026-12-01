@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard,
@@ -24,20 +25,32 @@ const NAV = [
 // La app siempre va en oscuro, aunque el sitio esté en tema claro: se
 // vuelven a fijar aquí los tokens que html[data-tema='claro'] reescribe.
 const TEMA_OSCURO = {
-  '--color-tinta': '#131009',
-  '--color-tinta-2': '#1c1611',
-  '--color-tinta-3': '#2a2014',
-  '--color-hueso': '#f5efe3',
-  '--color-hueso-tenue': '#c2baa9',
-  '--color-oro': '#c9a84c',
-  '--color-oro-claro': '#e7c766',
-  '--linea': 'rgba(245, 239, 227, 0.12)',
-  '--linea-fuerte': 'rgba(245, 239, 227, 0.22)',
+  // Negro y dorado del logo de AFO.
+  '--color-tinta': '#000000',
+  '--color-tinta-2': '#111111',
+  '--color-tinta-3': '#1c1c1c',
+  '--color-hueso': '#ffffff',
+  '--color-hueso-tenue': '#b5b0a3',
+  '--color-oro': '#d4af37',
+  '--color-oro-claro': '#f0cf6a',
+  '--linea': 'rgba(212, 175, 55, 0.18)',
+  '--linea-fuerte': 'rgba(212, 175, 55, 0.38)',
 } as React.CSSProperties;
 
 /** Marco de la app: cabecera, contenido y barra inferior para el pulgar. */
 export default function Armazon({ children }: { children: React.ReactNode }) {
   const ruta = usePathname();
+
+  // El fondo del sitio también se pinta de negro mientras se usa la app:
+  // así no asoma otro color al rebotar el scroll o bajo la barra inferior.
+  useEffect(() => {
+    const previo = document.body.style.background;
+    document.body.style.background = '#000000';
+    return () => {
+      document.body.style.background = previo;
+    };
+  }, []);
+
   // La propuesta comercial es una página suelta, sin la barra de la app.
   if (ruta === '/gestion/propuesta') {
     return (
@@ -51,13 +64,20 @@ export default function Armazon({ children }: { children: React.ReactNode }) {
     <ProveedorGestion>
       <div style={TEMA_OSCURO} className="min-h-dvh bg-tinta text-hueso">
         <header className="sticky top-0 z-50 border-b border-[color:var(--linea)] bg-tinta/95 backdrop-blur">
-          <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
-            <Link href="/gestion" className="font-display text-lg font-semibold text-hueso">
-              Tarima <span className="text-oro">·</span>{' '}
-              <span className="text-sm font-normal text-hueso-tenue">gestión de agrupaciones</span>
+          <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-2">
+            <Link href="/gestion" className="flex items-center gap-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/gestion/logo-afo.jpg"
+                alt="AFO · Andrés Farid Ortiz Music S.A.S"
+                width={945}
+                height={597}
+                className="h-11 w-auto"
+              />
+              <span className="text-sm text-hueso-tenue">Gestión de agrupaciones</span>
             </Link>
             <span className="rounded-full bg-oro/15 px-2.5 py-0.5 text-xs font-medium text-oro-claro">
-              Demo
+              Muestra
             </span>
           </div>
         </header>
@@ -66,7 +86,7 @@ export default function Armazon({ children }: { children: React.ReactNode }) {
 
         <nav
           aria-label="Secciones"
-          className="fixed inset-x-0 bottom-0 z-50 border-t border-[color:var(--linea)] bg-tinta-2/95 pb-[env(safe-area-inset-bottom)] backdrop-blur"
+          className="fixed inset-x-0 bottom-0 z-50 border-t border-[color:var(--linea)] bg-tinta pb-[env(safe-area-inset-bottom)]"
         >
           <ul className="mx-auto grid max-w-3xl grid-cols-6">
             {NAV.map(({ href, etiqueta, Icono }) => {
