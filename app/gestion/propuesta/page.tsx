@@ -28,7 +28,7 @@ const MODULOS = [
     Icono: Globe,
     titulo: 'Sitio web con tu catálogo de artistas',
     texto:
-      'Una página pública de AFO donde el cliente ve cada artista, sus fotos y videos, y pide la cotización. La solicitud te llega a la app, a nombre de esa agrupación.',
+      'Una página pública que muestra qué es AFO, sus servicios y cada artista con fotos y videos. El cliente pide la cotización ahí y te llega a la app, a nombre de esa agrupación.',
   },
   {
     Icono: Bus,
@@ -97,7 +97,8 @@ const ENTREGA = [
   'Sitio web público de AFO con el catálogo de artistas, fotos, videos y cotización por artista',
   'Plataforma de administración en el mismo dominio, con usuario y contraseña',
   'Tu información real cargada: agrupaciones, integrantes, tarifas y shows',
-  'Base de datos privada con copia de seguridad diaria',
+  'Servidor propio y base de datos independiente, a tu nombre, con copia de seguridad diaria',
+  'Notificaciones de lo importante: solicitudes nuevas, shows cercanos, saldos y pagos pendientes',
   'Videos explicativos que muestran cómo se usa cada parte',
   'Capacitación para ti y tu equipo',
 ];
@@ -256,9 +257,9 @@ export default function Propuesta() {
         </div>
         <p className="mt-4 flex gap-2.5 text-sm text-hueso-tenue">
           <ShieldCheck size={18} className="mt-0.5 shrink-0 text-oro-claro" />
-          Cada cambio en pagos, adelantos y nóminas queda registrado con fecha y usuario. Los datos
-          son tuyos: se guardan en una base de datos privada con copia de seguridad diaria y te los
-          puedes llevar en Excel cuando quieras.
+          Cada cambio en pagos, adelantos y nóminas queda registrado con fecha y usuario. Todo
+          queda a tu nombre: servidor propio y base de datos independiente, con copia de seguridad
+          diaria. Yo sigo revisando y ayudándote a manejarla.
         </p>
       </Seccion>
 
@@ -290,16 +291,24 @@ export default function Propuesta() {
         <h2 className="font-display text-2xl font-semibold sm:text-3xl">Inversión</h2>
         <div className="mt-6 rounded-[var(--radius-grande)] border border-oro/50 bg-tinta-2 p-6">
           <p className="text-sm text-hueso-tenue">Sitio web + plataforma de administración · pago único</p>
-          <p className="mt-1 font-display text-4xl font-semibold tabular-nums">{pesos(total)}</p>
+          {total > 0 ? (
+            <p className="mt-1 font-display text-4xl font-semibold tabular-nums">{pesos(total)}</p>
+          ) : (
+            <p className="mt-1 font-display text-2xl font-semibold">
+              El valor te lo presento personalmente
+            </p>
+          )}
           <ul className="mt-4 space-y-1.5 text-sm text-hueso-tenue">
             {OFERTA.pagos.map((p) => (
               <li key={p.momento} className="flex justify-between gap-3">
                 <span>
                   {p.porcentaje} % {p.momento}
                 </span>
-                <span className="tabular-nums text-hueso">
-                  {pesos((total * p.porcentaje) / 100)}
-                </span>
+                {total > 0 && (
+                  <span className="tabular-nums text-hueso">
+                    {pesos((total * p.porcentaje) / 100)}
+                  </span>
+                )}
               </li>
             ))}
           </ul>
@@ -308,7 +317,7 @@ export default function Propuesta() {
           </p>
         </div>
 
-        <h3 className="mt-8 font-semibold">Mensualidad: elige cómo quieres llevarlo</h3>
+        <h3 className="mt-8 font-semibold">Acompañamiento mensual: elige cómo quieres llevarlo</h3>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           {OFERTA.planes.map((p) => (
             <div
@@ -321,10 +330,12 @@ export default function Propuesta() {
                 </span>
               )}
               <h4 className="mt-2 font-semibold">{p.nombre}</h4>
-              <p className="mt-1 text-2xl font-semibold tabular-nums">
-                {pesos(p.precioMes)}
-                <span className="text-sm font-normal text-hueso-tenue"> / mes</span>
-              </p>
+              {p.precioMes > 0 && (
+                <p className="mt-1 text-2xl font-semibold tabular-nums">
+                  {pesos(p.precioMes)}
+                  <span className="text-sm font-normal text-hueso-tenue"> / mes</span>
+                </p>
+              )}
               <ul className="mt-3 space-y-1.5 text-sm text-hueso-tenue">
                 {p.incluye.map((i) => (
                   <li key={i} className="flex gap-2">

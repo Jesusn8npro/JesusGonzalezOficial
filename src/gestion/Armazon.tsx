@@ -12,6 +12,7 @@ import {
   Users,
 } from 'lucide-react';
 import { ProveedorGestion } from './almacen';
+import Campana from './Campana';
 
 const NAV = [
   { href: '/gestion', etiqueta: 'Panel', Icono: LayoutDashboard },
@@ -62,7 +63,7 @@ export default function Armazon({ children }: { children: React.ReactNode }) {
 
   // El catálogo de artistas es la cara pública: comparte los datos con la
   // app (una solicitud de aquí llega a Cotizaciones) pero no muestra su barra.
-  if (ruta === '/gestion/artistas') {
+  if (ruta === '/gestion/sitio') {
     return (
       <ProveedorGestion>
         <div style={TEMA_OSCURO} className="min-h-dvh bg-tinta text-hueso">
@@ -75,7 +76,8 @@ export default function Armazon({ children }: { children: React.ReactNode }) {
   return (
     <ProveedorGestion>
       <div style={TEMA_OSCURO} className="min-h-dvh bg-tinta text-hueso">
-        <header className="sticky top-0 z-50 border-b border-[color:var(--linea)] bg-tinta/95 backdrop-blur">
+        {/* Sin backdrop-blur: confinaría a la cabecera la hoja de notificaciones. */}
+        <header className="sticky top-0 z-[60] border-b border-[color:var(--linea)] bg-tinta">
           <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-2">
             <Link href="/gestion" className="flex items-center gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -86,10 +88,13 @@ export default function Armazon({ children }: { children: React.ReactNode }) {
                 height={597}
                 className="h-11 w-auto"
               />
-              <span className="text-sm text-hueso-tenue">Gestión de agrupaciones</span>
+              <span className="hidden text-sm text-hueso-tenue sm:inline">Gestión de agrupaciones</span>
             </Link>
-            <span className="rounded-full bg-oro/15 px-2.5 py-0.5 text-xs font-medium text-oro-claro">
-              Muestra
+            <span className="flex items-center gap-2">
+              <span className="rounded-full bg-oro/15 px-2.5 py-0.5 text-xs font-medium text-oro-claro">
+                Muestra
+              </span>
+              <Campana />
             </span>
           </div>
         </header>

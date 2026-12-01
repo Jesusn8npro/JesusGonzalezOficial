@@ -1,6 +1,6 @@
 // Precios y condiciones que se muestran en /gestion/propuesta.
-// EDITA AQUÍ antes de presentarle la propuesta al cliente: son valores
-// sugeridos, no una cotización cerrada.
+// Los precios van en 0 a propósito: mientras estén en 0 la propuesta no
+// muestra cifras. Pon aquí los valores cuando los definas.
 
 export const OFERTA = {
   cliente: 'AFO · Andrés Farid Ortiz Music S.A.S',
@@ -11,14 +11,14 @@ export const OFERTA = {
   urlMuestra: 'jesusgonzalez.com.co/gestion',
 
   // Paquete inicial: sitio web público + plataforma de administración.
-  paquete: { precio: 12_000_000, dias: 5 },
+  paquete: { precio: 0, dias: 5 },
 
   planes: [
     {
       nombre: 'Soporte técnico',
-      precioMes: 500_000,
+      precioMes: 0,
       incluye: [
-        'Servidor, dominio y base de datos',
+        'Administración de tu servidor y tu base de datos',
         'Copia de seguridad diaria',
         'Corrección de errores',
         'Hasta 3 horas de ajustes al mes',
@@ -26,7 +26,7 @@ export const OFERTA = {
     },
     {
       nombre: 'Administración completa',
-      precioMes: 1_500_000,
+      precioMes: 0,
       destacado: true,
       incluye: [
         'Todo lo del soporte técnico',
