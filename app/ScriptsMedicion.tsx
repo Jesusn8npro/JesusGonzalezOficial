@@ -21,7 +21,12 @@ let medicionCargada = false;
  */
 export default function ScriptsMedicion() {
   const ruta = usePathname();
-  const enAdmin = ruta === '/admin' || ruta.startsWith('/admin/');
+  // /gestion es una app privada aparte: tampoco se mide.
+  const enAdmin =
+    ruta === '/admin' ||
+    ruta.startsWith('/admin/') ||
+    ruta === '/gestion' ||
+    ruta.startsWith('/gestion/');
 
   useEffect(() => {
     if (!enAdmin) medicionCargada = true;
