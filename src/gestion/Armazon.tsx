@@ -60,6 +60,18 @@ export default function Armazon({ children }: { children: React.ReactNode }) {
     );
   }
 
+  // El catálogo de artistas es la cara pública: comparte los datos con la
+  // app (una solicitud de aquí llega a Cotizaciones) pero no muestra su barra.
+  if (ruta === '/gestion/artistas') {
+    return (
+      <ProveedorGestion>
+        <div style={TEMA_OSCURO} className="min-h-dvh bg-tinta text-hueso">
+          {children}
+        </div>
+      </ProveedorGestion>
+    );
+  }
+
   return (
     <ProveedorGestion>
       <div style={TEMA_OSCURO} className="min-h-dvh bg-tinta text-hueso">

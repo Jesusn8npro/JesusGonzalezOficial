@@ -3,6 +3,7 @@ import {
   Bus,
   CalendarDays,
   FileText,
+  Globe,
   HandCoins,
   Wallet,
   PieChart,
@@ -22,6 +23,12 @@ const MODULOS = [
     titulo: 'Calendario de shows',
     texto:
       'Todas las fechas de todas tus agrupaciones en un solo calendario. Avisa si una agrupación queda con dos shows el mismo día.',
+  },
+  {
+    Icono: Globe,
+    titulo: 'Sitio web con tu catálogo de artistas',
+    texto:
+      'Una página pública de AFO donde el cliente ve cada artista, sus fotos y videos, y pide la cotización. La solicitud te llega a la app, a nombre de esa agrupación.',
   },
   {
     Icono: Bus,

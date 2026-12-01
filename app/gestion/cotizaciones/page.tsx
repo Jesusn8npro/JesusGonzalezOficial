@@ -85,14 +85,20 @@ export default function PaginaCotizaciones() {
                   <p className="text-sm text-hueso-tenue">Evento: {fechaCorta(c.fechaEvento)}</p>
                 </div>
                 <div className="shrink-0 text-right">
-                  <p className="font-semibold tabular-nums">{pesos(c.valor)}</p>
+                  <p className="font-semibold tabular-nums">
+                    {c.valor > 0 ? pesos(c.valor) : 'Por cotizar'}
+                  </p>
                   <Etiqueta estado={c.estado} />
                 </div>
               </div>
               {c.notas && <p className="mt-2 text-sm text-hueso-tenue">“{c.notas}”</p>}
               {(c.estado === 'pendiente' || c.estado === 'analizando') && (
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <Boton onClick={() => g.aprobarCotizacion(c.id)}>Aprobar → show</Boton>
+                  {c.valor > 0 ? (
+                    <Boton onClick={() => g.aprobarCotizacion(c.id)}>Aprobar → show</Boton>
+                  ) : (
+                    <PonerValor alGuardar={(v) => g.fijarValorCotizacion(c.id, v)} />
+                  )}
                   {c.estado === 'pendiente' && (
                     <Boton
                       variante="secundario"
@@ -191,5 +197,27 @@ function NuevaCotizacion({ abierta, alCerrar }: { abierta: boolean; alCerrar: ()
         </Boton>
       </div>
     </Hoja>
+  );
+}
+
+/** Para solicitudes que llegan del sitio público sin valor. */
+function PonerValor({ alGuardar }: { alGuardar: (valor: number) => void }) {
+  const [valor, setValor] = useState('');
+  return (
+    <div className="flex w-full items-end gap-2">
+      <div className="flex-1">
+        <Campo
+          etiqueta="Valor que le vas a cotizar (COP)"
+          type="number"
+          inputMode="numeric"
+          min={0}
+          value={valor}
+          onChange={(e) => setValor(e.target.value)}
+        />
+      </div>
+      <Boton disabled={!(Number(valor) > 0)} onClick={() => alGuardar(Number(valor))}>
+        Guardar
+      </Boton>
+    </div>
   );
 }
