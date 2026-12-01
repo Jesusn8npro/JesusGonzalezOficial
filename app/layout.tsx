@@ -24,6 +24,7 @@ import BarraNavegacion from '../src/componentes/comunes/BarraNavegacion/BarraNav
 import PieDePagina from '../src/componentes/comunes/PieDePagina/PieDePagina';
 import BotonWhatsappFlotante from '../src/componentes/contrataciones/BotonWhatsappFlotante';
 import ScriptsMedicion from './ScriptsMedicion';
+import SoloSitioPublico from '../src/componentes/comunes/SoloSitioPublico';
 import JsonLd from '../src/componentes/seo/JsonLd';
 import {
   musicGroupSchema,
@@ -128,11 +129,15 @@ export default function RootLayout({
         {/* GA4, Google Ads, Clarity y etiquetas: solo fuera de /admin */}
         <ScriptsMedicion />
         <div className="app-container">
-          <BarraNavegacion />
+          <SoloSitioPublico>
+            <BarraNavegacion />
+          </SoloSitioPublico>
           <main>{children}</main>
-          {/* Widget global de WhatsApp - Directo sin modal */}
-          <BotonWhatsappFlotante />
-          <PieDePagina />
+          <SoloSitioPublico>
+            {/* Widget global de WhatsApp - Directo sin modal */}
+            <BotonWhatsappFlotante />
+            <PieDePagina />
+          </SoloSitioPublico>
         </div>
       </body>
     </html>

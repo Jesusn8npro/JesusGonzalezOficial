@@ -1,0 +1,334 @@
+import Link from 'next/link';
+import {
+  CalendarDays,
+  FileText,
+  HandCoins,
+  Wallet,
+  PieChart,
+  Users,
+  ShieldCheck,
+  Smartphone,
+  ArrowRight,
+  Check,
+} from 'lucide-react';
+import { OFERTA } from '../../../src/gestion/oferta';
+import { pesos } from '../../../src/gestion/calculos';
+
+const MODULOS = [
+  {
+    Icono: CalendarDays,
+    titulo: 'Calendario de shows',
+    texto:
+      'Todas las fechas de todas tus agrupaciones en un solo calendario. Avisa si una agrupación queda con dos shows el mismo día.',
+  },
+  {
+    Icono: FileText,
+    titulo: 'Cotizaciones con seguimiento',
+    texto:
+      'Cada propuesta queda como pendiente, en análisis, aprobada o rechazada. Al aprobarla se convierte sola en show confirmado.',
+  },
+  {
+    Icono: HandCoins,
+    titulo: 'Adelantos sin enredos',
+    texto:
+      'Registras el adelanto en diez segundos y el sistema lo descuenta solo en el siguiente pago de ese músico.',
+  },
+  {
+    Icono: Wallet,
+    titulo: 'Nómina por show',
+    texto:
+      'Cada show realizado suma a lo que se le debe a cada músico según su tarifa. Ves el neto a pagar y dejas registro del pago.',
+  },
+  {
+    Icono: PieChart,
+    titulo: 'Tu plata, clara',
+    texto:
+      'Cuánto entró, cuánto salió y cuánto te queda cada mes. Cuánto te deben los clientes y cuánto deja cada agrupación.',
+  },
+  {
+    Icono: Users,
+    titulo: 'Agrupaciones y músicos',
+    texto:
+      'Cada agrupación con sus integrantes, roles y tarifas. Sabes cuánto cuesta sacar cada grupo antes de cotizar.',
+  },
+];
+
+const ROLES = [
+  {
+    quien: 'Tú, el dueño',
+    que: 'Ves todo desde el celular y apruebas: nóminas, adelantos y cotizaciones. Nada de plata se mueve sin que quede a tu nombre o con tu visto bueno.',
+  },
+  {
+    quien: `${OFERTA.presentadoPor}, administrador`,
+    que: 'Mismo acceso que tú, más la configuración. Cargo la información del día a día, saco las nóminas y hago seguimiento a las cotizaciones.',
+  },
+  {
+    quien: 'Road manager (opcional)',
+    que: 'Solo ve los shows y registra los gastos del viaje. No ve nóminas ni utilidades.',
+  },
+  {
+    quien: 'Músicos (opcional, fase 2)',
+    que: 'Cada uno ve sus fechas, lo que se le debe y sus pagos. Se acaban las llamadas preguntando “¿cuánto me falta?”.',
+  },
+];
+
+const MEJORAS = [
+  'Portal del músico: fechas y pagos desde su celular',
+  'Hoja de ruta por show: salida, hotel, prueba de sonido',
+  'Cotización y comprobante de pago en PDF con tu logo',
+  'Recordatorios por WhatsApp a músicos y clientes',
+  'Contratos con firma digital',
+  'Reporte anual para el contador',
+];
+
+function Seccion({
+  titulo,
+  bajada,
+  children,
+}: {
+  titulo: string;
+  bajada?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="border-t border-[color:var(--linea)] py-12">
+      <h2 className="font-display text-2xl font-semibold sm:text-3xl">{titulo}</h2>
+      {bajada && <p className="mt-2 max-w-2xl text-hueso-tenue">{bajada}</p>}
+      <div className="mt-6">{children}</div>
+    </section>
+  );
+}
+
+export default function Propuesta() {
+  const total = OFERTA.fase1.precio;
+  return (
+    <div className="mx-auto max-w-3xl px-4 pb-20">
+      <header className="py-14">
+        <p className="text-sm uppercase tracking-widest text-oro-claro">
+          Propuesta para {OFERTA.cliente}
+        </p>
+        <h1 className="mt-3 font-display text-4xl font-semibold leading-tight sm:text-5xl">
+          Shows, músicos y plata de tus agrupaciones, en orden y en tu celular.
+        </h1>
+        <p className="mt-4 max-w-2xl text-lg text-hueso-tenue">
+          {OFERTA.producto} es una aplicación hecha a tu medida para llevar el calendario, las
+          cotizaciones, los adelantos, la nómina y las cuentas de todas las agrupaciones que
+          manejas.
+        </p>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <Link
+            href="/gestion"
+            className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-oro px-5 font-semibold text-tinta hover:bg-oro-claro"
+          >
+            Probar la demo <ArrowRight size={18} />
+          </Link>
+          <a
+            href="#inversion"
+            className="inline-flex min-h-12 items-center rounded-lg border border-[color:var(--linea-fuerte)] px-5 font-semibold hover:bg-white/5"
+          >
+            Ver inversión
+          </a>
+        </div>
+        <p className="mt-4 flex items-center gap-2 text-sm text-hueso-tenue">
+          <Smartphone size={16} /> La demo trae datos de ejemplo. Ábrela en el celular y tócalo todo.
+        </p>
+      </header>
+
+      <Seccion
+        titulo="Lo que resuelve"
+        bajada="Hoy esa información vive en cuadernos, chats de WhatsApp y la memoria. Cuando se cruzan fechas, adelantos y pagos, alguien termina perdiendo plata."
+      >
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {[
+            'Saber en segundos cuánto le debes a cada músico',
+            'Que ningún adelanto se quede sin descontar',
+            'Saber qué clientes te deben saldo',
+            'No ofrecer una fecha que ya está ocupada',
+            'Saber qué cotizaciones siguen sin respuesta',
+            'Ver cuánto deja de verdad cada show',
+          ].map((t) => (
+            <li key={t} className="flex gap-2.5 text-hueso">
+              <Check size={18} className="mt-0.5 shrink-0 text-oro-claro" /> {t}
+            </li>
+          ))}
+        </ul>
+      </Seccion>
+
+      <Seccion titulo="Lo que vas a poder hacer">
+        <div className="grid gap-3 sm:grid-cols-2">
+          {MODULOS.map(({ Icono, titulo, texto }) => (
+            <div
+              key={titulo}
+              className="rounded-[var(--radius-tarjeta)] border border-[color:var(--linea)] bg-tinta-2 p-5"
+            >
+              <Icono size={22} className="text-oro-claro" />
+              <h3 className="mt-3 font-semibold">{titulo}</h3>
+              <p className="mt-1 text-sm text-hueso-tenue">{texto}</p>
+            </div>
+          ))}
+        </div>
+      </Seccion>
+
+      <Seccion
+        titulo="Control de tu plata"
+        bajada="Cada peso que entra o sale queda atado a un show, a un músico o a un gasto. Con eso el sistema arma las cuentas solo."
+      >
+        <div className="rounded-[var(--radius-tarjeta)] border border-[color:var(--linea)] bg-tinta-2 p-5 text-sm">
+          <p className="mb-3 text-xs uppercase tracking-wide text-hueso-tenue">
+            Ejemplo: liquidación de un show
+          </p>
+          {[
+            ['Valor del show', '$11.000.000'],
+            ['Nómina de 5 músicos', '− $2.750.000'],
+            ['Hotel y transporte', '− $2.300.000'],
+          ].map(([a, b]) => (
+            <div key={a} className="flex justify-between py-1 text-hueso-tenue">
+              <span>{a}</span>
+              <span className="tabular-nums">{b}</span>
+            </div>
+          ))}
+          <div className="mt-2 flex justify-between border-t border-[color:var(--linea)] pt-2 text-base font-semibold">
+            <span>Te queda</span>
+            <span className="tabular-nums text-emerald-400">$5.950.000</span>
+          </div>
+        </div>
+        <p className="mt-3 text-sm text-hueso-tenue">
+          Lo mismo por mes y por agrupación: lo que entró, lo que salió en nómina, adelantos y
+          gastos, y lo que te queda libre.
+        </p>
+      </Seccion>
+
+      <Seccion
+        titulo="Quién maneja qué"
+        bajada="Tú tienes el control; yo me encargo de que la información esté al día."
+      >
+        <div className="space-y-3">
+          {ROLES.map((r) => (
+            <div
+              key={r.quien}
+              className="rounded-[var(--radius-tarjeta)] border border-[color:var(--linea)] bg-tinta-2 p-5"
+            >
+              <h3 className="font-semibold">{r.quien}</h3>
+              <p className="mt-1 text-sm text-hueso-tenue">{r.que}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 flex gap-2.5 text-sm text-hueso-tenue">
+          <ShieldCheck size={18} className="mt-0.5 shrink-0 text-oro-claro" />
+          Cada cambio en pagos, adelantos y nóminas queda registrado con fecha y usuario. Los datos
+          son tuyos: se guardan en una base de datos privada con copia de seguridad diaria y te los
+          puedes llevar en Excel cuando quieras.
+        </p>
+      </Seccion>
+
+      <Seccion titulo="Cómo lo hacemos">
+        <ol className="space-y-4">
+          {[
+            {
+              t: `Fase 1 · ${OFERTA.fase1.semanas} semanas`,
+              d: 'Todo lo que ves en la demo, con tus agrupaciones, músicos y tarifas reales, acceso con usuario y contraseña, y capacitación.',
+            },
+            {
+              t: `Fase 2 · ${OFERTA.fase2.semanas} semanas (cuando tú quieras)`,
+              d: 'Las mejoras de abajo, en el orden que más te sirva.',
+            },
+          ].map((p, i) => (
+            <li key={p.t} className="flex gap-4">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-oro font-semibold text-tinta">
+                {i + 1}
+              </span>
+              <div>
+                <h3 className="font-semibold">{p.t}</h3>
+                <p className="mt-1 text-sm text-hueso-tenue">{p.d}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <h3 className="mt-8 font-semibold">Mejoras posibles</h3>
+        <ul className="mt-3 grid gap-2 text-sm text-hueso-tenue sm:grid-cols-2">
+          {MEJORAS.map((m) => (
+            <li key={m} className="flex gap-2">
+              <span className="text-oro-claro">+</span> {m}
+            </li>
+          ))}
+        </ul>
+      </Seccion>
+
+      <section id="inversion" className="scroll-mt-6 border-t border-[color:var(--linea)] py-12">
+        <h2 className="font-display text-2xl font-semibold sm:text-3xl">Inversión</h2>
+        <div className="mt-6 rounded-[var(--radius-grande)] border border-oro/50 bg-tinta-2 p-6">
+          <p className="text-sm text-hueso-tenue">Desarrollo de la aplicación · pago único</p>
+          <p className="mt-1 font-display text-4xl font-semibold tabular-nums">{pesos(total)}</p>
+          <ul className="mt-4 space-y-1.5 text-sm text-hueso-tenue">
+            {OFERTA.pagos.map((p) => (
+              <li key={p.momento} className="flex justify-between gap-3">
+                <span>
+                  {p.porcentaje} % {p.momento}
+                </span>
+                <span className="tabular-nums text-hueso">
+                  {pesos((total * p.porcentaje) / 100)}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 border-t border-[color:var(--linea)] pt-4 text-sm text-hueso-tenue">
+            Fase 2 opcional: {pesos(OFERTA.fase2.precio)}.
+          </p>
+        </div>
+
+        <h3 className="mt-8 font-semibold">Mensualidad: elige cómo quieres llevarlo</h3>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          {OFERTA.planes.map((p) => (
+            <div
+              key={p.nombre}
+              className={`rounded-[var(--radius-tarjeta)] border bg-tinta-2 p-5 ${p.destacado ? 'border-oro/60' : 'border-[color:var(--linea)]'}`}
+            >
+              {p.destacado && (
+                <span className="rounded-full bg-oro/15 px-2.5 py-0.5 text-xs font-medium text-oro-claro">
+                  Recomendado
+                </span>
+              )}
+              <h4 className="mt-2 font-semibold">{p.nombre}</h4>
+              <p className="mt-1 text-2xl font-semibold tabular-nums">
+                {pesos(p.precioMes)}
+                <span className="text-sm font-normal text-hueso-tenue"> / mes</span>
+              </p>
+              <ul className="mt-3 space-y-1.5 text-sm text-hueso-tenue">
+                {p.incluye.map((i) => (
+                  <li key={i} className="flex gap-2">
+                    <Check size={16} className="mt-0.5 shrink-0 text-oro-claro" /> {i}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 text-sm text-hueso-tenue">
+          Funciones nuevas fuera de lo acordado se cotizan aparte. La mensualidad se puede cancelar
+          cuando quieras y tus datos se te entregan completos.
+        </p>
+      </section>
+
+      <footer className="border-t border-[color:var(--linea)] pt-10 text-center">
+        <p className="font-display text-2xl font-semibold">¿Lo vemos funcionando?</p>
+        <div className="mt-5 flex flex-wrap justify-center gap-3">
+          <Link
+            href="/gestion"
+            className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-oro px-5 font-semibold text-tinta hover:bg-oro-claro"
+          >
+            Abrir la demo <ArrowRight size={18} />
+          </Link>
+          {OFERTA.whatsapp && (
+            <a
+              href={`https://wa.me/${OFERTA.whatsapp}`}
+              className="inline-flex min-h-12 items-center rounded-lg border border-[color:var(--linea-fuerte)] px-5 font-semibold hover:bg-white/5"
+            >
+              Escribir por WhatsApp
+            </a>
+          )}
+        </div>
+        <p className="mt-6 text-sm text-hueso-tenue">Presentado por {OFERTA.presentadoPor}</p>
+      </footer>
+    </div>
+  );
+}
