@@ -1,12 +1,13 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUpRight, GraduationCap, Music2, Quote, Users } from 'lucide-react';
+import { Quote, Users } from 'lucide-react';
 import Revelar from '../../componentes/ui/Revelar';
 import { MarqueeArtistas, ParallaxSuave } from '../../componentes/contrataciones/Movimiento';
 import InicioCtaFinal from './InicioCtaFinal';
+import InicioShow from './InicioShow';
+import InicioProyectos from './InicioProyectos';
 
 const artistasMarquee = [
     'Poncho Zuleta',
@@ -32,36 +33,6 @@ export const artistas = [
         nombre: 'El Pollo Irra',
         rol: 'Acordeonero de la nueva generación',
         imagen: '/Imagenes/El pollo irra y Jesus Gonzalez.jpg',
-    },
-];
-
-const SERVICIOS = [
-    {
-        titulo: 'Shows & Eventos',
-        descripcion:
-            'Espectáculos de otro nivel para bodas, galas, corporativos y festivales: banda profesional completa (6 a 9 músicos), producción y dirección artística propia. Repertorio a la medida.',
-        accion: 'Cotizar mi evento',
-        href: '/contrataciones',
-        externo: false,
-        Icono: Music2,
-    },
-    {
-        titulo: 'Academia Online',
-        descripcion:
-            'Aprende acordeón vallenato conmigo, paso a paso, desde donde estés. Clases pensadas para que suenes de verdad.',
-        accion: 'Conocer la academia',
-        href: 'https://academiavallenataonline.com',
-        externo: true,
-        Icono: GraduationCap,
-    },
-    {
-        titulo: 'Tienda de Acordeones',
-        descripcion:
-            'Acordeones profesionales seleccionados a mano, con la asesoría de alguien que vive del instrumento todos los días.',
-        accion: 'Ver acordeones',
-        href: 'https://ventadeacordeones.com',
-        externo: true,
-        Icono: ArrowUpRight,
     },
 ];
 
@@ -165,72 +136,6 @@ const Credibilidad: React.FC = () => (
     </section>
 );
 
-const Servicios: React.FC = () => (
-    <section className="border-b border-[color:var(--linea)]">
-        <div className="mx-auto max-w-6xl px-6 py-24 md:py-28">
-            <div className="max-w-xl">
-                <Revelar as="p" className="kicker mb-5">
-                    Lo que hago
-                </Revelar>
-                <Revelar
-                    as="h2"
-                    retardo={0.05}
-                    className="font-display text-[clamp(2rem,4.5vw,3.2rem)] leading-tight text-hueso"
-                >
-                    Tres formas de vivir el acordeón
-                </Revelar>
-            </div>
-
-            <div className="mt-14 grid gap-px overflow-hidden rounded-[var(--radius-tarjeta)] border border-[color:var(--linea)] bg-[color:var(--linea)] md:grid-cols-3">
-                {SERVICIOS.map((s, i) => {
-                    const contenido = (
-                        <>
-                            <s.Icono
-                                size={28}
-                                className="text-oro transition-transform duration-500 group-hover:-translate-y-1"
-                                aria-hidden="true"
-                            />
-                            <h3 className="mt-7 font-display text-2xl text-hueso">
-                                {s.titulo}
-                            </h3>
-                            <p className="mt-4 flex-1 text-[0.98rem] leading-relaxed text-hueso-tenue">
-                                {s.descripcion}
-                            </p>
-                            <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-oro">
-                                {s.accion}
-                                <ArrowUpRight
-                                    size={16}
-                                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                                />
-                            </span>
-                        </>
-                    );
-                    const clases =
-                        'group tarjeta-destello flex h-full flex-col bg-tinta p-9 transition-[background-color,box-shadow] duration-300 hover:bg-tinta-2 hover:shadow-[var(--shadow-oro)]';
-                    return (
-                        <Revelar key={s.titulo} retardo={i * 0.08}>
-                            {s.externo ? (
-                                <a
-                                    href={s.href}
-                                    target="_blank"
-                                    rel="noopener"
-                                    className={clases}
-                                >
-                                    {contenido}
-                                </a>
-                            ) : (
-                                <Link href={s.href} className={clases}>
-                                    {contenido}
-                                </Link>
-                            )}
-                        </Revelar>
-                    );
-                })}
-            </div>
-        </div>
-    </section>
-);
-
 const PruebaSocial: React.FC = () => (
     <section className="grano relative overflow-hidden border-b border-[color:var(--linea)]">
         <div className="mx-auto grid max-w-6xl gap-14 px-6 py-24 md:py-28 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
@@ -299,7 +204,8 @@ const PruebaSocial: React.FC = () => (
 const InicioSecciones: React.FC = () => (
     <>
         <Credibilidad />
-        <Servicios />
+        <InicioShow />
+        <InicioProyectos />
         <PruebaSocial />
         <InicioCtaFinal />
     </>

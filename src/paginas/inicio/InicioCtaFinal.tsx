@@ -23,22 +23,23 @@ const InicioCtaFinal: React.FC = () => (
         />
         <div className="mx-auto max-w-3xl px-6 py-28 text-center md:py-36">
             <Revelar as="p" className="kicker mb-6">
-                Reserva tu fecha
+                Hablemos
             </Revelar>
             <Revelar
                 as="h2"
                 retardo={0.05}
                 className="font-display text-[clamp(2.4rem,5.5vw,4rem)] leading-[1.02] text-hueso"
             >
-                ¿Listo para que tu evento suene a vallenato de verdad?
+                Un show, una clase o un acordeón: empieza aquí
             </Revelar>
             <Revelar
                 as="p"
                 retardo={0.1}
                 className="mx-auto mt-7 max-w-xl text-[1.05rem] leading-relaxed text-hueso-tenue"
             >
-                Cuéntame qué celebras y armamos juntos el show perfecto, con banda
-                profesional completa. Respondo personalmente por WhatsApp.
+                Cuéntame qué necesitas y te llevo a lo que buscas, sea el show
+                completo para tu evento, la academia o tu próximo acordeón. Respondo
+                personalmente por WhatsApp.
             </Revelar>
             <Revelar
                 retardo={0.16}
@@ -50,13 +51,13 @@ const InicioCtaFinal: React.FC = () => (
                     variante="whatsapp"
                     tamano="lg"
                 >
-                    Reservar por WhatsApp
+                    Escribir por WhatsApp
                 </BotonWhatsapp>
                 <Link
                     href="/contrataciones"
                     className="group inline-flex items-center justify-center gap-2 rounded-[var(--radius-sello)] border border-[color:var(--linea-fuerte)] px-8 py-4 text-[1.05rem] font-semibold text-hueso transition-colors duration-300 hover:border-oro hover:text-oro"
                 >
-                    Ver planes y precios
+                    Ver el show completo
                     <ArrowUpRight
                         size={18}
                         className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

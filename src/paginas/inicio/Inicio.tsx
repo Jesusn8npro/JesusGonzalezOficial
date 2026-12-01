@@ -6,8 +6,6 @@ import Image from 'next/image';
 import { ArrowUpRight, Users } from 'lucide-react';
 import Revelar from '../../componentes/ui/Revelar';
 import TarjetaTilt from '../../componentes/ui/TarjetaTilt';
-import BotonWhatsapp from '../../componentes/ui/BotonWhatsapp';
-import { mensajesWhatsApp } from '../../utilidades/whatsapp';
 import { Contador, ParallaxSuave } from '../../componentes/contrataciones/Movimiento';
 import InicioSecciones from './InicioSecciones';
 
@@ -53,7 +51,7 @@ const Inicio: React.FC = () => {
                 <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-24 md:py-32 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
                     <div>
                         <Revelar as="p" className="kicker mb-6">
-                            Artista vallenato · Shows de talla nacional
+                            Artista · Maestro · Creador
                         </Revelar>
                         <Revelar
                             as="h1"
@@ -62,7 +60,7 @@ const Inicio: React.FC = () => {
                         >
                             Jesús González
                             <span className="texto-oro-vivo mt-3 block text-[clamp(1.1rem,2.4vw,1.7rem)] font-normal italic">
-                                Maestro del acordeón vallenato
+                                El acordeón vallenato, completo
                             </span>
                         </Revelar>
                         <Revelar
@@ -70,10 +68,10 @@ const Inicio: React.FC = () => {
                             retardo={0.12}
                             className="mt-8 max-w-xl text-[1.05rem] leading-relaxed text-hueso-tenue"
                         >
-                            Una marca musical con más de 15 años en tarima junto a las
-                            leyendas del género. Espectáculos en vivo de otro nivel para
-                            bodas, galas, eventos corporativos y grandes celebraciones —
-                            producción, dirección artística y una banda que se siente.
+                            Más de 15 años en tarima junto a las leyendas del género. Un
+                            show completo con banda y producción propia, la Academia
+                            Vallenata Online, el simulador Acordeón 360 y una tienda de
+                            acordeones: aquí lo encuentras todo.
                         </Revelar>
 
                         <Revelar
@@ -82,8 +80,8 @@ const Inicio: React.FC = () => {
                         >
                             <Users size={20} strokeWidth={1.7} className="shrink-0 text-oro" aria-hidden="true" />
                             <p className="text-[0.95rem] leading-snug text-hueso">
-                                <strong className="font-semibold text-oro">Producción completa en vivo</strong>
-                                : orquesta profesional en tarima bajo la dirección artística de Jesús González.
+                                <strong className="font-semibold text-oro">Show completo en vivo</strong>
+                                : banda de 6 a 9 músicos bajo la dirección artística de Jesús González.
                             </p>
                         </Revelar>
 
@@ -91,23 +89,21 @@ const Inicio: React.FC = () => {
                             retardo={0.2}
                             className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center"
                         >
-                            <BotonWhatsapp
-                                mensaje={mensajesWhatsApp.hero}
-                                evento="inicio_hero_whatsapp"
-                                variante="whatsapp"
-                                tamano="lg"
-                            >
-                                Cotizar mi evento
-                            </BotonWhatsapp>
                             <Link
-                                href="/videos"
-                                className="group inline-flex items-center justify-center gap-2 rounded-[var(--radius-sello)] border border-[color:var(--linea-fuerte)] px-8 py-4 text-[1.05rem] font-semibold text-hueso transition-colors duration-300 hover:border-oro hover:text-oro"
+                                href="#show"
+                                className="group inline-flex items-center justify-center gap-2 rounded-[var(--radius-sello)] bg-oro px-8 py-4 text-[1.05rem] font-semibold text-tinta transition-colors duration-300 hover:bg-oro-claro"
                             >
-                                Ver presentaciones
+                                Conocer el show
                                 <ArrowUpRight
                                     size={18}
                                     className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                                 />
+                            </Link>
+                            <Link
+                                href="#proyectos"
+                                className="group inline-flex items-center justify-center gap-2 rounded-[var(--radius-sello)] border border-[color:var(--linea-fuerte)] px-8 py-4 text-[1.05rem] font-semibold text-hueso transition-colors duration-300 hover:border-oro hover:text-oro"
+                            >
+                                Ver los proyectos
                             </Link>
                         </Revelar>
 
