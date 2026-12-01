@@ -70,7 +70,7 @@ export default function PaginaNomina() {
               <div className="min-w-0">
                 <p className="truncate font-medium">{musico.nombre}</p>
                 <p className="truncate text-sm text-hueso-tenue">
-                  {musico.rol} · {nombreAgr(musico.agrupacionId)}
+                  {musico.rol} · {nombreAgr(musico.agrupacionId)} · CC {musico.cedula}
                 </p>
               </div>
               <div className="shrink-0 text-right">
@@ -87,6 +87,7 @@ export default function PaginaNomina() {
             <p className="mt-2 text-sm text-hueso-tenue">
               {cuenta.pendientes.length} {cuenta.pendientes.length === 1 ? 'show' : 'shows'} ({pesos(cuenta.bruto)})
               {cuenta.descuento > 0 && ` − adelantos (${pesos(cuenta.descuento)})`}
+              {cuenta.viaticos > 0 && ` · viáticos por entregar ${pesos(cuenta.viaticos)}`}
             </p>
             <div className="mt-3 flex gap-2">
               <Boton

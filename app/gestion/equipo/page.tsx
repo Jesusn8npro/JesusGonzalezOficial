@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
 import { useGestion } from '../../../src/gestion/almacen';
-import { pesos } from '../../../src/gestion/calculos';
+import { cuentaMusico, pesos } from '../../../src/gestion/calculos';
 import { Boton, Campo, Hoja, Selector, Tarjeta, Titulo, Vacio } from '../../../src/gestion/ui';
 
 export default function PaginaEquipo() {
@@ -16,6 +16,8 @@ export default function PaginaEquipo() {
   const [nombre, setNombre] = useState('');
   const [rol, setRol] = useState('');
   const [tarifa, setTarifa] = useState('');
+  const [cedula, setCedula] = useState('');
+  const [telefono, setTelefono] = useState('');
 
   return (
     <div className="space-y-5">
@@ -26,7 +28,7 @@ export default function PaginaEquipo() {
           </Boton>
         }
       >
-        Agrupaciones y músicos
+        Agrupaciones e integrantes
       </Titulo>
 
       {datos.agrupaciones.map((a) => {
@@ -51,11 +53,26 @@ export default function PaginaEquipo() {
             ) : (
               <ul className="mt-3 divide-y divide-[color:var(--linea)]">
                 {musicos.map((m) => (
-                  <li key={m.id} className="flex justify-between gap-3 py-2 text-sm">
-                    <span className="min-w-0 truncate">
-                      {m.nombre} <span className="text-hueso-tenue">· {m.rol}</span>
+                  <li key={m.id} className="flex justify-between gap-3 py-2.5 text-sm">
+                    <span className="min-w-0">
+                      <span className="block truncate">
+                        {m.nombre} <span className="text-hueso-tenue">· {m.rol}</span>
+                      </span>
+                      <span className="block truncate text-xs text-hueso-tenue">
+                        CC {m.cedula || 'sin registrar'}
+                        {m.telefono && ` · ${m.telefono}`}
+                      </span>
                     </span>
-                    <span className="shrink-0 tabular-nums">{pesos(m.tarifaShow)}</span>
+                    <span className="shrink-0 text-right tabular-nums">
+                      <span className="block">{pesos(m.tarifaShow)}</span>
+                      {(() => {
+                        const c = cuentaMusico(datos, m);
+                        const debe = Math.max(c.neto, 0) + c.viaticos;
+                        return debe > 0 ? (
+                          <span className="block text-xs text-amber-300">se le debe {pesos(debe)}</span>
+                        ) : null;
+                      })()}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -68,7 +85,7 @@ export default function PaginaEquipo() {
                 setNuevoMus(true);
               }}
             >
-              <Plus size={16} /> Músico
+              <Plus size={16} /> Integrante
             </Boton>
           </Tarjeta>
         );
@@ -92,7 +109,7 @@ export default function PaginaEquipo() {
         </div>
       </Hoja>
 
-      <Hoja titulo="Nuevo músico" abierta={nuevoMus} alCerrar={() => setNuevoMus(false)}>
+      <Hoja titulo="Nuevo integrante" abierta={nuevoMus} alCerrar={() => setNuevoMus(false)}>
         <div className="space-y-3">
           <Selector
             etiqueta="Agrupación"
@@ -107,9 +124,21 @@ export default function PaginaEquipo() {
           </Selector>
           <Campo etiqueta="Nombre" value={nombre} onChange={(e) => setNombre(e.target.value)} />
           <Campo
-            etiqueta="Rol (cantante, acordeón, caja…)"
+            etiqueta="Instrumento o cargo (acordeón, caja, asistente…)"
             value={rol}
             onChange={(e) => setRol(e.target.value)}
+          />
+          <Campo
+            etiqueta="Cédula"
+            inputMode="numeric"
+            value={cedula}
+            onChange={(e) => setCedula(e.target.value)}
+          />
+          <Campo
+            etiqueta="Teléfono"
+            type="tel"
+            value={telefono}
+            onChange={(e) => setTelefono(e.target.value)}
           />
           <Campo
             etiqueta="Tarifa por show (COP)"
@@ -130,15 +159,19 @@ export default function PaginaEquipo() {
                 agrupacionId,
                 nombre: nombre.trim(),
                 rol: rol.trim(),
+                cedula: cedula.trim(),
+                telefono: telefono.trim(),
                 tarifaShow: Number(tarifa),
               });
+              setCedula('');
+              setTelefono('');
               setNombre('');
               setRol('');
               setTarifa('');
               setNuevoMus(false);
             }}
           >
-            Agregar músico
+            Agregar integrante
           </Boton>
         </div>
       </Hoja>

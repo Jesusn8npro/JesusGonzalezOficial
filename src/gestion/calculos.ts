@@ -49,15 +49,17 @@ const suma = (xs: number[]) => xs.reduce((t, x) => t + x, 0);
 export function resumenShow(datos: Datos, show: Show) {
   const cobrado = suma(datos.cobros.filter((c) => c.showId === show.id).map((c) => c.monto));
   const gastos = suma(datos.gastos.filter((g) => g.showId === show.id).map((g) => g.monto));
-  const nomina = suma(
-    datos.participaciones.filter((p) => p.showId === show.id).map((p) => p.valor),
-  );
+  const parts = datos.participaciones.filter((p) => p.showId === show.id);
+  const nomina = suma(parts.map((p) => p.valor));
+  // Los viáticos ya entregados quedan como gasto; aquí solo los que se deben.
+  const viaticosPendientes = suma(parts.filter((p) => !p.viaticoPagado).map((p) => p.viatico));
   return {
+    viaticosPendientes,
     cobrado,
     porCobrar: show.estado === 'cancelado' ? 0 : Math.max(show.valor - cobrado, 0),
     gastos,
     nomina,
-    utilidad: show.valor - gastos - nomina,
+    utilidad: show.valor - gastos - nomina - viaticosPendientes,
   };
 }
 
@@ -84,11 +86,20 @@ export function cuentaMusico(datos: Datos, musico: Musico) {
   const adelantos = datos.adelantos.filter(
     (a) => a.musicoId === musico.id && a.nominaId === null,
   );
+  const activos = new Set(
+    datos.shows.filter((s) => s.estado !== 'cancelado').map((s) => s.id),
+  );
+  const viaticos = suma(
+    datos.participaciones
+      .filter((p) => p.musicoId === musico.id && !p.viaticoPagado && activos.has(p.showId))
+      .map((p) => p.viatico),
+  );
   const bruto = suma(pendientes.map((p) => p.valor));
   const descuento = suma(adelantos.map((a) => a.monto));
   return {
     pendientes,
     adelantos,
+    viaticos,
     bruto,
     descuento,
     // Si los adelantos superan lo ganado, el músico queda debiendo (neto negativo).
@@ -107,7 +118,8 @@ export function totales(datos: Datos) {
   const adelantosVivos = suma(
     datos.adelantos.filter((a) => a.nominaId === null).map((a) => a.monto),
   );
-  return { porCobrar, porPagar, adelantosVivos };
+  const viaticosPorPagar = suma(activos.map((s) => resumenShow(datos, s).viaticosPendientes));
+  return { porCobrar, porPagar, adelantosVivos, viaticosPorPagar };
 }
 
 function flujo(datos: Datos, dentro: (fecha: string) => boolean) {

@@ -9,24 +9,27 @@ import type {
   EstadoCotizacion,
   EstadoShow,
   Gasto,
+  Logistica,
   Musico,
   Show,
 } from './tipos';
-import { crearSemilla } from './semilla';
+import { crearSemilla, LOGISTICA_VACIA } from './semilla';
 import { cuentaMusico, hoyIso } from './calculos';
 
 // Almacén de la DEMO: los datos viven en el navegador (localStorage).
 // En la versión real estas mismas acciones escriben en Supabase; las
 // pantallas no cambian. Ver supabase/gestion/0001_esquema.sql.
 
-const CLAVE = 'gestion-demo-v1';
+const CLAVE = 'gestion-demo-v2';
 const id = () =>
   typeof crypto !== 'undefined' && crypto.randomUUID
     ? crypto.randomUUID()
     : Math.random().toString(36).slice(2);
 
 interface Acciones {
-  crearShow(s: Omit<Show, 'id' | 'estado' | 'cotizacionId'>, cotizacionId?: string): void;
+  crearShow(s: Omit<Show, 'id' | 'estado' | 'cotizacionId' | 'logistica'>, cotizacionId?: string): void;
+  guardarLogistica(showId: string, logistica: Logistica, viaticoPorPersona: number): void;
+  pagarViaticos(showId: string): void;
   cambiarEstadoShow(showId: string, estado: EstadoShow): void;
   registrarCobro(c: Omit<Cobro, 'id'>): void;
   registrarGasto(g: Omit<Gasto, 'id'>): void;
@@ -83,6 +86,8 @@ export function ProveedorGestion({ children }: { children: React.ReactNode }) {
           musicoId: m.id,
           valor: m.tarifaShow,
           nominaId: null,
+          viatico: 0,
+          viaticoPagado: false,
         })),
     [],
   );
@@ -96,11 +101,54 @@ export function ProveedorGestion({ children }: { children: React.ReactNode }) {
             ...d,
             shows: [
               ...d.shows,
-              { ...s, id: showId, estado: 'confirmado', cotizacionId: cotizacionId ?? null },
+              {
+                ...s,
+                id: showId,
+                estado: 'confirmado',
+                cotizacionId: cotizacionId ?? null,
+                logistica: LOGISTICA_VACIA,
+              },
             ],
             participaciones: [
               ...d.participaciones,
               ...participacionesDe(d, showId, s.agrupacionId),
+            ],
+          };
+        });
+      },
+      // El viático por persona se aplica a los integrantes que aún no lo recibieron.
+      guardarLogistica(showId, logistica, viaticoPorPersona) {
+        setDatos((d) => ({
+          ...d,
+          shows: d.shows.map((s) => (s.id === showId ? { ...s, logistica } : s)),
+          participaciones: d.participaciones.map((p) =>
+            p.showId === showId && !p.viaticoPagado ? { ...p, viatico: viaticoPorPersona } : p,
+          ),
+        }));
+      },
+      // Entregar los viáticos los saca de lo que se debe y los deja como gasto del show.
+      pagarViaticos(showId) {
+        setDatos((d) => {
+          const pendientes = d.participaciones.filter(
+            (p) => p.showId === showId && !p.viaticoPagado && p.viatico > 0,
+          );
+          if (!pendientes.length) return d;
+          const total = pendientes.reduce((t, p) => t + p.viatico, 0);
+          return {
+            ...d,
+            participaciones: d.participaciones.map((p) =>
+              p.showId === showId ? { ...p, viaticoPagado: true } : p,
+            ),
+            gastos: [
+              ...d.gastos,
+              {
+                id: id(),
+                showId,
+                fecha: hoyIso(),
+                categoria: 'viaticos',
+                monto: total,
+                descripcion: `Viáticos de ${pendientes.length} integrantes`,
+              },
             ],
           };
         });
@@ -157,6 +205,7 @@ export function ProveedorGestion({ children }: { children: React.ReactNode }) {
                 contratante: c.cliente,
                 valor: c.valor,
                 estado: 'confirmado',
+                logistica: LOGISTICA_VACIA,
               },
             ],
             participaciones: [

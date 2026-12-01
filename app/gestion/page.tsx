@@ -64,7 +64,8 @@ export default function PanelGestion() {
           <Cifra etiqueta="Por pagar a músicos" valor={pesosCortos(t.porPagar)} tono="alerta" />
         </div>
         <p className="mt-3 text-sm text-hueso-tenue">
-          {showsMes} shows en {nombreMes(mes)} · {pesos(t.adelantosVivos)} en adelantos sin descontar
+          {showsMes} shows en {nombreMes(mes)} · {pesos(t.adelantosVivos)} en adelantos sin descontar ·{' '}
+          {pesos(t.viaticosPorPagar)} en viáticos por entregar
         </p>
       </section>
 

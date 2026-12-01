@@ -27,7 +27,8 @@ create table musicos (
   id uuid primary key default gen_random_uuid(),
   agrupacion_id uuid not null references agrupaciones (id),
   nombre text not null,
-  rol text not null,
+  rol text not null, -- instrumento o cargo (acordeón, caja, asistente, conductor…)
+  cedula text,
   tarifa_show bigint not null check (tarifa_show >= 0),
   telefono text,
   activo boolean not null default true
@@ -64,7 +65,14 @@ create table shows (
   lugar text not null default 'Por definir',
   contratante text not null,
   valor bigint not null check (valor > 0),
-  estado estado_show not null default 'confirmado'
+  estado estado_show not null default 'confirmado',
+  -- Logística del evento
+  transporte text not null default '',
+  hora_salida time,
+  horas_viaje numeric(4, 1) not null default 0,
+  hotel text not null default '',
+  vestuario text not null default '',
+  observaciones text not null default ''
 );
 create index shows_fecha on shows (fecha);
 
@@ -107,6 +115,8 @@ create table participaciones (
   musico_id uuid not null references musicos (id),
   valor bigint not null check (valor >= 0),
   nomina_id uuid references nominas (id), -- null = aún no pagado
+  viatico bigint not null default 0 check (viatico >= 0),
+  viatico_pagado boolean not null default false,
   unique (show_id, musico_id)
 );
 

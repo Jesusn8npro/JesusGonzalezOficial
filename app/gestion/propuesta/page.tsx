@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import {
+  Bus,
   CalendarDays,
   FileText,
   HandCoins,
@@ -21,6 +22,12 @@ const MODULOS = [
     titulo: 'Calendario de shows',
     texto:
       'Todas las fechas de todas tus agrupaciones en un solo calendario. Avisa si una agrupación queda con dos shows el mismo día.',
+  },
+  {
+    Icono: Bus,
+    titulo: 'Logística de cada evento',
+    texto:
+      'Transporte, hora de salida, horas de viaje, hotel, vestuario, observaciones y viáticos por persona, con la lista de quienes viajan.',
   },
   {
     Icono: FileText,
@@ -54,9 +61,9 @@ const MODULOS = [
   },
   {
     Icono: Users,
-    titulo: 'Agrupaciones y músicos',
+    titulo: 'Agrupaciones e integrantes',
     texto:
-      'Cada agrupación con sus integrantes, roles y tarifas. Sabes cuánto cuesta sacar cada grupo antes de cotizar.',
+      'Cada integrante con nombre, cédula, instrumento, teléfono y tarifa, incluidos asistentes y conductores. Ves cuánto se le debe a cada uno.',
   },
 ];
 

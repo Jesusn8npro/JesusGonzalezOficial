@@ -14,7 +14,7 @@ import {
   pesosCortos,
   resumenShow,
 } from '../../../src/gestion/calculos';
-import type { CategoriaGasto, Show } from '../../../src/gestion/tipos';
+import type { CategoriaGasto, Logistica, Show } from '../../../src/gestion/tipos';
 import {
   Boton,
   Campo,
@@ -290,8 +290,11 @@ function DetalleShow({ show, alCerrar }: { show: Show | null; alCerrar: () => vo
         <div className="rounded-lg bg-tinta p-3">
           <p className="mb-1 text-xs uppercase tracking-wide text-hueso-tenue">Liquidación</p>
           <Fila a="Valor del show" b={pesos(show.valor)} />
-          <Fila a={`Nómina (${parts.length} músicos)`} b={`− ${pesos(r.nomina)}`} />
+          <Fila a={`Nómina (${parts.length} integrantes)`} b={`− ${pesos(r.nomina)}`} />
           <Fila a="Gastos" b={`− ${pesos(r.gastos)}`} />
+          {r.viaticosPendientes > 0 && (
+            <Fila a="Viáticos por entregar" b={`− ${pesos(r.viaticosPendientes)}`} />
+          )}
           <div className="mt-1 border-t border-[color:var(--linea)] pt-1">
             <Fila a="Utilidad" b={pesos(r.utilidad)} fuerte />
           </div>
@@ -333,6 +336,46 @@ function DetalleShow({ show, alCerrar }: { show: Show | null; alCerrar: () => vo
             </div>
           )}
         </div>
+
+        <div>
+          <p className="mb-1 text-xs uppercase tracking-wide text-hueso-tenue">
+            Integrantes que van ({parts.length})
+          </p>
+          <div className="divide-y divide-[color:var(--linea)]">
+            {parts.map((p) => {
+              const m = datos.musicos.find((x) => x.id === p.musicoId);
+              return (
+                <div key={p.id} className="flex items-center justify-between gap-3 py-2 text-sm">
+                  <span className="min-w-0">
+                    <span className="block truncate text-hueso">{m?.nombre ?? '—'}</span>
+                    <span className="block truncate text-xs text-hueso-tenue">
+                      {m?.rol} · CC {m?.cedula}
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-right tabular-nums">
+                    <span className="block text-hueso">{pesos(p.valor)}</span>
+                    {p.viatico > 0 && (
+                      <span className={`block text-xs ${p.viaticoPagado ? 'text-emerald-400' : 'text-amber-300'}`}>
+                        viático {pesos(p.viatico)} {p.viaticoPagado ? '· entregado' : '· se debe'}
+                      </span>
+                    )}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+          {r.viaticosPendientes > 0 && (
+            <Boton variante="secundario" className="mt-2" onClick={() => g.pagarViaticos(show.id)}>
+              Entregar viáticos ({pesos(r.viaticosPendientes)})
+            </Boton>
+          )}
+        </div>
+
+        <FormLogistica
+          key={show.id}
+          show={show}
+          viaticoActual={parts.find((p) => !p.viaticoPagado)?.viatico ?? parts[0]?.viatico ?? 0}
+        />
 
         <div>
           <p className="mb-1 text-xs uppercase tracking-wide text-hueso-tenue">Gastos del show</p>
@@ -403,5 +446,80 @@ function DetalleShow({ show, alCerrar }: { show: Show | null; alCerrar: () => vo
         )}
       </div>
     </Hoja>
+  );
+}
+
+function FormLogistica({ show, viaticoActual }: { show: Show; viaticoActual: number }) {
+  const { guardarLogistica } = useGestion();
+  const [l, setL] = useState<Logistica>(show.logistica);
+  const [viatico, setViatico] = useState(String(viaticoActual || ''));
+  const [guardado, setGuardado] = useState(false);
+  const cambiar = (campo: keyof Logistica, valor: string | number) => {
+    setL((x) => ({ ...x, [campo]: valor }));
+    setGuardado(false);
+  };
+
+  return (
+    <div>
+      <p className="mb-2 text-xs uppercase tracking-wide text-hueso-tenue">Logística del evento</p>
+      <div className="space-y-3">
+        <Campo
+          etiqueta="Transporte (bus, van, avión…)"
+          value={l.transporte}
+          onChange={(e) => cambiar('transporte', e.target.value)}
+        />
+        <div className="grid grid-cols-2 gap-3">
+          <Campo
+            etiqueta="Hora de salida"
+            type="time"
+            value={l.horaSalida}
+            onChange={(e) => cambiar('horaSalida', e.target.value)}
+          />
+          <Campo
+            etiqueta="Horas de viaje"
+            type="number"
+            inputMode="decimal"
+            min={0}
+            value={l.horasViaje || ''}
+            onChange={(e) => cambiar('horasViaje', Number(e.target.value))}
+          />
+        </div>
+        <Campo etiqueta="Hotel" value={l.hotel} onChange={(e) => cambiar('hotel', e.target.value)} />
+        <Campo
+          etiqueta="Vestuario"
+          value={l.vestuario}
+          onChange={(e) => cambiar('vestuario', e.target.value)}
+        />
+        <Campo
+          etiqueta="Viático por persona (COP)"
+          type="number"
+          inputMode="numeric"
+          min={0}
+          value={viatico}
+          onChange={(e) => {
+            setViatico(e.target.value);
+            setGuardado(false);
+          }}
+        />
+        <label className="block text-sm text-hueso-tenue">
+          Observaciones del evento
+          <textarea
+            rows={3}
+            value={l.observaciones}
+            onChange={(e) => cambiar('observaciones', e.target.value)}
+            className="mt-1 w-full rounded-lg border border-[color:var(--linea-fuerte)] bg-tinta px-3 py-2 text-base text-hueso outline-none focus:border-oro"
+          />
+        </label>
+        <Boton
+          variante="secundario"
+          onClick={() => {
+            guardarLogistica(show.id, l, Number(viatico) || 0);
+            setGuardado(true);
+          }}
+        >
+          {guardado ? 'Logística guardada' : 'Guardar logística'}
+        </Boton>
+      </div>
+    </div>
   );
 }

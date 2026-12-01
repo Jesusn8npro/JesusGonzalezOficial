@@ -1,7 +1,8 @@
-import type { Datos, Participacion } from './tipos';
+import type { Datos, Logistica, Musico, Participacion, Show } from './tipos';
 
-// Datos de ejemplo de la demo. Todo es ficticio: nombres, clientes y cifras.
-// Las fechas se calculan respecto a hoy para que la demo siempre se vea viva.
+// Datos de ejemplo de la muestra. Las agrupaciones llevan nombres de
+// artistas de AFO; integrantes, cédulas, clientes y cifras son inventados.
+// Las fechas se calculan respecto a hoy para que la muestra siempre se vea viva.
 
 export function fechaRelativa(dias: number): string {
   const d = new Date();
@@ -11,50 +12,110 @@ export function fechaRelativa(dias: number): string {
   return `${d.getFullYear()}-${m}-${dia}`;
 }
 
+export const LOGISTICA_VACIA: Logistica = {
+  transporte: '',
+  horaSalida: '',
+  horasViaje: 0,
+  hotel: '',
+  vestuario: '',
+  observaciones: '',
+};
+
+type Fila = [id: string, agrupacionId: string, nombre: string, rol: string, tarifa: number];
+
+const INTEGRANTES: Fila[] = [
+  ['m1', 'a1', 'Rafa Mendoza', 'Acordeón', 900000],
+  ['m2', 'a1', 'Kike Suárez', 'Caja', 400000],
+  ['m3', 'a1', 'Beto Oñate', 'Guacharaca', 350000],
+  ['m4', 'a1', 'Lucho Peralta', 'Bajo', 450000],
+  ['m5', 'a1', 'Dairo Cuello', 'Guitarra', 450000],
+  ['m6', 'a1', 'Yeiner Ochoa', 'Coros', 350000],
+  ['m7', 'a1', 'Toño Barros', 'Asistente', 200000],
+  ['m8', 'a2', 'Nando Arzuaga', 'Acordeón', 750000],
+  ['m9', 'a2', 'Tito Maestre', 'Caja', 350000],
+  ['m10', 'a2', 'Checo Brito', 'Guacharaca', 300000],
+  ['m11', 'a2', 'Mono Zabaleta', 'Bajo', 400000],
+  ['m12', 'a2', 'Jairo Pumarejo', 'Asistente', 180000],
+  ['m13', 'a3', 'Camilo Daza', 'Acordeón', 600000],
+  ['m14', 'a3', 'Jota Villazón', 'Caja', 300000],
+  ['m15', 'a3', 'Wicho Molina', 'Guacharaca', 280000],
+  ['m16', 'a3', 'Pipe Araújo', 'Bajo', 350000],
+];
+
+type FilaShow = [
+  id: string,
+  agrupacionId: string,
+  dias: number,
+  ciudad: string,
+  lugar: string,
+  contratante: string,
+  valor: number,
+  viatico: number,
+  logistica: Logistica,
+];
+
+const SHOWS: FilaShow[] = [
+  ['s1', 'a1', -24, 'Valledupar', 'Club Campestre', 'Familia Araújo', 18000000, 0,
+    { ...LOGISTICA_VACIA, transporte: 'Van propia', horaSalida: '18:00', horasViaje: 1, vestuario: 'Traje negro', observaciones: 'Show de 2 horas. Sonido del cliente.' }],
+  ['s2', 'a2', -17, 'Riohacha', 'Hotel Taroa', 'Alcaldía (fiestas)', 9000000, 60000,
+    { ...LOGISTICA_VACIA, transporte: 'Bus de 20 puestos', horaSalida: '13:00', horasViaje: 3, vestuario: 'Camisa blanca y jean', observaciones: 'Tarima al aire libre.' }],
+  ['s3', 'a1', -9, 'Barranquilla', 'Salón Jumbo', 'Eventos del Caribe SAS', 22000000, 80000,
+    { ...LOGISTICA_VACIA, transporte: 'Bus de 20 puestos', horaSalida: '10:00', horasViaje: 5, hotel: 'Hotel Barranquilla Plaza, 4 habitaciones', vestuario: 'Traje azul', observaciones: 'Prueba de sonido a las 17:00.' }],
+  ['s4', 'a3', -4, 'Santa Marta', 'Finca El Rodadero', 'Boda Pérez–Daza', 6000000, 50000,
+    { ...LOGISTICA_VACIA, transporte: 'Van alquilada', horaSalida: '14:00', horasViaje: 4, vestuario: 'Guayabera blanca', observaciones: 'Entrada sorpresa en el vals.' }],
+  ['s5', 'a1', 3, 'Bogotá', 'Salón Rojo', 'Grupo Andino', 28000000, 120000,
+    { ...LOGISTICA_VACIA, transporte: 'Avión + van en Bogotá', horaSalida: '06:00', horasViaje: 4, hotel: 'Hotel Tequendama, 4 habitaciones dobles', vestuario: 'Traje negro con corbata dorada', observaciones: 'Prueba de sonido a las 16:00. Llevar el acordeón de repuesto.' }],
+  ['s6', 'a2', 6, 'Maicao', 'Caseta La Frontera', 'Promotora Guajira', 8500000, 60000,
+    { ...LOGISTICA_VACIA, transporte: 'Bus de 20 puestos', horaSalida: '12:00', horasViaje: 4, vestuario: 'Camisa roja', observaciones: 'Dos tandas de 1 hora.' }],
+  ['s7', 'a3', 12, 'Cartagena', 'Casa colonial', 'Boda Lemaitre', 6500000, 70000, LOGISTICA_VACIA],
+  ['s8', 'a1', 19, 'Medellín', 'La Macarena', 'Feria privada', 26000000, 120000, LOGISTICA_VACIA],
+];
+
 export function crearSemilla(): Datos {
   const agrupaciones = [
-    { id: 'a1', nombre: 'Los Hijos del Valle', color: '#c9a84c' },
-    { id: 'a2', nombre: 'Brisa Sabanera', color: '#4fa3a5' },
-    { id: 'a3', nombre: 'Parranda Real', color: '#c96a4c' },
+    { id: 'a1', nombre: 'Farid Ortiz', color: '#d4af37' },
+    { id: 'a2', nombre: 'Cande Zuleta', color: '#4fa3a5' },
+    { id: 'a3', nombre: 'Kaleth Mau', color: '#c96a4c' },
   ];
 
-  const musicos = [
-    { id: 'm1', agrupacionId: 'a1', nombre: 'Camilo Daza', rol: 'Cantante', tarifaShow: 900000 },
-    { id: 'm2', agrupacionId: 'a1', nombre: 'Rafa Mendoza', rol: 'Acordeón', tarifaShow: 800000 },
-    { id: 'm3', agrupacionId: 'a1', nombre: 'Kike Suárez', rol: 'Caja', tarifaShow: 350000 },
-    { id: 'm4', agrupacionId: 'a1', nombre: 'Beto Oñate', rol: 'Guacharaca', tarifaShow: 300000 },
-    { id: 'm5', agrupacionId: 'a1', nombre: 'Lucho Peralta', rol: 'Bajo', tarifaShow: 400000 },
-    { id: 'm6', agrupacionId: 'a2', nombre: 'Dairo Cuello', rol: 'Cantante', tarifaShow: 700000 },
-    { id: 'm7', agrupacionId: 'a2', nombre: 'Nando Arzuaga', rol: 'Acordeón', tarifaShow: 650000 },
-    { id: 'm8', agrupacionId: 'a2', nombre: 'Tito Maestre', rol: 'Caja', tarifaShow: 300000 },
-    { id: 'm9', agrupacionId: 'a2', nombre: 'Yeiner Ochoa', rol: 'Guacharaca', tarifaShow: 250000 },
-    { id: 'm10', agrupacionId: 'a3', nombre: 'Jota Villazón', rol: 'Cantante', tarifaShow: 600000 },
-    { id: 'm11', agrupacionId: 'a3', nombre: 'Mono Zabaleta', rol: 'Acordeón', tarifaShow: 550000 },
-    { id: 'm12', agrupacionId: 'a3', nombre: 'Checo Brito', rol: 'Caja', tarifaShow: 280000 },
-  ];
+  const musicos: Musico[] = INTEGRANTES.map(([id, agrupacionId, nombre, rol, tarifaShow], i) => ({
+    id,
+    agrupacionId,
+    nombre,
+    rol,
+    tarifaShow,
+    // Cédulas y teléfonos de relleno, claramente ficticios.
+    cedula: `1.000.000.${String(i + 101)}`,
+    telefono: `300 000 0${String(i + 101)}`,
+  }));
 
-  const shows = [
-    { id: 's1', agrupacionId: 'a1', cotizacionId: null, fecha: fechaRelativa(-24), ciudad: 'Valledupar', lugar: 'Club Campestre', contratante: 'Familia Araújo', valor: 9000000, estado: 'realizado' as const },
-    { id: 's2', agrupacionId: 'a2', cotizacionId: null, fecha: fechaRelativa(-17), ciudad: 'Riohacha', lugar: 'Hotel Taroa', contratante: 'Alcaldía (fiestas)', valor: 6500000, estado: 'realizado' as const },
-    { id: 's3', agrupacionId: 'a1', cotizacionId: null, fecha: fechaRelativa(-9), ciudad: 'Barranquilla', lugar: 'Salón Jumbo', contratante: 'Eventos del Caribe SAS', valor: 11000000, estado: 'realizado' as const },
-    { id: 's4', agrupacionId: 'a3', cotizacionId: null, fecha: fechaRelativa(-4), ciudad: 'Santa Marta', lugar: 'Finca El Rodadero', contratante: 'Boda Pérez–Daza', valor: 5000000, estado: 'realizado' as const },
-    { id: 's5', agrupacionId: 'a1', cotizacionId: 'c4', fecha: fechaRelativa(3), ciudad: 'Bogotá', lugar: 'Salón Rojo', contratante: 'Grupo Andino', valor: 14000000, estado: 'confirmado' as const },
-    { id: 's6', agrupacionId: 'a2', cotizacionId: null, fecha: fechaRelativa(6), ciudad: 'Maicao', lugar: 'Caseta La Frontera', contratante: 'Promotora Guajira', valor: 6000000, estado: 'confirmado' as const },
-    { id: 's7', agrupacionId: 'a3', cotizacionId: null, fecha: fechaRelativa(12), ciudad: 'Cartagena', lugar: 'Casa colonial', contratante: 'Boda Lemaitre', valor: 5500000, estado: 'confirmado' as const },
-    { id: 's8', agrupacionId: 'a1', cotizacionId: null, fecha: fechaRelativa(19), ciudad: 'Medellín', lugar: 'La Macarena', contratante: 'Feria privada', valor: 13000000, estado: 'confirmado' as const },
-  ];
+  const shows: Show[] = SHOWS.map(([id, agrupacionId, dias, ciudad, lugar, contratante, valor, , logistica]) => ({
+    id,
+    agrupacionId,
+    cotizacionId: id === 's5' ? 'c4' : null,
+    fecha: fechaRelativa(dias),
+    ciudad,
+    lugar,
+    contratante,
+    valor,
+    estado: dias < 0 ? 'realizado' : 'confirmado',
+    logistica,
+  }));
 
-  // Cada show genera una participación por músico de su agrupación.
-  const participaciones: Participacion[] = shows.flatMap((s) =>
+  // Cada show genera una participación por integrante de su agrupación.
+  // Los viáticos de los shows ya hechos se dan por entregados, salvo el último.
+  const participaciones: Participacion[] = SHOWS.flatMap(([showId, agrupacionId, dias, , , , , viatico]) =>
     musicos
-      .filter((m) => m.agrupacionId === s.agrupacionId)
+      .filter((m) => m.agrupacionId === agrupacionId)
       .map((m) => ({
-        id: `p-${s.id}-${m.id}`,
-        showId: s.id,
+        id: `p-${showId}-${m.id}`,
+        showId,
         musicoId: m.id,
         valor: m.tarifaShow,
         // El primer show ya se pagó en la nómina n-<músico>.
-        nominaId: s.id === 's1' ? `n-${m.id}` : null,
+        nominaId: showId === 's1' ? `n-${m.id}` : null,
+        viatico,
+        viaticoPagado: dias < 0 && showId !== 's4',
       })),
   );
 
@@ -76,35 +137,36 @@ export function crearSemilla(): Datos {
     participaciones,
     nominas,
     cotizaciones: [
-      { id: 'c1', agrupacionId: 'a1', cliente: 'Festival del Río', ciudad: 'Montería', fechaEvento: fechaRelativa(33), valor: 15000000, estado: 'pendiente', notas: 'Piden tarima y sonido incluidos.', creada: fechaRelativa(-2) },
-      { id: 'c2', agrupacionId: 'a2', cliente: 'Empresa Cerrejón (fin de año)', ciudad: 'Albania', fechaEvento: fechaRelativa(26), valor: 7000000, estado: 'analizando', notas: 'El cliente está comparando con otra agrupación.', creada: fechaRelativa(-5) },
-      { id: 'c3', agrupacionId: 'a3', cliente: 'Cumpleaños Sra. Marta', ciudad: 'Valledupar', fechaEvento: fechaRelativa(15), valor: 4500000, estado: 'pendiente', notas: '', creada: fechaRelativa(-1) },
-      { id: 'c4', agrupacionId: 'a1', cliente: 'Grupo Andino', ciudad: 'Bogotá', fechaEvento: fechaRelativa(3), valor: 14000000, estado: 'aprobada', notas: 'Aprobada, ya es show.', creada: fechaRelativa(-20) },
-      { id: 'c5', agrupacionId: 'a2', cliente: 'Discoteca Kapital', ciudad: 'Sincelejo', fechaEvento: fechaRelativa(8), valor: 8000000, estado: 'rechazada', notas: 'Se salía del presupuesto del cliente.', creada: fechaRelativa(-12) },
+      { id: 'c1', agrupacionId: 'a1', cliente: 'Festival del Río', ciudad: 'Montería', fechaEvento: fechaRelativa(33), valor: 30000000, estado: 'pendiente', notas: 'Piden tarima y sonido incluidos.', creada: fechaRelativa(-2) },
+      { id: 'c2', agrupacionId: 'a2', cliente: 'Empresa minera (fin de año)', ciudad: 'Albania', fechaEvento: fechaRelativa(26), valor: 9500000, estado: 'analizando', notas: 'El cliente está comparando con otra agrupación.', creada: fechaRelativa(-5) },
+      { id: 'c3', agrupacionId: 'a3', cliente: 'Cumpleaños Sra. Marta', ciudad: 'Valledupar', fechaEvento: fechaRelativa(15), valor: 5500000, estado: 'pendiente', notas: '', creada: fechaRelativa(-1) },
+      { id: 'c4', agrupacionId: 'a1', cliente: 'Grupo Andino', ciudad: 'Bogotá', fechaEvento: fechaRelativa(3), valor: 28000000, estado: 'aprobada', notas: 'Aprobada, ya es show.', creada: fechaRelativa(-20) },
+      { id: 'c5', agrupacionId: 'a2', cliente: 'Discoteca Kapital', ciudad: 'Sincelejo', fechaEvento: fechaRelativa(8), valor: 10000000, estado: 'rechazada', notas: 'Se salía del presupuesto del cliente.', creada: fechaRelativa(-12) },
     ],
     cobros: [
-      { id: 'k1', showId: 's1', fecha: fechaRelativa(-40), monto: 4500000, nota: 'Anticipo 50 %' },
-      { id: 'k2', showId: 's1', fecha: fechaRelativa(-24), monto: 4500000, nota: 'Saldo' },
-      { id: 'k3', showId: 's2', fecha: fechaRelativa(-30), monto: 3250000, nota: 'Anticipo 50 %' },
-      { id: 'k4', showId: 's3', fecha: fechaRelativa(-20), monto: 5500000, nota: 'Anticipo 50 %' },
-      { id: 'k5', showId: 's3', fecha: fechaRelativa(-9), monto: 5500000, nota: 'Saldo' },
-      { id: 'k6', showId: 's4', fecha: fechaRelativa(-15), monto: 2500000, nota: 'Anticipo 50 %' },
-      { id: 'k7', showId: 's5', fecha: fechaRelativa(-10), monto: 7000000, nota: 'Anticipo 50 %' },
-      { id: 'k8', showId: 's6', fecha: fechaRelativa(-3), monto: 2000000, nota: 'Anticipo' },
+      { id: 'k1', showId: 's1', fecha: fechaRelativa(-40), monto: 9000000, nota: 'Anticipo 50 %' },
+      { id: 'k2', showId: 's1', fecha: fechaRelativa(-24), monto: 9000000, nota: 'Saldo' },
+      { id: 'k3', showId: 's2', fecha: fechaRelativa(-30), monto: 4500000, nota: 'Anticipo 50 %' },
+      { id: 'k4', showId: 's3', fecha: fechaRelativa(-20), monto: 11000000, nota: 'Anticipo 50 %' },
+      { id: 'k5', showId: 's3', fecha: fechaRelativa(-9), monto: 11000000, nota: 'Saldo' },
+      { id: 'k6', showId: 's4', fecha: fechaRelativa(-15), monto: 3000000, nota: 'Anticipo 50 %' },
+      { id: 'k7', showId: 's5', fecha: fechaRelativa(-10), monto: 14000000, nota: 'Anticipo 50 %' },
+      { id: 'k8', showId: 's6', fecha: fechaRelativa(-3), monto: 3000000, nota: 'Anticipo' },
     ],
     gastos: [
-      { id: 'g1', showId: 's1', fecha: fechaRelativa(-24), categoria: 'transporte', monto: 600000, descripcion: 'Buseta ida y vuelta' },
-      { id: 'g2', showId: 's2', fecha: fechaRelativa(-17), categoria: 'transporte', monto: 900000, descripcion: 'Transporte a Riohacha' },
-      { id: 'g3', showId: 's2', fecha: fechaRelativa(-17), categoria: 'viaticos', monto: 320000, descripcion: 'Comidas del grupo' },
-      { id: 'g4', showId: 's3', fecha: fechaRelativa(-9), categoria: 'hotel', monto: 1100000, descripcion: '3 habitaciones, 1 noche' },
-      { id: 'g5', showId: 's3', fecha: fechaRelativa(-9), categoria: 'transporte', monto: 1200000, descripcion: 'Van + peajes' },
-      { id: 'g6', showId: 's4', fecha: fechaRelativa(-4), categoria: 'sonido', monto: 800000, descripcion: 'Alquiler de sonido' },
-      { id: 'g7', showId: null, fecha: fechaRelativa(-12), categoria: 'oficina', monto: 450000, descripcion: 'Publicidad en redes' },
+      { id: 'g1', showId: 's1', fecha: fechaRelativa(-24), categoria: 'transporte', monto: 400000, descripcion: 'Gasolina y peajes' },
+      { id: 'g2', showId: 's2', fecha: fechaRelativa(-17), categoria: 'transporte', monto: 1100000, descripcion: 'Bus a Riohacha' },
+      { id: 'g3', showId: 's2', fecha: fechaRelativa(-17), categoria: 'viaticos', monto: 300000, descripcion: 'Viáticos de 5 integrantes' },
+      { id: 'g4', showId: 's3', fecha: fechaRelativa(-9), categoria: 'hotel', monto: 1400000, descripcion: '4 habitaciones, 1 noche' },
+      { id: 'g5', showId: 's3', fecha: fechaRelativa(-9), categoria: 'transporte', monto: 1800000, descripcion: 'Bus + peajes' },
+      { id: 'g6', showId: 's3', fecha: fechaRelativa(-9), categoria: 'viaticos', monto: 560000, descripcion: 'Viáticos de 7 integrantes' },
+      { id: 'g7', showId: 's4', fecha: fechaRelativa(-4), categoria: 'transporte', monto: 900000, descripcion: 'Van alquilada' },
+      { id: 'g8', showId: null, fecha: fechaRelativa(-12), categoria: 'oficina', monto: 450000, descripcion: 'Publicidad en redes' },
     ],
     adelantos: [
-      { id: 'd1', musicoId: 'm2', fecha: fechaRelativa(-6), monto: 300000, nota: 'Arreglo del acordeón', nominaId: null },
-      { id: 'd2', musicoId: 'm3', fecha: fechaRelativa(-3), monto: 150000, nota: 'Adelanto personal', nominaId: null },
-      { id: 'd3', musicoId: 'm6', fecha: fechaRelativa(-8), monto: 200000, nota: 'Adelanto personal', nominaId: null },
+      { id: 'd1', musicoId: 'm1', fecha: fechaRelativa(-6), monto: 300000, nota: 'Arreglo del acordeón', nominaId: null },
+      { id: 'd2', musicoId: 'm2', fecha: fechaRelativa(-3), monto: 150000, nota: 'Adelanto personal', nominaId: null },
+      { id: 'd3', musicoId: 'm8', fecha: fechaRelativa(-8), monto: 200000, nota: 'Adelanto personal', nominaId: null },
     ],
   };
 }
