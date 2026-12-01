@@ -233,3 +233,84 @@ export function recomendaciones(datos: Datos): { titulo: string; detalle: string
 
   return lista;
 }
+
+export interface Aviso {
+  id: string;
+  titulo: string;
+  detalle: string;
+  href: string;
+}
+
+/** Avisos de la campana: lo que el dueño debería saber hoy. */
+export function avisos(datos: Datos): Aviso[] {
+  const lista: Aviso[] = [];
+  const hoy = hoyIso();
+  const nombre = (id: string) => datos.agrupaciones.find((a) => a.id === id)?.nombre ?? '';
+  const dias = (iso: string) => Math.round((aFecha(iso).getTime() - aFecha(hoy).getTime()) / 86400000);
+
+  datos.cotizaciones
+    .filter((c) => c.estado === 'pendiente' && c.valor === 0)
+    .forEach((c) =>
+      lista.push({
+        id: `sol-${c.id}`,
+        titulo: `Nueva solicitud desde el sitio web`,
+        detalle: `${c.cliente} quiere a ${nombre(c.agrupacionId)} en ${c.ciudad} (${fechaCorta(c.fechaEvento)}). Ponle valor a la cotización.`,
+        href: '/gestion/cotizaciones',
+      }),
+    );
+
+  datos.shows
+    .filter((s) => s.estado === 'confirmado' && dias(s.fecha) >= 0 && dias(s.fecha) <= 7)
+    .forEach((s) => {
+      const d = dias(s.fecha);
+      lista.push({
+        id: `prox-${s.id}`,
+        titulo: `${nombre(s.agrupacionId)} toca ${d === 0 ? 'hoy' : d === 1 ? 'mañana' : `en ${d} días`}`,
+        detalle: `${s.lugar}, ${s.ciudad} · ${s.contratante}.`,
+        href: '/gestion/shows',
+      });
+      const r = resumenShow(datos, s);
+      if (r.viaticosPendientes > 0)
+        lista.push({
+          id: `via-${s.id}`,
+          titulo: `Viáticos por entregar: ${pesos(r.viaticosPendientes)}`,
+          detalle: `Para el show de ${nombre(s.agrupacionId)} en ${s.ciudad} (${fechaCorta(s.fecha)}).`,
+          href: '/gestion/shows',
+        });
+    });
+
+  datos.shows
+    .filter((s) => s.estado === 'confirmado' && dias(s.fecha) >= 0 && dias(s.fecha) <= 14 && !s.logistica.transporte)
+    .forEach((s) =>
+      lista.push({
+        id: `log-${s.id}`,
+        titulo: `Falta la logística de ${s.ciudad}`,
+        detalle: `${nombre(s.agrupacionId)}, ${fechaCorta(s.fecha)}: sin transporte ni hotel definidos.`,
+        href: '/gestion/shows',
+      }),
+    );
+
+  datos.shows
+    .filter((s) => s.estado === 'realizado')
+    .forEach((s) => {
+      const falta = resumenShow(datos, s).porCobrar;
+      if (falta > 0)
+        lista.push({
+          id: `cobro-${s.id}`,
+          titulo: `${s.contratante} te debe ${pesos(falta)}`,
+          detalle: `Saldo del show de ${nombre(s.agrupacionId)} en ${s.ciudad}, ya realizado.`,
+          href: '/gestion/shows',
+        });
+    });
+
+  const porPagar = totales(datos).porPagar;
+  if (porPagar > 0)
+    lista.push({
+      id: `nomina-${porPagar}`,
+      titulo: `Nómina por pagar: ${pesos(porPagar)}`,
+      detalle: 'Hay músicos con shows realizados sin pagar.',
+      href: '/gestion/nomina',
+    });
+
+  return lista;
+}

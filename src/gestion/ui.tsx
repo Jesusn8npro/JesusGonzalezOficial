@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 
 // Piezas de interfaz compartidas por las pantallas de /gestion.
@@ -15,11 +15,36 @@ export function Tarjeta({
 }) {
   return (
     <div
-      className={`rounded-[var(--radius-tarjeta)] border border-[color:var(--linea)] bg-tinta-2 p-4 ${className}`}
+      className={`g-tarjeta rounded-[var(--radius-tarjeta)] border border-[color:var(--linea)] bg-tinta-2 p-4 ${className}`}
     >
       {children}
     </div>
   );
+}
+
+/** Número que sube hasta su valor al aparecer o cambiar. */
+export function Contando({ valor, formato }: { valor: number; formato: (n: number) => string }) {
+  const [visto, setVisto] = useState(valor);
+  const desde = useRef(0);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setVisto(valor);
+      return;
+    }
+    const inicio = desde.current;
+    const t0 = performance.now();
+    let cuadro = 0;
+    const paso = (t: number) => {
+      const k = Math.min((t - t0) / 700, 1);
+      const suave = 1 - Math.pow(1 - k, 3);
+      setVisto(inicio + (valor - inicio) * suave);
+      if (k < 1) cuadro = requestAnimationFrame(paso);
+      else desde.current = valor;
+    };
+    cuadro = requestAnimationFrame(paso);
+    return () => cancelAnimationFrame(cuadro);
+  }, [valor]);
+  return <>{formato(Math.round(visto))}</>;
 }
 
 export function Titulo({ children, accion }: { children: React.ReactNode; accion?: React.ReactNode }) {
@@ -37,13 +62,13 @@ export function Cifra({
   tono = 'normal',
 }: {
   etiqueta: string;
-  valor: string;
+  valor: React.ReactNode;
   tono?: 'normal' | 'bien' | 'alerta';
 }) {
   const color =
     tono === 'bien' ? 'text-emerald-400' : tono === 'alerta' ? 'text-amber-400' : 'text-hueso';
   return (
-    <Tarjeta className="p-3.5">
+    <Tarjeta className="g-cifra p-3.5">
       <p className="text-xs text-hueso-tenue">{etiqueta}</p>
       <p className={`mt-1 text-xl font-semibold tabular-nums ${color}`}>{valor}</p>
     </Tarjeta>

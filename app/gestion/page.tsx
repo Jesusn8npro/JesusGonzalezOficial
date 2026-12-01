@@ -16,7 +16,7 @@ import {
   resumenShow,
   totales,
 } from '../../src/gestion/calculos';
-import { Boton, Cifra, Etiqueta, Tarjeta, Titulo, Vacio } from '../../src/gestion/ui';
+import { Boton, Cifra, Contando, Etiqueta, Tarjeta, Titulo, Vacio } from '../../src/gestion/ui';
 
 export default function PanelGestion() {
   const { datos, reiniciar } = useGestion();
@@ -52,8 +52,8 @@ export default function PanelGestion() {
         <Link href="/gestion/propuesta" className="mt-2 inline-flex items-center gap-1 font-semibold text-oro-claro">
           Ver qué incluye y cuándo se entrega <ArrowRight size={14} />
         </Link>
-        <Link href="/gestion/artistas" className="mt-2 flex items-center gap-1 font-semibold text-oro-claro">
-          Ver el catálogo público de artistas <ArrowRight size={14} />
+        <Link href="/gestion/sitio" className="mt-2 flex items-center gap-1 font-semibold text-oro-claro">
+          Ver el sitio web público de AFO <ArrowRight size={14} />
         </Link>
       </section>
 
@@ -61,10 +61,10 @@ export default function PanelGestion() {
         <p className="text-sm text-hueso-tenue">Últimos 30 días</p>
         <h1 className="font-display text-2xl font-semibold">Así va el negocio</h1>
         <div className="mt-4 grid grid-cols-2 gap-3">
-          <Cifra etiqueta="Entró" valor={pesosCortos(flujo.ingresos)} tono="bien" />
-          <Cifra etiqueta="Salió" valor={pesosCortos(flujo.egresos)} />
-          <Cifra etiqueta="Por cobrar a clientes" valor={pesosCortos(t.porCobrar)} tono="alerta" />
-          <Cifra etiqueta="Por pagar a músicos" valor={pesosCortos(t.porPagar)} tono="alerta" />
+          <Cifra etiqueta="Entró" valor={<Contando valor={flujo.ingresos} formato={pesosCortos} />} tono="bien" />
+          <Cifra etiqueta="Salió" valor={<Contando valor={flujo.egresos} formato={pesosCortos} />} />
+          <Cifra etiqueta="Por cobrar a clientes" valor={<Contando valor={t.porCobrar} formato={pesosCortos} />} tono="alerta" />
+          <Cifra etiqueta="Por pagar a músicos" valor={<Contando valor={t.porPagar} formato={pesosCortos} />} tono="alerta" />
         </div>
         <p className="mt-3 text-sm text-hueso-tenue">
           {showsMes} shows en {nombreMes(mes)} · {pesos(t.adelantosVivos)} en adelantos sin descontar ·{' '}
@@ -76,7 +76,7 @@ export default function PanelGestion() {
         <Titulo>Tu ganancia como dueño</Titulo>
         <Tarjeta>
           <p className="text-3xl font-semibold tabular-nums text-oro-claro">
-            {pesos(ganancia.total)}
+            <Contando valor={ganancia.total} formato={pesos} />
           </p>
           <p className="mt-1 text-sm text-hueso-tenue">
             Lo que te queda de {ganancia.shows} shows realizados, después de pagar músicos y
