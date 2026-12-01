@@ -21,7 +21,10 @@ export interface Musico {
   id: string;
   agrupacionId: string;
   nombre: string;
+  /** Instrumento o cargo: acordeón, caja, asistente, conductor… */
   rol: string;
+  cedula: string;
+  telefono: string;
   tarifaShow: number;
 }
 
@@ -37,6 +40,16 @@ export interface Cotizacion {
   creada: string;
 }
 
+/** Todo lo del viaje y el montaje de un show. */
+export interface Logistica {
+  transporte: string;
+  horaSalida: string;
+  horasViaje: number;
+  hotel: string;
+  vestuario: string;
+  observaciones: string;
+}
+
 export interface Show {
   id: string;
   agrupacionId: string;
@@ -47,6 +60,7 @@ export interface Show {
   contratante: string;
   valor: number;
   estado: EstadoShow;
+  logistica: Logistica;
 }
 
 /** Plata que entra: anticipos y saldos que paga el contratante. */
@@ -75,6 +89,9 @@ export interface Participacion {
   musicoId: string;
   valor: number;
   nominaId: string | null;
+  /** Viático de este integrante para este show y si ya se le entregó. */
+  viatico: number;
+  viaticoPagado: boolean;
 }
 
 /** Plata entregada por adelantado. nominaId null = aún no se ha descontado. */
