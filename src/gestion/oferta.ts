@@ -3,13 +3,13 @@
 // sugeridos, no una cotización cerrada.
 
 export const OFERTA = {
-  producto: 'Tarima',
-  cliente: 'tu empresa', // p. ej. 'AFO Producciones'
+  cliente: 'AFO · Andrés Farid Ortiz Music S.A.S',
   presentadoPor: 'Jesús González',
   whatsapp: '', // número con indicativo, sin +: '573001234567'. Vacío = sin botón.
 
-  fase1: { precio: 10_000_000, semanas: 5 },
-  fase2: { precio: 5_000_000, semanas: 3 },
+  // Plazos como texto: ajústalos a lo que le vayas a prometer.
+  fase1: { precio: 10_000_000, plazo: 'entrega en pocos días' },
+  fase2: { precio: 5_000_000, plazo: 'cuando tú quieras' },
 
   planes: [
     {

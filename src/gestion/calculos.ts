@@ -144,3 +144,80 @@ export function utilidadPorAgrupacion(datos: Datos) {
     };
   });
 }
+
+/** Lo que le queda al dueño: utilidad de los shows realizados menos gastos generales. */
+export function gananciaDueno(datos: Datos) {
+  const porAgrupacion = utilidadPorAgrupacion(datos);
+  const deShows = suma(porAgrupacion.map((p) => p.utilidad));
+  const generales = suma(datos.gastos.filter((g) => g.showId === null).map((g) => g.monto));
+  return { deShows, generales, total: deShows - generales, shows: suma(porAgrupacion.map((p) => p.shows)) };
+}
+
+/**
+ * Recomendaciones del asistente. En la muestra salen de reglas fijas sobre
+ * los datos; en la versión real las redacta una IA con la información real.
+ */
+export function recomendaciones(datos: Datos): { titulo: string; detalle: string }[] {
+  const lista: { titulo: string; detalle: string }[] = [];
+  const hoy = hoyIso();
+  const nombre = (id: string) => datos.agrupaciones.find((a) => a.id === id)?.nombre ?? '';
+
+  const vencidos = datos.shows
+    .filter((s) => s.estado === 'realizado')
+    .map((s) => ({ s, falta: resumenShow(datos, s).porCobrar }))
+    .filter((x) => x.falta > 0);
+  if (vencidos.length) {
+    const total = suma(vencidos.map((x) => x.falta));
+    lista.push({
+      titulo: `Cobra ${pesos(total)} de shows que ya se hicieron`,
+      detalle: vencidos.map((x) => `${x.s.contratante} debe ${pesos(x.falta)}`).join(' · '),
+    });
+  }
+
+  const sinAnticipo = datos.shows.filter(
+    (s) => s.estado === 'confirmado' && s.fecha >= hoy && resumenShow(datos, s).cobrado === 0,
+  );
+  if (sinAnticipo.length) {
+    lista.push({
+      titulo: `${sinAnticipo.length} ${sinAnticipo.length === 1 ? 'show confirmado no tiene' : 'shows confirmados no tienen'} anticipo`,
+      detalle: `${sinAnticipo.map((s) => `${s.contratante} (${fechaCorta(s.fecha)})`).join(' · ')}. Pide el anticipo antes de viajar.`,
+    });
+  }
+
+  const abiertas = datos.cotizaciones.filter(
+    (c) => c.estado === 'pendiente' || c.estado === 'analizando',
+  );
+  if (abiertas.length) {
+    lista.push({
+      titulo: `Hay ${pesos(suma(abiertas.map((c) => c.valor)))} en cotizaciones sin cerrar`,
+      detalle: `${abiertas.map((c) => c.cliente).join(' · ')}. Un seguimiento esta semana puede convertirlas en shows.`,
+    });
+  }
+
+  const ranking = utilidadPorAgrupacion(datos)
+    .filter((p) => p.shows > 0)
+    .map((p) => ({ ...p, margen: p.utilidad / p.facturado }))
+    .sort((a, b) => b.margen - a.margen);
+  if (ranking.length > 1) {
+    const mejor = ranking[0];
+    const peor = ranking[ranking.length - 1];
+    lista.push({
+      titulo: `${mejor.agrupacion.nombre} es la que más te deja por show`,
+      detalle: `Te queda el ${Math.round(mejor.margen * 100)} % de lo que factura; ${peor.agrupacion.nombre} deja el ${Math.round(peor.margen * 100)} %. Revisa los gastos de viaje o la tarifa de ${peor.agrupacion.nombre}.`,
+    });
+  }
+
+  const caros = datos.shows
+    .filter((s) => s.estado === 'realizado')
+    .map((s) => ({ s, r: resumenShow(datos, s) }))
+    .filter((x) => x.r.gastos / x.s.valor > 0.18);
+  if (caros.length) {
+    const x = caros[0];
+    lista.push({
+      titulo: `El show de ${x.s.ciudad} gastó mucho en logística`,
+      detalle: `${nombre(x.s.agrupacionId)}: ${pesos(x.r.gastos)} en gastos, el ${Math.round((x.r.gastos / x.s.valor) * 100)} % del valor del show. Cotiza el transporte y el hotel aparte en ciudades lejanas.`,
+    });
+  }
+
+  return lista;
+}

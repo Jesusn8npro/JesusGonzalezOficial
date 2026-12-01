@@ -8,6 +8,7 @@ import {
   Users,
   ShieldCheck,
   Smartphone,
+  Sparkles,
   ArrowRight,
   Check,
 } from 'lucide-react';
@@ -44,6 +45,12 @@ const MODULOS = [
     titulo: 'Tu plata, clara',
     texto:
       'Cuánto entró, cuánto salió y cuánto te queda cada mes. Cuánto te deben los clientes y cuánto deja cada agrupación.',
+  },
+  {
+    Icono: Sparkles,
+    titulo: 'Asistente con inteligencia artificial',
+    texto:
+      'Revisa tu información y te recomienda qué cobrar, qué agrupación deja más, dónde se te va la plata y qué mejorar.',
   },
   {
     Icono: Users,
@@ -104,6 +111,14 @@ export default function Propuesta() {
   return (
     <div className="mx-auto max-w-3xl px-4 pb-20">
       <header className="py-14">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/gestion/logo-afo.jpg"
+          alt="AFO · Andrés Farid Ortiz Music S.A.S"
+          width={945}
+          height={597}
+          className="mb-8 h-28 w-auto"
+        />
         <p className="text-sm uppercase tracking-widest text-oro-claro">
           Propuesta para {OFERTA.cliente}
         </p>
@@ -111,7 +126,7 @@ export default function Propuesta() {
           Shows, músicos y plata de tus agrupaciones, en orden y en tu celular.
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-hueso-tenue">
-          {OFERTA.producto} es una aplicación hecha a tu medida para llevar el calendario, las
+          Una aplicación hecha a tu medida para llevar el calendario, las
           cotizaciones, los adelantos, la nómina y las cuentas de todas las agrupaciones que
           manejas.
         </p>
@@ -120,7 +135,7 @@ export default function Propuesta() {
             href="/gestion"
             className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-oro px-5 font-semibold text-tinta hover:bg-oro-claro"
           >
-            Probar la demo <ArrowRight size={18} />
+            Probar la muestra <ArrowRight size={18} />
           </Link>
           <a
             href="#inversion"
@@ -130,7 +145,8 @@ export default function Propuesta() {
           </a>
         </div>
         <p className="mt-4 flex items-center gap-2 text-sm text-hueso-tenue">
-          <Smartphone size={16} /> La demo trae datos de ejemplo. Ábrela en el celular y tócalo todo.
+          <Smartphone size={16} /> La muestra trae datos de ejemplo. Ábrela en el celular y pruébalo
+          todo; la versión real trabaja con tu información.
         </p>
       </header>
 
@@ -225,11 +241,11 @@ export default function Propuesta() {
         <ol className="space-y-4">
           {[
             {
-              t: `Fase 1 · ${OFERTA.fase1.semanas} semanas`,
-              d: 'Todo lo que ves en la demo, con tus agrupaciones, músicos y tarifas reales, acceso con usuario y contraseña, y capacitación.',
+              t: `Fase 1 · ${OFERTA.fase1.plazo}`,
+              d: 'Todo lo que ves en la muestra, conectado a una base de datos real con tus agrupaciones, músicos y tarifas, acceso con usuario y contraseña, y capacitación.',
             },
             {
-              t: `Fase 2 · ${OFERTA.fase2.semanas} semanas (cuando tú quieras)`,
+              t: `Fase 2 · ${OFERTA.fase2.plazo}`,
               d: 'Las mejoras de abajo, en el orden que más te sirva.',
             },
           ].map((p, i) => (
@@ -316,7 +332,7 @@ export default function Propuesta() {
             href="/gestion"
             className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-oro px-5 font-semibold text-tinta hover:bg-oro-claro"
           >
-            Abrir la demo <ArrowRight size={18} />
+            Abrir la muestra <ArrowRight size={18} />
           </Link>
           {OFERTA.whatsapp && (
             <a

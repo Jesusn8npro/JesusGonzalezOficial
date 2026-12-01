@@ -119,7 +119,7 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){try{var k='tema',t=localStorage.getItem(k);if(t!=='claro'&&t!=='oscuro'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'claro':'oscuro';}document.documentElement.dataset.tema=t;}catch(e){document.documentElement.dataset.tema='oscuro';}})();",
+              "(function(){try{var k='tema',t=localStorage.getItem(k);if(t!=='claro'){t='oscuro';}document.documentElement.dataset.tema=t;}catch(e){document.documentElement.dataset.tema='oscuro';}})();",
           }}
         />
       </head>
