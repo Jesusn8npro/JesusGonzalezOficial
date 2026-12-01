@@ -7,9 +7,11 @@ export const OFERTA = {
   presentadoPor: 'Jesús González',
   whatsapp: '', // número con indicativo, sin +: '573001234567'. Vacío = sin botón.
 
-  // Plazos como texto: ajústalos a lo que le vayas a prometer.
-  fase1: { precio: 10_000_000, plazo: 'entrega en pocos días' },
-  fase2: { precio: 5_000_000, plazo: 'cuando tú quieras' },
+  // Dónde está la muestra en línea (se imprime en el PDF).
+  urlMuestra: 'jesusgonzalez.com.co/gestion',
+
+  // Paquete inicial: sitio web público + plataforma de administración.
+  paquete: { precio: 12_000_000, dias: 5 },
 
   planes: [
     {
@@ -38,7 +40,6 @@ export const OFERTA = {
 
   pagos: [
     { porcentaje: 50, momento: 'para arrancar' },
-    { porcentaje: 30, momento: 'con la app funcionando con tus datos' },
-    { porcentaje: 20, momento: 'a la entrega y capacitación' },
+    { porcentaje: 50, momento: 'a la entrega, con la plataforma funcionando' },
   ],
 };

@@ -88,16 +88,24 @@ const ROLES = [
     que: 'Solo ve los shows y registra los gastos del viaje. No ve nóminas ni utilidades.',
   },
   {
-    quien: 'Músicos (opcional, fase 2)',
+    quien: 'Músicos (opcional, más adelante)',
     que: 'Cada uno ve sus fechas, lo que se le debe y sus pagos. Se acaban las llamadas preguntando “¿cuánto me falta?”.',
   },
 ];
 
-const MEJORAS = [
+const ENTREGA = [
+  'Sitio web público de AFO con el catálogo de artistas, fotos, videos y cotización por artista',
+  'Plataforma de administración en el mismo dominio, con usuario y contraseña',
+  'Tu información real cargada: agrupaciones, integrantes, tarifas y shows',
+  'Base de datos privada con copia de seguridad diaria',
+  'Videos explicativos que muestran cómo se usa cada parte',
+  'Capacitación para ti y tu equipo',
+];
+
+const FUTURO = [
+  'Agente de WhatsApp que responde cotizaciones y avisa a músicos y clientes',
   'Portal del músico: fechas y pagos desde su celular',
-  'Hoja de ruta por show: salida, hotel, prueba de sonido',
   'Cotización y comprobante de pago en PDF con tu logo',
-  'Recordatorios por WhatsApp a músicos y clientes',
   'Contratos con firma digital',
   'Reporte anual para el contador',
 ];
@@ -121,7 +129,7 @@ function Seccion({
 }
 
 export default function Propuesta() {
-  const total = OFERTA.fase1.precio;
+  const total = OFERTA.paquete.precio;
   return (
     <div className="mx-auto max-w-3xl px-4 pb-20">
       <header className="py-14">
@@ -137,7 +145,7 @@ export default function Propuesta() {
           Propuesta para {OFERTA.cliente}
         </p>
         <h1 className="mt-3 font-display text-4xl font-semibold leading-tight sm:text-5xl">
-          Shows, músicos y plata de tus agrupaciones, en orden y en tu celular.
+          Tus artistas, tus shows y tu plata, bajo tu control y en tu celular.
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-hueso-tenue">
           Una aplicación hecha a tu medida para llevar el calendario, las
@@ -161,6 +169,9 @@ export default function Propuesta() {
         <p className="mt-4 flex items-center gap-2 text-sm text-hueso-tenue">
           <Smartphone size={16} /> La muestra trae datos de ejemplo. Ábrela en el celular y pruébalo
           todo; la versión real trabaja con tu información.
+        </p>
+        <p className="mt-2 text-sm text-hueso-tenue">
+          Muestra en línea: <span className="font-semibold text-oro-claro">{OFERTA.urlMuestra}</span>
         </p>
       </header>
 
@@ -251,43 +262,34 @@ export default function Propuesta() {
         </p>
       </Seccion>
 
-      <Seccion titulo="Cómo lo hacemos">
-        <ol className="space-y-4">
-          {[
-            {
-              t: `Fase 1 · ${OFERTA.fase1.plazo}`,
-              d: 'Todo lo que ves en la muestra, conectado a una base de datos real con tus agrupaciones, músicos y tarifas, acceso con usuario y contraseña, y capacitación.',
-            },
-            {
-              t: `Fase 2 · ${OFERTA.fase2.plazo}`,
-              d: 'Las mejoras de abajo, en el orden que más te sirva.',
-            },
-          ].map((p, i) => (
-            <li key={p.t} className="flex gap-4">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-oro font-semibold text-tinta">
-                {i + 1}
-              </span>
-              <div>
-                <h3 className="font-semibold">{p.t}</h3>
-                <p className="mt-1 text-sm text-hueso-tenue">{p.d}</p>
-              </div>
+      <Seccion
+        titulo={`Qué recibes en ${OFERTA.paquete.dias} días`}
+        bajada={`La plataforma funcionando con tu información real, ${OFERTA.paquete.dias} días después de arrancar y de recibir tus datos, fotos y videos.`}
+      >
+        <ul className="space-y-3">
+          {ENTREGA.map((e) => (
+            <li key={e} className="flex gap-2.5">
+              <Check size={18} className="mt-0.5 shrink-0 text-oro-claro" /> {e}
             </li>
           ))}
-        </ol>
-        <h3 className="mt-8 font-semibold">Mejoras posibles</h3>
+        </ul>
+        <h3 className="mt-8 font-semibold">Más adelante, si quieres subir de nivel</h3>
         <ul className="mt-3 grid gap-2 text-sm text-hueso-tenue sm:grid-cols-2">
-          {MEJORAS.map((m) => (
+          {FUTURO.map((m) => (
             <li key={m} className="flex gap-2">
               <span className="text-oro-claro">+</span> {m}
             </li>
           ))}
         </ul>
+        <p className="mt-3 text-sm text-hueso-tenue">
+          Estas mejoras no van en el paquete inicial; se cotizan cuando las quieras.
+        </p>
       </Seccion>
 
       <section id="inversion" className="scroll-mt-6 border-t border-[color:var(--linea)] py-12">
         <h2 className="font-display text-2xl font-semibold sm:text-3xl">Inversión</h2>
         <div className="mt-6 rounded-[var(--radius-grande)] border border-oro/50 bg-tinta-2 p-6">
-          <p className="text-sm text-hueso-tenue">Desarrollo de la aplicación · pago único</p>
+          <p className="text-sm text-hueso-tenue">Sitio web + plataforma de administración · pago único</p>
           <p className="mt-1 font-display text-4xl font-semibold tabular-nums">{pesos(total)}</p>
           <ul className="mt-4 space-y-1.5 text-sm text-hueso-tenue">
             {OFERTA.pagos.map((p) => (
@@ -302,7 +304,7 @@ export default function Propuesta() {
             ))}
           </ul>
           <p className="mt-4 border-t border-[color:var(--linea)] pt-4 text-sm text-hueso-tenue">
-            Fase 2 opcional: {pesos(OFERTA.fase2.precio)}.
+            Entrega en {OFERTA.paquete.dias} días con tu información real.
           </p>
         </div>
 
