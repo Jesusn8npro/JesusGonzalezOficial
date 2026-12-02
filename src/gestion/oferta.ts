@@ -11,7 +11,7 @@ export const OFERTA = {
   urlMuestra: 'jesusgonzalez.com.co/gestion',
 
   // Paquete inicial: sitio web público + plataforma de administración.
-  paquete: { precio: 0, dias: 5 },
+  paquete: { precio: 3_000_000, dias: 5 },
 
   planes: [
     {
