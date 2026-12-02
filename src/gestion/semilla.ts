@@ -40,6 +40,12 @@ const INTEGRANTES: Fila[] = [
   ['m14', 'a3', 'Jota Villazón', 'Caja', 300000],
   ['m15', 'a3', 'Wicho Molina', 'Guacharaca', 280000],
   ['m16', 'a3', 'Pipe Araújo', 'Bajo', 350000],
+  ['m17', 'a4', 'Beto Villa', 'Acordeón', 1000000],
+  ['m18', 'a4', 'Chiche Maestre', 'Caja', 450000],
+  ['m19', 'a4', 'Nacho Daza', 'Guacharaca', 400000],
+  ['m20', 'a4', 'Rolo Castilla', 'Bajo', 500000],
+  ['m21', 'a4', 'Juancho Mieles', 'Guitarra', 500000],
+  ['m22', 'a4', 'Pacho Guerra', 'Asistente', 220000],
 ];
 
 type FilaShow = [
@@ -69,6 +75,8 @@ const SHOWS: FilaShow[] = [
     { ...LOGISTICA_VACIA, transporte: 'Bus de 20 puestos', horaSalida: '12:00', horasViaje: 4, vestuario: 'Camisa roja', observaciones: 'Dos tandas de 1 hora.' }],
   ['s7', 'a3', 12, 'Cartagena', 'Casa colonial', 'Boda Lemaitre', 6500000, 70000, LOGISTICA_VACIA],
   ['s8', 'a1', 19, 'Medellín', 'La Macarena', 'Feria privada', 26000000, 120000, LOGISTICA_VACIA],
+  ['s9', 'a4', 9, 'Valledupar', 'Parque de la Leyenda', 'Fundación del Festival', 35000000, 100000,
+    { ...LOGISTICA_VACIA, transporte: 'Van propia', horaSalida: '17:00', horasViaje: 1, vestuario: 'Camisa a cuadros', observaciones: 'Cierre de la noche. Prueba de sonido a las 15:00.' }],
 ];
 
 export function crearSemilla(): Datos {
@@ -76,6 +84,12 @@ export function crearSemilla(): Datos {
     { id: 'a1', nombre: 'Farid Ortiz', color: '#d4af37' },
     { id: 'a2', nombre: 'Cande Zuleta', color: '#4fa3a5' },
     { id: 'a3', nombre: 'Kaleth Mau', color: '#c96a4c' },
+    {
+      id: 'a4',
+      nombre: 'Poncho Zuleta',
+      color: '#8f7fd1',
+      foto: '/Imagenes/Jesus Gonzalez y Poncho Zuleta.jpg',
+    },
   ];
 
   const musicos: Musico[] = INTEGRANTES.map(([id, agrupacionId, nombre, rol, tarifaShow], i) => ({
@@ -152,6 +166,7 @@ export function crearSemilla(): Datos {
       { id: 'k6', showId: 's4', fecha: fechaRelativa(-15), monto: 3000000, nota: 'Anticipo 50 %' },
       { id: 'k7', showId: 's5', fecha: fechaRelativa(-10), monto: 14000000, nota: 'Anticipo 50 %' },
       { id: 'k8', showId: 's6', fecha: fechaRelativa(-3), monto: 3000000, nota: 'Anticipo' },
+      { id: 'k9', showId: 's9', fecha: fechaRelativa(-5), monto: 17500000, nota: 'Anticipo 50 %' },
     ],
     gastos: [
       { id: 'g1', showId: 's1', fecha: fechaRelativa(-24), categoria: 'transporte', monto: 400000, descripcion: 'Gasolina y peajes' },

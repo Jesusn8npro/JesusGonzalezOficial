@@ -15,6 +15,8 @@ export interface Agrupacion {
   id: string;
   nombre: string;
   color: string;
+  /** Foto del artista para el sitio público (ruta dentro de /public). */
+  foto?: string;
 }
 
 export interface Musico {
