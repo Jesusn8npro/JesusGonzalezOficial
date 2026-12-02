@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard,
@@ -9,10 +9,12 @@ import {
   FileText,
   Wallet,
   PieChart,
+  CircleHelp,
   Users,
 } from 'lucide-react';
 import { ProveedorGestion } from './almacen';
 import Campana from './Campana';
+import Guia from './Guia';
 
 const NAV = [
   { href: '/gestion', etiqueta: 'Panel', Icono: LayoutDashboard },
@@ -41,6 +43,19 @@ const TEMA_OSCURO = {
 /** Marco de la app: cabecera, contenido y barra inferior para el pulgar. */
 export default function Armazon({ children }: { children: React.ReactNode }) {
   const ruta = usePathname();
+  const [guia, setGuia] = useState(false);
+
+  // El recorrido se abre solo la primera vez que alguien entra al panel.
+  useEffect(() => {
+    if (ruta !== '/gestion') return;
+    try {
+      if (localStorage.getItem('gestion-guia-vista')) return;
+      localStorage.setItem('gestion-guia-vista', '1');
+    } catch {
+      /* sin almacenamiento: se muestra igual */
+    }
+    setGuia(true);
+  }, [ruta]);
 
   // El fondo del sitio también se pinta de negro mientras se usa la app:
   // así no asoma otro color al rebotar el scroll o bajo la barra inferior.
@@ -94,12 +109,22 @@ export default function Armazon({ children }: { children: React.ReactNode }) {
               <span className="rounded-full bg-oro/15 px-2.5 py-0.5 text-xs font-medium text-oro-claro">
                 Muestra
               </span>
+              <button
+                type="button"
+                onClick={() => setGuia(true)}
+                aria-label="Ver cómo funciona"
+                className="flex size-11 items-center justify-center rounded-full text-hueso hover:bg-white/10"
+              >
+                <CircleHelp size={21} />
+              </button>
               <Campana />
             </span>
           </div>
         </header>
 
         <div className="mx-auto max-w-3xl px-4 pb-28 pt-5">{children}</div>
+
+        <Guia abierta={guia} alCerrar={() => setGuia(false)} />
 
         <nav
           aria-label="Secciones"

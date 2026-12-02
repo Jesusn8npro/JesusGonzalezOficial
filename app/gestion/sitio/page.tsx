@@ -143,12 +143,22 @@ export default function SitioPublico() {
                   className="g-tarjeta flex flex-col overflow-hidden rounded-[var(--radius-tarjeta)] border border-[color:var(--linea)] bg-tinta-2"
                 >
                   {/* Aquí va la foto oficial del artista */}
-                  <div
-                    className="flex aspect-[4/3] items-center justify-center"
-                    style={{ background: `linear-gradient(140deg, ${a.color}55, #000 75%)` }}
-                  >
-                    <Music2 size={56} strokeWidth={1.2} style={{ color: a.color }} aria-hidden="true" />
-                  </div>
+                  {a.foto ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={a.foto}
+                      alt={a.nombre}
+                      loading="lazy"
+                      className="aspect-[4/3] w-full object-cover object-top"
+                    />
+                  ) : (
+                    <div
+                      className="flex aspect-[4/3] items-center justify-center"
+                      style={{ background: `linear-gradient(140deg, ${a.color}55, #000 75%)` }}
+                    >
+                      <Music2 size={56} strokeWidth={1.2} style={{ color: a.color }} aria-hidden="true" />
+                    </div>
+                  )}
                   <div className="flex flex-1 flex-col p-5">
                     <h3 className="font-display text-2xl font-semibold">{a.nombre}</h3>
                     <ul className="mt-3 space-y-1.5 text-sm text-hueso-tenue">
