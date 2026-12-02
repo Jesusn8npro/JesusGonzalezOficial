@@ -95,9 +95,10 @@ const ROLES = [
 
 const ENTREGA = [
   'Sitio web público de AFO con el catálogo de artistas, fotos, videos y cotización por artista',
+  'Dominio propio de AFO, incluido',
   'Plataforma de administración en el mismo dominio, con usuario y contraseña',
   'Tu información real cargada: agrupaciones, integrantes, tarifas y shows',
-  'Servidor propio y base de datos independiente, a tu nombre, con copia de seguridad diaria',
+  'Servidor y base de datos independientes, incluidos y a tu nombre, con copia de seguridad diaria',
   'Notificaciones de lo importante: solicitudes nuevas, shows cercanos, saldos y pagos pendientes',
   'Videos explicativos que muestran cómo se usa cada parte',
   'Capacitación para ti y tu equipo',
@@ -290,7 +291,7 @@ export default function Propuesta() {
       <section id="inversion" className="scroll-mt-6 border-t border-[color:var(--linea)] py-12">
         <h2 className="font-display text-2xl font-semibold sm:text-3xl">Inversión</h2>
         <div className="mt-6 rounded-[var(--radius-grande)] border border-oro/50 bg-tinta-2 p-6">
-          <p className="text-sm text-hueso-tenue">Sitio web + plataforma de administración · pago único</p>
+          <p className="text-sm text-hueso-tenue">Sitio web + plataforma de administración, con dominio, servidor y base de datos · pago único</p>
           {total > 0 ? (
             <p className="mt-1 font-display text-4xl font-semibold tabular-nums">{pesos(total)}</p>
           ) : (
@@ -313,7 +314,8 @@ export default function Propuesta() {
             ))}
           </ul>
           <p className="mt-4 border-t border-[color:var(--linea)] pt-4 text-sm text-hueso-tenue">
-            Entrega en {OFERTA.paquete.dias} días con tu información real.
+            Entrega en {OFERTA.paquete.dias} días con tu información real. Todo queda operativo y a
+            tu nombre: tú tienes el control.
           </p>
         </div>
 
