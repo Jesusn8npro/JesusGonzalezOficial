@@ -58,13 +58,13 @@ const Beneficios: React.FC = () => {
                             Por qué contratarme
                         </Revelar>
                         <Revelar as="h2" retardo={0.05} className="mt-4 font-display text-4xl text-hueso md:text-[3rem]">
-                            No llega un acordeonero: llega una banda profesional
+                            No llega un acordeonero: llega un concierto completo
                         </Revelar>
                         <Revelar as="p" retardo={0.1} className="mt-6 text-lg leading-relaxed text-hueso-tenue">
-                            Contratarme es contratar un formato completo de{' '}
-                            <strong className="font-semibold text-hueso">6 a 9 músicos</strong> bajo
-                            mi dirección artística. Puesta en escena, sonido y energía de concierto
-                            para llevar tu evento al siguiente nivel.
+                            Contratarme es contratar una{' '}
+                            <strong className="font-semibold text-hueso">producción de concierto</strong> bajo
+                            mi dirección artística. Banda, puesta en escena y sonido de alto nivel
+                            para cualquier escenario.
                         </Revelar>
 
                         <Revelar
@@ -73,8 +73,7 @@ const Beneficios: React.FC = () => {
                         >
                             <Users size={20} strokeWidth={1.7} className="shrink-0 text-oro" aria-hidden="true" />
                             <p className="text-[0.95rem] leading-snug text-hueso">
-                                Formato profesional de{' '}
-                                <strong className="font-semibold text-oro">6–9 músicos</strong>{' '}
+                                <strong className="font-semibold text-oro">Banda en vivo</strong>{' '}
                                 en cada show — nunca pista, nunca solo.
                             </p>
                         </Revelar>
@@ -95,7 +94,7 @@ const Beneficios: React.FC = () => {
                                     className="pointer-events-none absolute inset-0"
                                     style={{
                                         background:
-                                            'linear-gradient(180deg, transparent 55%, rgba(14,11,8,0.82) 100%)',
+                                            'linear-gradient(180deg, transparent 55%, rgba(6,6,8,0.82) 100%)',
                                     }}
                                 />
                                 <figcaption className="absolute bottom-0 left-0 right-0 p-6">

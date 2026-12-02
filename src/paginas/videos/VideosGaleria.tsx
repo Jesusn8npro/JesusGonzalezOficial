@@ -154,7 +154,7 @@ const VideosGaleria: React.FC<VideosGaleriaProps> = ({
                                             className="pointer-events-none absolute inset-0"
                                             style={{
                                                 background:
-                                                    'linear-gradient(180deg, rgba(14,11,8,0.1) 0%, rgba(14,11,8,0.82) 100%)',
+                                                    'linear-gradient(180deg, rgba(6,6,8,0.1) 0%, rgba(6,6,8,0.82) 100%)',
                                             }}
                                         />
                                         <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-[var(--radius-sello)] bg-tinta/70 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-oro backdrop-blur-sm">

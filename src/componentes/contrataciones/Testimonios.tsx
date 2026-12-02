@@ -91,7 +91,7 @@ const Testimonios: React.FC = () => {
                                 className="pointer-events-none absolute inset-0"
                                 style={{
                                     background:
-                                        'linear-gradient(110deg, transparent 40%, rgba(23,18,12,0.95) 100%)',
+                                        'linear-gradient(110deg, transparent 40%, rgba(10,10,13,0.95) 100%)',
                                 }}
                             />
                         </div>

@@ -21,7 +21,7 @@ const CTAOptimizado: React.FC = () => {
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute left-1/2 top-0 h-[560px] w-[560px] -translate-x-1/2 rounded-full opacity-50 blur-[130px]"
-                style={{ background: 'radial-gradient(circle, rgba(201,168,76,0.22), transparent 65%)' }}
+                style={{ background: 'radial-gradient(circle, rgba(207,171,87,0.22), transparent 65%)' }}
             />
 
             <div className="relative mx-auto max-w-3xl text-center">

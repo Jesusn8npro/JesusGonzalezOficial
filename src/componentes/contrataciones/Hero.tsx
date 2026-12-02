@@ -16,7 +16,7 @@ const Hero: React.FC = () => {
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-40 top-0 h-[620px] w-[620px] rounded-full opacity-60 blur-[120px]"
-                style={{ background: 'radial-gradient(circle, rgba(201,168,76,0.22), transparent 65%)' }}
+                style={{ background: 'radial-gradient(circle, rgba(207,171,87,0.22), transparent 65%)' }}
             />
 
             <div className="relative mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
@@ -70,7 +70,7 @@ const Hero: React.FC = () => {
                     >
                         {[
                             { valor: 15, prefijo: '+', sufijo: '', label: 'Años en tarima' },
-                            { valor: 9, prefijo: '6–', sufijo: '', label: 'Músicos en banda' },
+                            { valor: 200, prefijo: '+', sufijo: '', label: 'Shows realizados' },
                             { valor: 100, prefijo: '', sufijo: '%', label: 'Dirección propia' },
                         ].map((m) => (
                             <div key={m.label} className="bg-tinta-2 px-4 py-5 text-center">
@@ -108,7 +108,7 @@ const Hero: React.FC = () => {
                                 className="pointer-events-none absolute inset-0"
                                 style={{
                                     background:
-                                        'linear-gradient(180deg, transparent 45%, rgba(14,11,8,0.82) 100%)',
+                                        'linear-gradient(180deg, transparent 45%, rgba(6,6,8,0.82) 100%)',
                                 }}
                             />
                             <div className="absolute bottom-0 left-0 right-0 p-6">

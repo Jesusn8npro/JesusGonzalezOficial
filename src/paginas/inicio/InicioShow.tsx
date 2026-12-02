@@ -12,8 +12,8 @@ import VideoFachadaPress from '../../componentes/press/VideoFachadaPress';
 const PILARES = [
     {
         Icono: Users,
-        titulo: 'Banda completa',
-        texto: 'De 6 a 9 músicos profesionales en tarima: voz, acordeón, caja, guacharaca, bajo, guitarra y más.',
+        titulo: 'Formato de concierto',
+        texto: 'Banda completa de tarima, con la instrumentación y el montaje que el escenario pida.',
     },
     {
         Icono: Mic2,
@@ -51,7 +51,7 @@ const InicioShow: React.FC = () => (
                         retardo={0.05}
                         className="font-display text-[clamp(2rem,4.5vw,3.2rem)] leading-tight text-hueso"
                     >
-                        Un concierto completo, no un grupo de relleno
+                        Un concierto de alto nivel, de principio a fin
                     </Revelar>
                 </div>
                 <Revelar
@@ -59,10 +59,10 @@ const InicioShow: React.FC = () => (
                     retardo={0.1}
                     className="text-[1.02rem] leading-relaxed text-hueso-tenue"
                 >
-                    El show de Jesús González es una producción de tarima: banda completa,
-                    sonido trabajado y dirección artística propia. El mismo nivel con el que
-                    ha acompañado a las figuras del vallenato, puesto al servicio de tu
-                    evento.
+                    Jesús González lleva a tu evento una producción de concierto: banda,
+                    sonido, luces y dirección artística resueltos por un solo equipo. El
+                    mismo nivel con el que ha acompañado a las figuras del vallenato, en
+                    una gala privada o frente a miles de personas.
                 </Revelar>
             </div>
 

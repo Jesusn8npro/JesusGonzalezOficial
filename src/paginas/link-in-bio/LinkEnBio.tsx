@@ -182,7 +182,7 @@ const Perfil: React.FC = () => (
         </h1>
         <p className="mt-2 text-[0.95rem] text-oro">Acordeonero · Maestro Vallenato</p>
         <p className="mt-1 text-[0.85rem] text-hueso-tenue">
-            +15 años en tarima · Banda profesional de 6 a 9 músicos
+            +15 años en tarima · Conciertos de alto nivel
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-2">
             {['Shows en vivo', 'Academia', 'Acordeones'].map((b) => (

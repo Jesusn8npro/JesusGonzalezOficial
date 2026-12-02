@@ -7,13 +7,14 @@ import { ArrowUpRight, Users } from 'lucide-react';
 import Revelar from '../../componentes/ui/Revelar';
 import TarjetaTilt from '../../componentes/ui/TarjetaTilt';
 import { Contador, ParallaxSuave } from '../../componentes/contrataciones/Movimiento';
+import Particulas from '../../componentes/ui/Particulas';
 import InicioSecciones from './InicioSecciones';
 
 const Inicio: React.FC = () => {
     return (
         <div className="pagina-conectada bg-tinta text-hueso">
             {/* ===== HERO CINEMATOGRÁFICO ===== */}
-            <section className="relative grano overflow-hidden border-b border-[color:var(--linea)]">
+            <section className="relative isolate grano overflow-hidden border-b border-[color:var(--linea)]">
                 {/* Fondo: foto de concierto a sangre + velo de tinta */}
                 <div className="pointer-events-none absolute inset-0 -z-20" aria-hidden="true">
                     <Image
@@ -23,7 +24,7 @@ const Inicio: React.FC = () => {
                         priority
                         fetchPriority="high"
                         sizes="100vw"
-                        className="fondo-hero-foto object-cover object-[70%_20%] opacity-[0.16] saturate-[0.85]"
+                        className="fondo-hero-foto object-cover object-[70%_20%] opacity-[0.16] grayscale"
                     />
                     <div
                         className="absolute inset-0"
@@ -37,16 +38,10 @@ const Inicio: React.FC = () => {
                         style={{ background: 'linear-gradient(180deg, transparent, var(--tinta))' }}
                     />
                 </div>
-                {/* Auroras doradas en movimiento */}
+                {/* Luz de reflector y polvo dorado en suspensión */}
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-                    <div
-                        className="aurora"
-                        style={{ top: '-12%', right: '8%', width: '42vw', height: '42vw', background: 'color-mix(in srgb, var(--oro) 16%, transparent)' }}
-                    />
-                    <div
-                        className="aurora"
-                        style={{ bottom: '-18%', left: '-6%', width: '34vw', height: '34vw', background: 'color-mix(in srgb, var(--oro-hondo) 20%, transparent)', animationDelay: '-7s' }}
-                    />
+                    <div className="haz-escenario" />
+                    <Particulas />
                 </div>
                 <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-24 md:py-32 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
                     <div>
@@ -68,10 +63,10 @@ const Inicio: React.FC = () => {
                             retardo={0.12}
                             className="mt-8 max-w-xl text-[1.05rem] leading-relaxed text-hueso-tenue"
                         >
-                            Más de 15 años en tarima junto a las leyendas del género. Un
-                            show completo con banda y producción propia, la Academia
-                            Vallenata Online, el simulador Acordeón 360 y una tienda de
-                            acordeones: aquí lo encuentras todo.
+                            Más de 15 años en tarima junto a las leyendas del género y la
+                            capacidad de montar un concierto de alto nivel en cualquier
+                            escenario. Además, la Academia Vallenata Online, el simulador
+                            Acordeón 360 y una tienda de acordeones: aquí lo encuentras todo.
                         </Revelar>
 
                         <Revelar
@@ -80,8 +75,8 @@ const Inicio: React.FC = () => {
                         >
                             <Users size={20} strokeWidth={1.7} className="shrink-0 text-oro" aria-hidden="true" />
                             <p className="text-[0.95rem] leading-snug text-hueso">
-                                <strong className="font-semibold text-oro">Show completo en vivo</strong>
-                                : banda de 6 a 9 músicos bajo la dirección artística de Jesús González.
+                                <strong className="font-semibold text-oro">Conciertos de alto nivel</strong>
+                                : producción, sonido y banda de tarima grande, bajo la dirección de Jesús González.
                             </p>
                         </Revelar>
 
@@ -114,7 +109,7 @@ const Inicio: React.FC = () => {
                             {[
                                 { valor: 15, prefijo: '', sufijo: '+', t: 'Años en tarima' },
                                 { valor: 200, prefijo: '', sufijo: '+', t: 'Shows realizados' },
-                                { valor: 9, prefijo: '6–', sufijo: '', t: 'Músicos en banda' },
+                                { valor: 100, prefijo: '', sufijo: '%', t: 'Producción propia' },
                             ].map((s) => (
                                 <div key={s.t}>
                                     <Contador
@@ -150,7 +145,7 @@ const Inicio: React.FC = () => {
                                     className="pointer-events-none absolute inset-0"
                                     style={{
                                         background:
-                                            'linear-gradient(180deg, transparent 45%, rgba(14,11,8,0.85) 100%)',
+                                            'linear-gradient(180deg, transparent 45%, rgba(6,6,8,0.85) 100%)',
                                     }}
                                 />
                                 <div className="absolute bottom-0 left-0 right-0 p-7">

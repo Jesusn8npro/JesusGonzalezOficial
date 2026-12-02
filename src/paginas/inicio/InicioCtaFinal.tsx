@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import Revelar from '../../componentes/ui/Revelar';
 import BotonWhatsapp from '../../componentes/ui/BotonWhatsapp';
+import Particulas from '../../componentes/ui/Particulas';
 import { mensajesWhatsApp } from '../../utilidades/whatsapp';
 
 /**
@@ -12,15 +13,16 @@ import { mensajesWhatsApp } from '../../utilidades/whatsapp';
  * co-localizado para mantener InicioSecciones bajo el límite de líneas.
  */
 const InicioCtaFinal: React.FC = () => (
-    <section className="relative grano overflow-hidden">
+    <section className="relative isolate grano overflow-hidden">
         <div
             className="pointer-events-none absolute inset-0 -z-10 opacity-20"
             aria-hidden="true"
             style={{
                 backgroundImage:
-                    'radial-gradient(55% 60% at 50% 0%, rgba(201,168,76,0.28), transparent 65%)',
+                    'radial-gradient(55% 60% at 50% 0%, rgba(207,171,87,0.28), transparent 65%)',
             }}
         />
+        <Particulas className="-z-10" densidad={0.7} />
         <div className="mx-auto max-w-3xl px-6 py-28 text-center md:py-36">
             <Revelar as="p" className="kicker mb-6">
                 Hablemos

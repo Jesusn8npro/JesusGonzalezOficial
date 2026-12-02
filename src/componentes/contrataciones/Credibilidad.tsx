@@ -78,7 +78,7 @@ const Credibilidad: React.FC = () => {
                                     className="pointer-events-none absolute inset-0"
                                     style={{
                                         background:
-                                            'linear-gradient(180deg, transparent 40%, rgba(14,11,8,0.85) 100%)',
+                                            'linear-gradient(180deg, transparent 40%, rgba(6,6,8,0.85) 100%)',
                                     }}
                                 />
                                 <figcaption className="absolute bottom-0 left-0 right-0 p-4">

@@ -15,7 +15,7 @@ const VideosCta: React.FC = () => (
             aria-hidden="true"
             style={{
                 backgroundImage:
-                    'radial-gradient(55% 60% at 50% 0%, rgba(201,168,76,0.28), transparent 65%)',
+                    'radial-gradient(55% 60% at 50% 0%, rgba(207,171,87,0.28), transparent 65%)',
             }}
         />
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-24 md:py-28 lg:grid-cols-[1.1fr_0.9fr]">
