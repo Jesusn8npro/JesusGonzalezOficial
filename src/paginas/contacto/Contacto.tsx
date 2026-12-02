@@ -82,7 +82,7 @@ const Contacto: React.FC<ContactoProps> = () => {
                     className="pointer-events-none absolute inset-0 opacity-70"
                     style={{
                         background:
-                            'radial-gradient(70% 90% at 50% 0%, rgba(201,168,76,0.13), transparent 70%)',
+                            'radial-gradient(70% 90% at 50% 0%, rgba(207,171,87,0.13), transparent 70%)',
                     }}
                     aria-hidden="true"
                 />

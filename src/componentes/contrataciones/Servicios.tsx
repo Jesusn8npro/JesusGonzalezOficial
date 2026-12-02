@@ -229,7 +229,7 @@ const Servicios: React.FC = () => {
                                             className="pointer-events-none absolute inset-0"
                                             style={{
                                                 background:
-                                                    'linear-gradient(180deg, transparent 50%, rgba(14,11,8,0.78) 100%)',
+                                                    'linear-gradient(180deg, transparent 50%, rgba(6,6,8,0.78) 100%)',
                                             }}
                                         />
                                         <span className="absolute left-4 top-4 rounded-[var(--radius-sello)] bg-tinta/70 px-3 py-1 text-[0.7rem] uppercase tracking-[0.16em] text-oro-claro backdrop-blur-sm">

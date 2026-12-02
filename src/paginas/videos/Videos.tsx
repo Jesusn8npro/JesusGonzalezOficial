@@ -105,7 +105,7 @@ const Videos: React.FC = () => {
                     aria-hidden="true"
                     style={{
                         background:
-                            'linear-gradient(180deg, rgba(14,11,8,0.7) 0%, rgba(14,11,8,0.92) 100%)',
+                            'linear-gradient(180deg, rgba(6,6,8,0.7) 0%, rgba(6,6,8,0.92) 100%)',
                     }}
                 />
                 <div className="mx-auto max-w-5xl px-6 py-28 text-center md:py-36">

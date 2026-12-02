@@ -116,7 +116,7 @@ const Credibilidad: React.FC = () => (
                             className="pointer-events-none absolute inset-0"
                             style={{
                                 background:
-                                    'linear-gradient(180deg, transparent 40%, rgba(14,11,8,0.9) 100%)',
+                                    'linear-gradient(180deg, transparent 40%, rgba(6,6,8,0.9) 100%)',
                             }}
                         />
                         <div className="absolute bottom-0 left-0 right-0 p-6">
@@ -155,15 +155,15 @@ const PruebaSocial: React.FC = () => (
                         className="pointer-events-none absolute inset-0"
                         style={{
                             background:
-                                'linear-gradient(180deg, transparent 55%, rgba(14,11,8,0.82) 100%)',
+                                'linear-gradient(180deg, transparent 55%, rgba(6,6,8,0.82) 100%)',
                         }}
                     />
                     <figcaption className="absolute bottom-0 left-0 right-0 p-7">
                         <p className="font-display text-xl text-hueso">
-                            Banda profesional completa
+                            Producción de concierto
                         </p>
                         <p className="mt-1 text-sm text-oro">
-                            6 a 9 músicos en tarima, dirigidos por Jesús
+                            Banda, sonido y puesta en escena, dirigidos por Jesús
                         </p>
                     </figcaption>
                 </figure>

@@ -110,7 +110,7 @@ const ProcesoContratacion: React.FC = () => {
                                 className="pointer-events-none absolute inset-0"
                                 style={{
                                     background:
-                                        'linear-gradient(180deg, transparent 45%, rgba(14,11,8,0.9) 100%)',
+                                        'linear-gradient(180deg, transparent 45%, rgba(6,6,8,0.9) 100%)',
                                 }}
                             />
                         </div>

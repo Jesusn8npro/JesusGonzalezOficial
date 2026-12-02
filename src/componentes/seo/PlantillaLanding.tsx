@@ -57,7 +57,7 @@ const PlantillaLanding: React.FC<Props> = ({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(14,11,8,0.7) 0%, rgba(14,11,8,0.92) 100%)',
+              'linear-gradient(180deg, rgba(6,6,8,0.7) 0%, rgba(6,6,8,0.92) 100%)',
           }}
         />
         <div className="relative mx-auto max-w-[1100px]">

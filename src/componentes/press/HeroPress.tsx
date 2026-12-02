@@ -18,7 +18,7 @@ const HeroPress: React.FC<Props> = ({ datos }) => (
       className="pointer-events-none absolute -right-40 top-0 h-[620px] w-[620px] rounded-full opacity-60 blur-[120px]"
       style={{
         background:
-          'radial-gradient(circle, rgba(201,168,76,0.22), transparent 65%)',
+          'radial-gradient(circle, rgba(207,171,87,0.22), transparent 65%)',
       }}
     />
 
@@ -86,7 +86,7 @@ const HeroPress: React.FC<Props> = ({ datos }) => (
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(180deg, transparent 45%, rgba(14,11,8,0.82) 100%)',
+                  'linear-gradient(180deg, transparent 45%, rgba(6,6,8,0.82) 100%)',
               }}
             />
             <div className="absolute bottom-0 left-0 right-0 p-6">

@@ -31,7 +31,7 @@ const CierrePress: React.FC<Props> = ({ datos }) => (
       className="pointer-events-none absolute -left-40 bottom-0 h-[560px] w-[560px] rounded-full opacity-50 blur-[120px]"
       style={{
         background:
-          'radial-gradient(circle, rgba(201,168,76,0.2), transparent 65%)',
+          'radial-gradient(circle, rgba(207,171,87,0.2), transparent 65%)',
       }}
     />
 

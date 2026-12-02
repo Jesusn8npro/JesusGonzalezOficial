@@ -28,16 +28,16 @@
   --font-display: var(--fuente-display), 'Georgia', serif;
   --font-sans: var(--fuente-sans), system-ui, -apple-system, sans-serif;
 
-  /* Paleta — negros cálidos + oro + brasa vallenata */
-  --color-tinta: #131009;
-  --color-tinta-2: #1c1611;
-  --color-tinta-3: #2a2014;
-  --color-hueso: #f5efe3;
-  --color-hueso-tenue: #c2baa9;
+  /* Paleta — negro neutro de escenario + oro champán */
+  --color-tinta: #08080a;
+  --color-tinta-2: #101014;
+  --color-tinta-3: #1a1a20;
+  --color-hueso: #f4f2ee;
+  --color-hueso-tenue: #a5a39d;
   --color-crema: #f2ebdd;
-  --color-oro: #c9a84c;
-  --color-oro-claro: #e7c766;
-  --color-oro-hondo: #8a6d2a;
+  --color-oro: #cfab57;
+  --color-oro-claro: #ecd08a;
+  --color-oro-hondo: #8f7430;
   --color-brasa: #7a2e1e;
   --color-whatsapp: #25d366;
   --color-whatsapp-hondo: #128c45;
@@ -48,8 +48,8 @@
   --radius-grande: 24px;
 
   /* Sombras cálidas */
-  --shadow-suave: 0 1px 0 rgba(245, 239, 227, 0.04), 0 20px 44px -26px rgba(0, 0, 0, 0.75);
-  --shadow-oro: 0 24px 64px -30px rgba(201, 168, 76, 0.5);
+  --shadow-suave: 0 1px 0 rgba(255, 255, 255, 0.04), 0 20px 44px -26px rgba(0, 0, 0, 0.75);
+  --shadow-oro: 0 24px 64px -30px rgba(207, 171, 87, 0.42);
 
   /* Easing / duración */
   --ease-salida: cubic-bezier(0.16, 1, 0.3, 1);
@@ -57,23 +57,23 @@
 }
 
 :root {
-  --linea: rgba(245, 239, 227, 0.12);
-  --linea-fuerte: rgba(245, 239, 227, 0.22);
-  --vidrio: rgba(23, 18, 12, 0.62);
+  --linea: rgba(255, 255, 255, 0.1);
+  --linea-fuerte: rgba(255, 255, 255, 0.2);
+  --vidrio: rgba(10, 10, 13, 0.66);
   --dur-rapida: 200ms;
   --dur-media: 420ms;
   --dur-lenta: 760ms;
   --ease-salida: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
   /* Aliases planos para CSS a mano */
-  --oro: #c9a84c;
-  --oro-claro: #e7c766;
-  --oro-hondo: #8a6d2a;
-  --tinta: #131009;
-  --tinta-2: #1c1611;
-  --tinta-3: #2a2014;
-  --hueso: #f5efe3;
-  --hueso-tenue: #c2baa9;
+  --oro: #cfab57;
+  --oro-claro: #ecd08a;
+  --oro-hondo: #8f7430;
+  --tinta: #08080a;
+  --tinta-2: #101014;
+  --tinta-3: #1a1a20;
+  --hueso: #f4f2ee;
+  --hueso-tenue: #a5a39d;
   --brasa: #7a2e1e;
   --crema: #f2ebdd;
 }
@@ -234,8 +234,8 @@ html[data-tema='claro'] ::selection {
   100% { background-position: 260% 0; }
 }
 @keyframes pulso-oro {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0.45); }
-  50% { box-shadow: 0 0 0 14px rgba(201, 168, 76, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(207, 171, 87, 0.45); }
+  50% { box-shadow: 0 0 0 14px rgba(207, 171, 87, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -254,33 +254,12 @@ html[data-tema='claro'] ::selection {
    EFECTOS CINEMATOGRÁFICOS — hero y tarjetas premium
    ============================================================ */
 @layer components {
-  /* Titular con oro vivo: gradiente que respira */
-  @keyframes oro-vivo-desliz {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-  }
+  /* Titular en oro: degradado metálico quieto */
   .texto-oro-vivo {
-    background: linear-gradient(100deg, var(--oro-hondo), var(--oro-claro) 38%, #fff3d0 50%, var(--oro-claro) 62%, var(--oro-hondo));
-    background-size: 220% 100%;
+    background: linear-gradient(100deg, var(--oro-hondo), var(--oro-claro) 45%, #fff6dc 55%, var(--oro) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: oro-vivo-desliz 6s ease-in-out infinite;
-  }
-
-  /* Auroras doradas flotantes de fondo */
-  @keyframes aurora-flotar {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-    33% { transform: translate3d(4%, -6%, 0) scale(1.08); }
-    66% { transform: translate3d(-5%, 4%, 0) scale(0.95); }
-  }
-  .aurora {
-    position: absolute;
-    border-radius: 9999px;
-    filter: blur(70px);
-    pointer-events: none;
-    animation: aurora-flotar 14s ease-in-out infinite;
-    will-change: transform;
   }
 
   /* Destello que barre la tarjeta al pasar el mouse */
@@ -305,7 +284,7 @@ html[data-tema='claro'] ::selection {
   .flota-suave { animation: flotar-suave 7s ease-in-out infinite; }
 
   @media (prefers-reduced-motion: reduce) {
-    .texto-oro-vivo, .aurora, .flota-suave { animation: none !important; }
+    .flota-suave { animation: none !important; }
     .tarjeta-destello::before { display: none; }
   }
 }
@@ -322,15 +301,13 @@ html[data-tema='claro'] ::selection {
     top: 0;
     height: 200px;
     z-index: 0;
-    background:
-      radial-gradient(58% 130px at 50% 0%, color-mix(in srgb, var(--oro) 10%, transparent), transparent 75%),
-      linear-gradient(180deg, color-mix(in srgb, var(--tinta-2) 55%, transparent), transparent 60%);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--tinta-2) 70%, transparent), transparent 70%);
     pointer-events: none;
   }
 
   /* Modo claro: la foto del hero baja de intensidad para no ensuciar el fondo */
   html[data-tema='claro'] .fondo-hero-foto { opacity: 0.07; }
-  html[data-tema='claro'] .aurora { opacity: 0.55; }
+  html[data-tema='claro'] .particulas { opacity: 0.35; }
 }
 
 /* ---------- App de gestión (/gestion): movimiento de tarjetas ---------- */
@@ -372,4 +349,17 @@ html[data-tema='claro'] ::selection {
   @media (prefers-reduced-motion: reduce) {
     .g-tarjeta, .g-cifra::before { animation: none; transition: none; }
   }
+}
+
+/* ---------- Luz de escenario: haz tenue desde arriba ---------- */
+@layer components {
+  .haz-escenario {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      conic-gradient(from 196deg at 72% -8%, transparent 0deg, rgba(255, 244, 214, 0.12) 14deg, transparent 30deg),
+      conic-gradient(from 150deg at 22% -10%, transparent 0deg, rgba(255, 244, 214, 0.07) 12deg, transparent 26deg);
+  }
+  html[data-tema='claro'] .haz-escenario { display: none; }
 }

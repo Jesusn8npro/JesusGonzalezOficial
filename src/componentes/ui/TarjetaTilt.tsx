@@ -59,7 +59,7 @@ const TarjetaTilt: React.FC<TarjetaTiltProps> = ({
         transition: 'transform var(--dur-media) var(--ease-salida)',
         transformStyle: 'preserve-3d',
         background: resplandor
-          ? 'radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(201,168,76,0.14), transparent 60%)'
+          ? 'radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(207,171,87,0.14), transparent 60%)'
           : undefined,
       }}
     >
