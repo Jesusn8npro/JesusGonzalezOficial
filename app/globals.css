@@ -375,6 +375,27 @@ html[data-tema='claro'] ::selection {
 
   /* Contraste entre secciones: una sí y una no cambian de plano */
   .pagina-conectada > section { isolation: isolate; }
-  .pagina-conectada > section:nth-of-type(even) { background: var(--tinta-2); }
-  .pagina-conectada > section:nth-of-type(even)::before { display: none; }
+  /* El cambio de plano se funde: el color entra y sale en degradado y la
+     línea divisoria desaparece, así no hay cortes entre secciones. */
+  .pagina-conectada > section { border-color: transparent; }
+  .pagina-conectada > section::before { display: none; }
+  .pagina-conectada > section:nth-of-type(even) {
+    background: linear-gradient(
+      180deg,
+      var(--tinta) 0,
+      var(--tinta-2) 220px,
+      var(--tinta-2) calc(100% - 220px),
+      var(--tinta) 100%
+    );
+  }
+  /* Luces y polvo también se desvanecen arriba y abajo de cada sección */
+  .fondo-escena {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 180px, #000 calc(100% - 180px), transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 180px, #000 calc(100% - 180px), transparent 100%);
+  }
+  /* División que se apaga hacia los lados (muestra de AFO) */
+  .division-suave {
+    border-top: 1px solid transparent;
+    border-image: linear-gradient(90deg, transparent, var(--linea-fuerte) 30%, var(--linea-fuerte) 70%, transparent) 1;
+  }
 }

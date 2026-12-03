@@ -13,7 +13,7 @@ const FondoEscena: React.FC<{ inverso?: boolean; densidad?: number; siempreOscur
 }) => (
   <div
     aria-hidden="true"
-    className={`pointer-events-none absolute inset-0 -z-10 overflow-hidden ${siempreOscuro ? 'fondo-escena--oscuro' : ''}`}
+    className={`pointer-events-none absolute inset-0 -z-10 overflow-hidden ${siempreOscuro ? 'fondo-escena--oscuro' : 'fondo-escena'}`}
   >
     <div className={`haz-escenario ${inverso ? 'haz-escenario--inverso' : ''}`} />
     <Particulas densidad={densidad} siempreOscuro={siempreOscuro} />
