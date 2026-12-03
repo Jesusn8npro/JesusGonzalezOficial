@@ -74,7 +74,8 @@ const Beneficios: React.FC = () => {
                             <Users size={20} strokeWidth={1.7} className="shrink-0 text-oro" aria-hidden="true" />
                             <p className="text-[0.95rem] leading-snug text-hueso">
                                 <strong className="font-semibold text-oro">Banda en vivo</strong>{' '}
-                                en cada show — nunca pista, nunca solo.
+                                en cada show — nunca pista, nunca solo. Y si Jesús no puede en tu
+                                fecha, envía una de las agrupaciones suplentes que dirige.
                             </p>
                         </Revelar>
 

@@ -16,10 +16,10 @@ import { ProveedorGestion } from './almacen';
 import Campana from './Campana';
 import Guia from './Guia';
 
-const NAV = [
+const NAV: { href: string; etiqueta: string; corta?: string; Icono: typeof LayoutDashboard }[] = [
   { href: '/gestion', etiqueta: 'Panel', Icono: LayoutDashboard },
   { href: '/gestion/shows', etiqueta: 'Shows', Icono: CalendarDays },
-  { href: '/gestion/cotizaciones', etiqueta: 'Cotizar', Icono: FileText },
+  { href: '/gestion/cotizaciones', etiqueta: 'Cotizaciones', corta: 'Cotizar', Icono: FileText },
   { href: '/gestion/nomina', etiqueta: 'Nómina', Icono: Wallet },
   { href: '/gestion/finanzas', etiqueta: 'Finanzas', Icono: PieChart },
   { href: '/gestion/equipo', etiqueta: 'Equipo', Icono: Users },
@@ -93,7 +93,7 @@ export default function Armazon({ children }: { children: React.ReactNode }) {
       <div style={TEMA_OSCURO} className="min-h-dvh bg-tinta text-hueso">
         {/* Sin backdrop-blur: confinaría a la cabecera la hoja de notificaciones. */}
         <header className="sticky top-0 z-[60] border-b border-[color:var(--linea)] bg-tinta">
-          <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-2">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2">
             <Link href="/gestion" className="flex items-center gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -103,8 +103,28 @@ export default function Armazon({ children }: { children: React.ReactNode }) {
                 height={597}
                 className="h-11 w-auto"
               />
-              <span className="hidden text-sm text-hueso-tenue sm:inline">Gestión de agrupaciones</span>
+              <span className="hidden text-sm text-hueso-tenue sm:inline lg:hidden">Gestión de agrupaciones</span>
             </Link>
+            {/* En computador el menú va arriba; en celular, abajo para el pulgar. */}
+            <nav aria-label="Secciones" className="hidden lg:block">
+              <ul className="flex items-center gap-1">
+                {NAV.map(({ href, etiqueta, Icono }) => {
+                  const activa = href === '/gestion' ? ruta === href : ruta.startsWith(href);
+                  return (
+                    <li key={href}>
+                      <Link
+                        href={href}
+                        aria-current={activa ? 'page' : undefined}
+                        className={`flex min-h-11 items-center gap-2 rounded-lg px-3.5 text-sm font-medium transition-colors ${activa ? 'bg-oro/15 text-oro-claro' : 'text-hueso-tenue hover:bg-white/5 hover:text-hueso'}`}
+                      >
+                        <Icono size={18} />
+                        {etiqueta}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
             <span className="flex items-center gap-2">
               <span className="rounded-full bg-oro/15 px-2.5 py-0.5 text-xs font-medium text-oro-claro">
                 Muestra
@@ -122,16 +142,16 @@ export default function Armazon({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <div className="mx-auto max-w-3xl px-4 pb-28 pt-5">{children}</div>
+        <div className="mx-auto max-w-3xl px-4 pb-28 pt-5 lg:max-w-5xl lg:pb-16 lg:pt-8">{children}</div>
 
         <Guia abierta={guia} alCerrar={() => setGuia(false)} />
 
         <nav
           aria-label="Secciones"
-          className="fixed inset-x-0 bottom-0 z-50 border-t border-[color:var(--linea)] bg-tinta pb-[env(safe-area-inset-bottom)]"
+          className="lg:hidden fixed inset-x-0 bottom-0 z-50 border-t border-[color:var(--linea)] bg-tinta pb-[env(safe-area-inset-bottom)]"
         >
           <ul className="mx-auto grid max-w-3xl grid-cols-6">
-            {NAV.map(({ href, etiqueta, Icono }) => {
+            {NAV.map(({ href, etiqueta, corta, Icono }) => {
               const activa = href === '/gestion' ? ruta === href : ruta.startsWith(href);
               return (
                 <li key={href}>
@@ -141,7 +161,7 @@ export default function Armazon({ children }: { children: React.ReactNode }) {
                     className={`flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] ${activa ? 'text-oro-claro' : 'text-hueso-tenue'}`}
                   >
                     <Icono size={20} />
-                    {etiqueta}
+                    {corta ?? etiqueta}
                   </Link>
                 </li>
               );

@@ -43,7 +43,7 @@ const FORMAS = [
     {
         n: '02',
         titulo: 'Las agrupaciones de Jesús González',
-        texto: 'Si la fecha o el formato lo piden, Jesús envía una de sus agrupaciones, dirigida y ensayada con su mismo estándar.',
+        texto: 'Jesús tiene varias agrupaciones a su cargo. Si él no puede hacer tu fecha, o no se llega a un acuerdo, envía una de sus agrupaciones suplentes, dirigida y ensayada con su mismo estándar.',
     },
     {
         n: '03',
@@ -108,7 +108,8 @@ const InicioShow: React.FC = () => (
                 </Revelar>
                 <Revelar as="p" retardo={0.05} className="mt-3 max-w-2xl text-[1.02rem] leading-relaxed text-hueso-tenue">
                     Un solo mensaje con la fecha, la ciudad y el tipo de evento. Jesús va
-                    personalmente o mueve una de sus agrupaciones: tú no coordinas nada más.
+                    personalmente y, cuando no puede, mueve una de las agrupaciones que
+                    tiene a su cargo: tu evento no se queda sin música.
                 </Revelar>
                 <div className="mt-8 grid gap-5 md:grid-cols-3">
                     {FORMAS.map((f, i) => (

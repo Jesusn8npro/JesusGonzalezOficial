@@ -4,6 +4,7 @@ import {
   CalendarDays,
   FileText,
   Globe,
+  Server,
   HandCoins,
   Wallet,
   PieChart,
@@ -143,6 +144,43 @@ const VENTAJAS = [
     tema: 'Cobros',
     antes: 'Los saldos de los clientes se recuerdan de memoria.',
     ahora: 'La plataforma te avisa quién te debe y cuánto, show por show.',
+  },
+];
+
+const PARA_INICIAR = [
+  {
+    Icono: Server,
+    titulo: 'Un servidor en la nube',
+    texto: 'Es donde vive la plataforma y la base de datos con tu información. Se contrata a nombre de AFO y es tuyo siempre.',
+  },
+  {
+    Icono: Globe,
+    titulo: 'Un dominio',
+    texto: 'La dirección de AFO en internet. En ese mismo dominio está el sitio donde te contratan y, con usuario y contraseña, tu panel de control.',
+  },
+  {
+    Icono: FileText,
+    titulo: 'Tu información',
+    texto: 'Artistas, integrantes, tarifas, fotos y videos. Con eso se carga la plataforma y se publica el sitio.',
+  },
+];
+
+const PROPIEDAD = [
+  {
+    quien: 'Es tuyo',
+    puntos: [
+      'El dominio y el servidor, a nombre de AFO',
+      'Toda tu información: artistas, shows, cuentas y contactos',
+      'El control diario: tú decides quién entra y qué puede ver',
+    ],
+  },
+  {
+    quien: 'Lo administra Jesús González',
+    puntos: [
+      'La configuración del servidor, el dominio y las copias de seguridad',
+      'El código de la aplicación, del que conserva los derechos de autor',
+      'Los cambios y mejoras: solo él modifica el código, así nadie más puede alterar la plataforma ni tocar tus cuentas por dentro',
+    ],
   },
 ];
 
@@ -324,6 +362,53 @@ export default function Propuesta() {
           Cada cambio en pagos, adelantos y nóminas queda registrado con fecha y usuario. Todo
           queda a tu nombre: servidor propio y base de datos independiente, con copia de seguridad
           diaria. Yo sigo revisando y ayudándote a manejarla.
+        </p>
+      </Seccion>
+
+      <Seccion
+        titulo="Qué necesitamos para iniciar"
+        bajada="Tres cosas. El servidor y el dominio van incluidos en la inversión y quedan a tu nombre."
+      >
+        <div className="grid gap-3 sm:grid-cols-3">
+          {PARA_INICIAR.map(({ Icono, titulo, texto }) => (
+            <div
+              key={titulo}
+              className="g-tarjeta rounded-[var(--radius-tarjeta)] border border-[color:var(--linea)] bg-tinta-2 p-5"
+            >
+              <Icono size={22} className="text-oro-claro" />
+              <h3 className="mt-3 font-semibold">{titulo}</h3>
+              <p className="mt-1 text-sm text-hueso-tenue">{texto}</p>
+            </div>
+          ))}
+        </div>
+
+        <h3 className="mt-8 font-semibold">Un solo dominio para todo</h3>
+        <p className="mt-2 text-sm text-hueso-tenue">
+          En la misma dirección el público ve tus artistas y te pide cotización, y tú entras a tu
+          panel para manejar shows, pagos y cuentas. No hay dos sistemas que cuadrar.
+        </p>
+
+        <h3 className="mt-8 font-semibold">De quién es cada cosa</h3>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          {PROPIEDAD.map((p) => (
+            <div
+              key={p.quien}
+              className="rounded-[var(--radius-tarjeta)] border border-[color:var(--linea)] bg-tinta-2 p-5"
+            >
+              <h4 className="font-display text-lg font-semibold text-oro-claro">{p.quien}</h4>
+              <ul className="mt-3 space-y-2 text-sm text-hueso-tenue">
+                {p.puntos.map((x) => (
+                  <li key={x} className="flex gap-2">
+                    <Check size={16} className="mt-0.5 shrink-0 text-oro-claro" /> {x}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 text-sm text-hueso-tenue">
+          En corto: la plataforma y los datos trabajan para ti y están bajo tu control; el código
+          lo desarrolla, lo mantiene y lo modifica únicamente Jesús González.
         </p>
       </Seccion>
 
