@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Plus } from 'lucide-react';
 import { useGestion } from '../../../src/gestion/almacen';
 import { cuentaMusico, pesos } from '../../../src/gestion/calculos';
-import { Boton, Campo, Hoja, Selector, Tarjeta, Titulo, Vacio } from '../../../src/gestion/ui';
+import { Explica, Boton, Campo, Hoja, Selector, Tarjeta, Titulo, Vacio } from '../../../src/gestion/ui';
 
 export default function PaginaEquipo() {
   const g = useGestion();
@@ -30,6 +30,9 @@ export default function PaginaEquipo() {
       >
         Agrupaciones e integrantes
       </Titulo>
+      <Explica>
+        Tus artistas y sus integrantes, con cédula, teléfono, cargo y tarifa. Aquí ves cuánto se le debe a cada persona.
+      </Explica>
 
       {datos.agrupaciones.map((a) => {
         const musicos = datos.musicos.filter((m) => m.agrupacionId === a.id);

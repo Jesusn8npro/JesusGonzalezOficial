@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ExternalLink, Plus, Trash2 } from 'lucide-react';
 import { useGestion } from '../../../src/gestion/almacen';
 import { fechaCorta, hoyIso } from '../../../src/gestion/calculos';
-import { Boton, Campo, Cifra, Hoja, Selector, Tarjeta, Titulo, Vacio } from '../../../src/gestion/ui';
+import { Boton, Campo, Cifra, Explica, Hoja, Selector, Tarjeta, Titulo, Vacio } from '../../../src/gestion/ui';
 
 // Lo que ve el público: desde aquí el dueño maneja su sitio web.
 
@@ -39,9 +39,10 @@ export default function PaginaWeb() {
       >
         Tu sitio web
       </Titulo>
-      <p className="-mt-2 text-sm text-hueso-tenue">
-        Aquí manejas lo que ve el público. Lo que cambies aparece de inmediato en el sitio.
-      </p>
+      <Explica>
+        Aquí manejas lo que ve el público: noticias, agenda y catálogo. Lo que cambies aparece de
+        inmediato en tu sitio web.
+      </Explica>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Cifra etiqueta="Artistas en el catálogo" valor={String(datos.agrupaciones.length)} />

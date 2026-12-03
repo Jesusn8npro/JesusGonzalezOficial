@@ -4,6 +4,7 @@ import {
   CalendarDays,
   FileText,
   Globe,
+  LayoutDashboard,
   Newspaper,
   Server,
   HandCoins,
@@ -258,6 +259,56 @@ export default function Propuesta() {
           Muestra en línea: <span className="font-semibold text-oro-claro">{OFERTA.urlMuestra}</span>
         </p>
       </header>
+
+      <Seccion
+        titulo="Son dos partes, en un solo dominio"
+        bajada="Una la ve el público. La otra es solo tuya. Las dos ya se pueden probar."
+      >
+        <div className="grid gap-4 sm:grid-cols-2">
+          {[
+            {
+              n: '1',
+              Icono: Globe,
+              titulo: 'Tu sitio web principal',
+              texto: 'Lo que ve cualquier persona: qué es AFO, tus artistas con fotos y videos, la agenda, las noticias y el botón para pedirte cotización.',
+              href: '/gestion/sitio',
+              boton: 'Ver el sitio web',
+            },
+            {
+              n: '2',
+              Icono: LayoutDashboard,
+              titulo: 'Tu panel de administración',
+              texto: 'Donde entras tú con contraseña a manejar shows, cotizaciones, pagos a músicos, viajes, cuentas y lo que se publica en el sitio.',
+              href: '/gestion',
+              boton: 'Entrar al panel',
+            },
+          ].map((p) => (
+            <div
+              key={p.n}
+              className="g-tarjeta flex flex-col rounded-[var(--radius-tarjeta)] border border-oro/40 bg-tinta-2 p-6"
+            >
+              <div className="flex items-center justify-between">
+                <span className="flex size-10 items-center justify-center rounded-full bg-oro font-display text-lg font-semibold text-tinta">
+                  {p.n}
+                </span>
+                <p.Icono size={26} className="text-oro-claro" aria-hidden="true" />
+              </div>
+              <h3 className="mt-4 font-display text-xl font-semibold">{p.titulo}</h3>
+              <p className="mt-2 flex-1 text-sm text-hueso-tenue">{p.texto}</p>
+              <Link
+                href={p.href}
+                className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[color:var(--linea-fuerte)] px-4 text-sm font-semibold hover:bg-white/5"
+              >
+                {p.boton} <ArrowRight size={16} />
+              </Link>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 text-sm text-hueso-tenue">
+          Se conectan solas: la cotización que alguien pide en el sitio te llega al panel, y lo que
+          publicas en el panel aparece en el sitio.
+        </p>
+      </Seccion>
 
       <Seccion
         titulo="Lo que resuelve"

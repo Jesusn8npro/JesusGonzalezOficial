@@ -15,7 +15,7 @@ import {
   utilidadPorAgrupacion,
 } from '../../../src/gestion/calculos';
 import type { CategoriaGasto } from '../../../src/gestion/tipos';
-import { Boton, Campo, Cifra, Hoja, Selector, Tarjeta, Titulo } from '../../../src/gestion/ui';
+import { Explica, Boton, Campo, Cifra, Hoja, Selector, Tarjeta, Titulo } from '../../../src/gestion/ui';
 
 const CATEGORIAS: CategoriaGasto[] = ['oficina', 'transporte', 'hotel', 'viaticos', 'sonido', 'otro'];
 
@@ -54,6 +54,9 @@ export default function PaginaFinanzas() {
       >
         Finanzas
       </Titulo>
+      <Explica>
+        Tu plata en un solo lugar: lo que entró, lo que salió, lo que te queda y cuánto deja cada artista.
+      </Explica>
 
       <div className="grid grid-cols-2 gap-3">
         <Cifra etiqueta="Entró (30 días)" valor={pesosCortos(actual.ingresos)} tono="bien" />

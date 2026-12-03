@@ -1,7 +1,15 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, RotateCcw, Sparkles } from 'lucide-react';
+import {
+  ArrowRight,
+  CalendarDays,
+  FileText,
+  Globe,
+  RotateCcw,
+  Sparkles,
+  Wallet,
+} from 'lucide-react';
 import { useGestion } from '../../src/gestion/almacen';
 import {
   fechaCorta,
@@ -17,6 +25,13 @@ import {
   totales,
 } from '../../src/gestion/calculos';
 import { Boton, Cifra, Contando, Etiqueta, Tarjeta, Titulo, Vacio } from '../../src/gestion/ui';
+
+const ACCESOS = [
+  { href: '/gestion/shows', texto: 'Shows', detalle: 'Fechas, viajes y cobros', Icono: CalendarDays },
+  { href: '/gestion/cotizaciones', texto: 'Cotizaciones', detalle: 'Solicitudes y seguimiento', Icono: FileText },
+  { href: '/gestion/nomina', texto: 'Pagar músicos', detalle: 'Nómina y adelantos', Icono: Wallet },
+  { href: '/gestion/web', texto: 'Mi sitio web', detalle: 'Noticias y agenda', Icono: Globe },
+];
 
 export default function PanelGestion() {
   const { datos, reiniciar } = useGestion();
@@ -56,6 +71,25 @@ export default function PanelGestion() {
           Ver el sitio web público de AFO <ArrowRight size={14} />
         </Link>
       </section>
+
+      <nav aria-label="Accesos rápidos" className="lg:col-span-2">
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {ACCESOS.map(({ href, texto, detalle, Icono }) => (
+            <li key={href}>
+              <Link
+                href={href}
+                className="g-tarjeta flex h-full min-h-24 flex-col justify-between rounded-[var(--radius-tarjeta)] border border-[color:var(--linea-fuerte)] bg-tinta-2 p-3.5"
+              >
+                <Icono size={22} className="text-oro-claro" aria-hidden="true" />
+                <span>
+                  <span className="block font-semibold">{texto}</span>
+                  <span className="block text-xs text-hueso-tenue">{detalle}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <section className="lg:col-span-2">
         <p className="text-sm text-hueso-tenue">Últimos 30 días</p>
