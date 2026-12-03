@@ -89,12 +89,19 @@ export function crearSemilla(): Datos {
       foto: 'https://www.cartagena.gov.co/sites/default/files/styles/imagen_full_noticias/public/2025-07/IMG_4356.jpeg.webp?itok=pYFzhsiH',
     },
     { id: 'a2', nombre: 'Cande Zuleta', color: '#4fa3a5' },
-    { id: 'a3', nombre: 'Kaleth Mau', color: '#c96a4c' },
+    {
+      id: 'a3',
+      nombre: 'Kaleth Mau',
+      color: '#c96a4c',
+      // Miniatura enlazada desde Google Imágenes (provisional, baja resolución).
+      foto: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2c6NGk2-qq6YBMUe41X0XzOGGCKcOvz8NnCMtEUg3dElG3f1TykC7D4A&s=10',
+    },
     {
       id: 'a4',
       nombre: 'Poncho Zuleta',
       color: '#8f7fd1',
-      foto: '/Imagenes/Jesus Gonzalez y Poncho Zuleta.jpg',
+      foto: 'https://jlmentertainmentgroup.com/wp-content/uploads/2016/04/Avatar-artist-PONCHO-ZULETA-1.jpg',
+      fotoRespaldo: '/Imagenes/Jesus Gonzalez y Poncho Zuleta.jpg',
     },
   ];
 
