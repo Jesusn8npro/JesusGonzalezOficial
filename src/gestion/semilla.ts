@@ -178,6 +178,11 @@ export function crearSemilla(): Datos {
       { id: 'g7', showId: 's4', fecha: fechaRelativa(-4), categoria: 'transporte', monto: 900000, descripcion: 'Van alquilada' },
       { id: 'g8', showId: null, fecha: fechaRelativa(-12), categoria: 'oficina', monto: 450000, descripcion: 'Publicidad en redes' },
     ],
+    comunicados: [
+      { id: 'n1', agrupacionId: 'a1', fecha: fechaRelativa(-2), titulo: 'Farid Ortiz confirma gira de fin de año', texto: 'El Rey de los Pueblos cierra el año con presentaciones en Bogotá y Medellín. Las fechas ya están en la agenda y quedan pocos cupos para contrataciones en diciembre.' },
+      { id: 'n2', agrupacionId: 'a4', fecha: fechaRelativa(-6), titulo: 'Poncho Zuleta estará en el Parque de la Leyenda', texto: 'El maestro Poncho Zuleta se presenta en Valledupar con su agrupación completa en una noche dedicada a los clásicos del vallenato.' },
+      { id: 'n3', agrupacionId: null, fecha: fechaRelativa(-11), titulo: 'AFO abre agenda para ferias y fiestas del próximo año', texto: 'Alcaldías, promotores y organizadores ya pueden cotizar a los artistas de AFO para la temporada de ferias y fiestas patronales. La cotización se pide desde este sitio.' },
+    ],
     adelantos: [
       { id: 'd1', musicoId: 'm1', fecha: fechaRelativa(-6), monto: 300000, nota: 'Arreglo del acordeón', nominaId: null },
       { id: 'd2', musicoId: 'm2', fecha: fechaRelativa(-3), monto: 150000, nota: 'Adelanto personal', nominaId: null },

@@ -10,6 +10,7 @@ import {
   Wallet,
   PieChart,
   CircleHelp,
+  Globe,
   Users,
 } from 'lucide-react';
 import { ProveedorGestion } from './almacen';
@@ -23,6 +24,7 @@ const NAV: { href: string; etiqueta: string; corta?: string; Icono: typeof Layou
   { href: '/gestion/nomina', etiqueta: 'Nómina', Icono: Wallet },
   { href: '/gestion/finanzas', etiqueta: 'Finanzas', Icono: PieChart },
   { href: '/gestion/equipo', etiqueta: 'Equipo', Icono: Users },
+  { href: '/gestion/web', etiqueta: 'Sitio web', corta: 'Web', Icono: Globe },
 ];
 
 // La app siempre va en oscuro, aunque el sitio esté en tema claro: se
@@ -115,7 +117,7 @@ export default function Armazon({ children }: { children: React.ReactNode }) {
                       <Link
                         href={href}
                         aria-current={activa ? 'page' : undefined}
-                        className={`flex min-h-11 items-center gap-2 rounded-lg px-3.5 text-sm font-medium transition-colors ${activa ? 'bg-oro/15 text-oro-claro' : 'text-hueso-tenue hover:bg-white/5 hover:text-hueso'}`}
+                        className={`flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors ${activa ? 'bg-oro/15 text-oro-claro' : 'text-hueso-tenue hover:bg-white/5 hover:text-hueso'}`}
                       >
                         <Icono size={18} />
                         {etiqueta}
@@ -150,7 +152,7 @@ export default function Armazon({ children }: { children: React.ReactNode }) {
           aria-label="Secciones"
           className="lg:hidden fixed inset-x-0 bottom-0 z-50 border-t border-[color:var(--linea)] bg-tinta pb-[env(safe-area-inset-bottom)]"
         >
-          <ul className="mx-auto grid max-w-3xl grid-cols-6">
+          <ul className="mx-auto grid max-w-3xl grid-cols-7">
             {NAV.map(({ href, etiqueta, corta, Icono }) => {
               const activa = href === '/gestion' ? ruta === href : ruta.startsWith(href);
               return (
