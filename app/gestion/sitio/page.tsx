@@ -8,13 +8,14 @@ import {
   CalendarCheck,
   CheckCircle2,
   Handshake,
+  MapPin,
   Music2,
   PlayCircle,
   Users,
 } from 'lucide-react';
 import FondoEscena from '../../../src/componentes/ui/FondoEscena';
 import { useGestion } from '../../../src/gestion/almacen';
-import { hoyIso } from '../../../src/gestion/calculos';
+import { fechaCorta, hoyIso } from '../../../src/gestion/calculos';
 import type { Agrupacion } from '../../../src/gestion/tipos';
 import { Boton, Campo, Hoja, Selector } from '../../../src/gestion/ui';
 
@@ -51,6 +52,12 @@ const PASOS = [
 export default function SitioPublico() {
   const { datos } = useGestion();
   const [elegida, setElegida] = useState<Agrupacion | null>(null);
+  const hoy = hoyIso();
+  const nombre = (id: string) => datos.agrupaciones.find((a) => a.id === id)?.nombre ?? '';
+  // Agenda pública: solo fecha, artista y ciudad de los shows confirmados.
+  const agenda = datos.shows
+    .filter((s) => s.estado === 'confirmado' && s.fecha >= hoy)
+    .sort((a, b) => a.fecha.localeCompare(b.fecha));
 
   return (
     <div>
@@ -68,14 +75,15 @@ export default function SitioPublico() {
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/gestion/logo-afo.jpg" alt="AFO Music" width={945} height={597} className="h-11 w-auto" />
-          <ul className="flex items-center gap-1 text-sm">
+          <ul className="flex items-center text-sm sm:gap-1">
             {[
-              ['#servicios', 'Servicios'],
               ['#artistas', 'Artistas'],
+              ['#agenda', 'Agenda'],
+              ['#noticias', 'Noticias'],
               ['#contratar', 'Contratar'],
             ].map(([href, texto]) => (
               <li key={href}>
-                <a href={href} className="flex min-h-11 items-center rounded-lg px-2.5 text-hueso-tenue hover:text-oro-claro">
+                <a href={href} className="flex min-h-11 items-center rounded-lg px-1.5 text-hueso-tenue hover:text-oro-claro sm:px-2.5">
                   {texto}
                 </a>
               </li>
@@ -136,7 +144,7 @@ export default function SitioPublico() {
 
         <section id="artistas" className="division-suave scroll-mt-20 py-12">
           <h2 className="font-display text-3xl font-semibold">Nuestros artistas</h2>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {datos.agrupaciones.map((a) => {
               const integrantes = datos.musicos.filter((m) => m.agrupacionId === a.id).length;
               return (
@@ -171,6 +179,15 @@ export default function SitioPublico() {
                         <PlayCircle size={16} className="text-oro-claro" /> Fotos, videos y reseña del
                         artista
                       </li>
+                      {agenda.some((s) => s.agrupacionId === a.id) && (
+                        <li className="flex items-center gap-2">
+                          <MapPin size={16} className="text-oro-claro" /> Próxima fecha:{' '}
+                          {(() => {
+                            const s = agenda.find((x) => x.agrupacionId === a.id)!;
+                            return `${s.ciudad}, ${fechaCorta(s.fecha)}`;
+                          })()}
+                        </li>
+                      )}
                     </ul>
                     <Boton className="mt-5 w-full" onClick={() => setElegida(a)}>
                       Cotizar a {a.nombre}
@@ -183,6 +200,51 @@ export default function SitioPublico() {
           <p className="mt-6 text-sm text-hueso-tenue">
             En el sitio real cada artista tiene su página con fotos, videos, reseña y agenda.
           </p>
+        </section>
+
+        <section id="agenda" className="division-suave scroll-mt-20 py-12">
+          <h2 className="font-display text-3xl font-semibold">Próximas presentaciones</h2>
+          {agenda.length === 0 ? (
+            <p className="mt-4 text-hueso-tenue">Pronto anunciaremos nuevas fechas.</p>
+          ) : (
+            <ul className="mt-6 divide-y divide-[color:var(--linea)] rounded-[var(--radius-tarjeta)] border border-[color:var(--linea)] bg-tinta-2">
+              {agenda.map((s) => (
+                <li key={s.id} className="flex items-center justify-between gap-4 px-5 py-4">
+                  <span className="min-w-0">
+                    <span className="block truncate font-display text-lg">{nombre(s.agrupacionId)}</span>
+                    <span className="flex items-center gap-1.5 text-sm text-hueso-tenue">
+                      <MapPin size={14} /> {s.ciudad}
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-right text-sm font-semibold uppercase tracking-wide text-oro-claro">
+                    {fechaCorta(s.fecha)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <section id="noticias" className="division-suave scroll-mt-20 py-12">
+          <h2 className="font-display text-3xl font-semibold">Noticias y comunicados</h2>
+          {datos.comunicados.length === 0 ? (
+            <p className="mt-4 text-hueso-tenue">Aún no hay publicaciones.</p>
+          ) : (
+            <div className="mt-6 grid gap-4 md:grid-cols-3">
+              {datos.comunicados.slice(0, 6).map((c) => (
+                <article
+                  key={c.id}
+                  className="g-tarjeta flex flex-col rounded-[var(--radius-tarjeta)] border border-[color:var(--linea)] bg-tinta-2 p-5"
+                >
+                  <p className="text-xs uppercase tracking-wide text-oro-claro">
+                    {c.agrupacionId ? nombre(c.agrupacionId) : 'AFO'} · {fechaCorta(c.fecha)}
+                  </p>
+                  <h3 className="mt-2 font-display text-xl font-semibold leading-snug">{c.titulo}</h3>
+                  <p className="mt-2 text-sm text-hueso-tenue">{c.texto}</p>
+                </article>
+              ))}
+            </div>
+          )}
         </section>
 
         <section id="contratar" className="division-suave scroll-mt-20 py-12">

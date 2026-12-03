@@ -116,6 +116,16 @@ export interface Nomina {
   neto: number;
 }
 
+/** Artículo o comunicado que se publica en el sitio web. */
+export interface Comunicado {
+  id: string;
+  titulo: string;
+  texto: string;
+  fecha: string;
+  /** Artista del que habla; null si es de la empresa. */
+  agrupacionId: string | null;
+}
+
 export interface Datos {
   agrupaciones: Agrupacion[];
   musicos: Musico[];
@@ -126,4 +136,5 @@ export interface Datos {
   participaciones: Participacion[];
   adelantos: Adelanto[];
   nominas: Nomina[];
+  comunicados: Comunicado[];
 }

@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import type {
   Adelanto,
   Cobro,
+  Comunicado,
   Cotizacion,
   Datos,
   EstadoCotizacion,
@@ -20,7 +21,7 @@ import { cuentaMusico, hoyIso } from './calculos';
 // En la versión real estas mismas acciones escriben en Supabase; las
 // pantallas no cambian. Ver supabase/gestion/0001_esquema.sql.
 
-const CLAVE = 'gestion-demo-v3';
+const CLAVE = 'gestion-demo-v4';
 const id = () =>
   typeof crypto !== 'undefined' && crypto.randomUUID
     ? crypto.randomUUID()
@@ -41,6 +42,8 @@ interface Acciones {
   pagarNomina(musicoId: string): void;
   crearAgrupacion(nombre: string): void;
   crearMusico(m: Omit<Musico, 'id'>): void;
+  publicarComunicado(c: Omit<Comunicado, 'id' | 'fecha'>): void;
+  quitarComunicado(comunicadoId: string): void;
   reiniciar(): void;
 }
 
@@ -272,6 +275,19 @@ export function ProveedorGestion({ children }: { children: React.ReactNode }) {
       },
       crearMusico(m) {
         setDatos((d) => ({ ...d, musicos: [...d.musicos, { ...m, id: id() }] }));
+      },
+      // Lo que se publica aquí aparece de inmediato en el sitio web.
+      publicarComunicado(c) {
+        setDatos((d) => ({
+          ...d,
+          comunicados: [{ ...c, id: id(), fecha: hoyIso() }, ...d.comunicados],
+        }));
+      },
+      quitarComunicado(comunicadoId) {
+        setDatos((d) => ({
+          ...d,
+          comunicados: d.comunicados.filter((c) => c.id !== comunicadoId),
+        }));
       },
       reiniciar() {
         setDatos(crearSemilla());
