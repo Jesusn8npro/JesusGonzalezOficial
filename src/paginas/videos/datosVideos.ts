@@ -18,7 +18,7 @@ export const mediaItems: MediaItem[] = [
         categoria: 'Conciertos',
         thumbnail: '/Imagenes/Jorge Celedon y Jesus Gonzalez.jpg',
         videoUrl: 'https://www.youtube.com/embed/vgDABDveFn0',
-        descripcion: 'Presentación junto al Rey del Vallenato'
+        descripcion: 'En tarima con Jorge Celedón'
     },
     {
         id: 'Ll5rSyCDM78',
@@ -36,16 +36,7 @@ export const mediaItems: MediaItem[] = [
         categoria: 'Conciertos',
         thumbnail: '/Imagenes/El pollo irra y Jesus Gonzalez.jpg',
         videoUrl: 'https://www.youtube.com/embed/oPoqVKg30Cg',
-        descripcion: 'Concierto en vivo - Energía pura'
-    },
-    {
-        id: 'video4',
-        titulo: 'Presentación TV',
-        tipo: 'video',
-        categoria: 'Television',
-        thumbnail: '/Imagenes/Jesus Gonzalez en concierto.jpg',
-        videoUrl: 'https://www.youtube.com/embed/vgDABDveFn0',
-        descripcion: 'Aparición en programa de televisión nacional'
+        descripcion: 'Concierto en vivo'
     },
     // Imágenes
     {
@@ -86,4 +77,4 @@ export const mediaItems: MediaItem[] = [
     }
 ];
 
-export const categorias = ['Todos', 'Conciertos', 'Parrandas', 'Television', 'Backstage'];
+export const categorias = ['Todos', 'Conciertos', 'Parrandas', 'Backstage'];

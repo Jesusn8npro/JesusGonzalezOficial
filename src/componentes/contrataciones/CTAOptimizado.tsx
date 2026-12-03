@@ -7,9 +7,9 @@ import BotonWhatsapp from '../ui/BotonWhatsapp';
 import Revelar from '../ui/Revelar';
 
 const garantias = [
-    { Icono: Music4, texto: 'Repertorio armado contigo, a la medida de tu evento' },
-    { Icono: MessageCircle, texto: 'Hablas directo conmigo por WhatsApp, sin intermediarios' },
-    { Icono: ShieldCheck, texto: 'Cumplimiento y dirección artística profesional' },
+    { Icono: Music4, texto: 'Repertorio a la medida del evento' },
+    { Icono: MessageCircle, texto: 'Trato directo con la oficina del artista' },
+    { Icono: ShieldCheck, texto: 'Dirección artística de Jesús González' },
 ];
 
 const CTAOptimizado: React.FC = () => {
@@ -26,14 +26,14 @@ const CTAOptimizado: React.FC = () => {
 
             <div className="relative mx-auto max-w-3xl text-center">
                 <Revelar as="p" className="kicker">
-                    Tu fecha te está esperando
+                    Contrataciones
                 </Revelar>
                 <Revelar as="h2" retardo={0.05} className="mt-5 font-display text-4xl text-hueso md:text-[3.4rem] md:leading-[1.05]">
-                    Hagamos de tu evento algo que la gente recuerde
+                    Reserva la fecha
                 </Revelar>
                 <Revelar as="p" retardo={0.1} className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-hueso-tenue">
-                    Cuéntame tu fecha y tu idea. Te respondo personalmente y armamos juntos la propuesta
-                    perfecta para tu celebración.
+                    Escribe con la fecha, la ciudad y el tipo de evento, y la oficina de Jesús González
+                    te envía la propuesta.
                 </Revelar>
 
                 <Revelar retardo={0.18} className="mt-10 flex justify-center">
@@ -43,7 +43,7 @@ const CTAOptimizado: React.FC = () => {
                         variante="whatsapp"
                         tamano="lg"
                     >
-                        Reservar mi fecha por WhatsApp
+                        Escribir por WhatsApp
                     </BotonWhatsapp>
                 </Revelar>
 

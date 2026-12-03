@@ -21,7 +21,7 @@ import { cuentaMusico, hoyIso } from './calculos';
 // En la versión real estas mismas acciones escriben en Supabase; las
 // pantallas no cambian. Ver supabase/gestion/0001_esquema.sql.
 
-const CLAVE = 'gestion-demo-v6';
+const CLAVE = 'gestion-demo-v7';
 const id = () =>
   typeof crypto !== 'undefined' && crypto.randomUUID
     ? crypto.randomUUID()
@@ -34,7 +34,10 @@ interface Acciones {
   cambiarEstadoShow(showId: string, estado: EstadoShow): void;
   registrarCobro(c: Omit<Cobro, 'id'>): void;
   registrarGasto(g: Omit<Gasto, 'id'>): void;
-  crearCotizacion(c: Omit<Cotizacion, 'id' | 'estado' | 'creada'>): void;
+  crearCotizacion(c: Omit<Cotizacion, 'id' | 'estado' | 'creada' | 'pendientes'>): void;
+  actualizarCotizacion(cotizacionId: string, cambios: Partial<Cotizacion>): void;
+  agregarPendiente(cotizacionId: string, texto: string): void;
+  alternarPendiente(cotizacionId: string, pendienteId: string): void;
   cambiarEstadoCotizacion(cotizacionId: string, estado: EstadoCotizacion): void;
   fijarValorCotizacion(cotizacionId: string, valor: number): void;
   aprobarCotizacion(cotizacionId: string): void;
@@ -174,8 +177,52 @@ export function ProveedorGestion({ children }: { children: React.ReactNode }) {
           ...d,
           cotizaciones: [
             ...d.cotizaciones,
-            { ...c, id: id(), estado: 'pendiente', creada: hoyIso() },
+            {
+              ...c,
+              id: id(),
+              estado: 'pendiente',
+              creada: hoyIso(),
+              // Toda cotización nace con las tareas básicas por resolver.
+              pendientes: [
+                'Confirmar disponibilidad del artista',
+                'Definir el valor',
+                'Enviar la cotización al cliente',
+                'Confirmar lugar y horario',
+                'Acordar el anticipo',
+              ].map((texto) => ({ id: id(), texto, hecho: false })),
+            },
           ],
+        }));
+      },
+      actualizarCotizacion(cotizacionId, cambios) {
+        setDatos((d) => ({
+          ...d,
+          cotizaciones: d.cotizaciones.map((c) => (c.id === cotizacionId ? { ...c, ...cambios } : c)),
+        }));
+      },
+      agregarPendiente(cotizacionId, texto) {
+        setDatos((d) => ({
+          ...d,
+          cotizaciones: d.cotizaciones.map((c) =>
+            c.id === cotizacionId
+              ? { ...c, pendientes: [...c.pendientes, { id: id(), texto, hecho: false }] }
+              : c,
+          ),
+        }));
+      },
+      alternarPendiente(cotizacionId, pendienteId) {
+        setDatos((d) => ({
+          ...d,
+          cotizaciones: d.cotizaciones.map((c) =>
+            c.id === cotizacionId
+              ? {
+                  ...c,
+                  pendientes: c.pendientes.map((p) =>
+                    p.id === pendienteId ? { ...p, hecho: !p.hecho } : p,
+                  ),
+                }
+              : c,
+          ),
         }));
       },
       // Las solicitudes del sitio público llegan sin valor: lo pone el manager.

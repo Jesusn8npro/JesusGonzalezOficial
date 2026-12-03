@@ -21,22 +21,22 @@ const VideosCta: React.FC = () => (
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-24 md:py-28 lg:grid-cols-[1.1fr_0.9fr]">
             <div>
                 <Revelar as="p" className="kicker mb-6">
-                    Lleva esto a tu evento
+                    Contrataciones
                 </Revelar>
                 <Revelar
                     as="h2"
                     retardo={0.05}
                     className="font-display text-[clamp(2.2rem,5vw,3.6rem)] leading-[1.04] text-hueso"
                 >
-                    ¿Te gustó lo que viste?
+                    Jesús González en tu escenario
                 </Revelar>
                 <Revelar
                     as="p"
                     retardo={0.1}
                     className="mt-6 max-w-xl text-[1.05rem] leading-relaxed text-hueso-tenue"
                 >
-                    La misma energía y profesionalismo que ves aquí, en vivo para tu
-                    celebración. Cuéntame qué tienes en mente.
+                    Para conciertos, ferias y eventos privados, escribe a su oficina con
+                    la fecha y la ciudad.
                 </Revelar>
                 <Revelar
                     retardo={0.16}

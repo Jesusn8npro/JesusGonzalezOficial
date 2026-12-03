@@ -1,4 +1,4 @@
-import type { Datos, Logistica, Musico, Participacion, Show } from './tipos';
+import type { Cotizacion, Datos, Logistica, Musico, Participacion, Show } from './tipos';
 
 // Datos de ejemplo de la muestra. Las agrupaciones llevan nombres de
 // artistas de AFO; integrantes, cédulas, clientes y cifras son inventados.
@@ -78,6 +78,34 @@ const SHOWS: FilaShow[] = [
   ['s9', 'a4', 9, 'Valledupar', 'Parque de la Leyenda', 'Fundación del Festival', 35000000, 100000,
     { ...LOGISTICA_VACIA, transporte: 'Van propia', horaSalida: '17:00', horasViaje: 1, vestuario: 'Camisa a cuadros', observaciones: 'Cierre de la noche. Prueba de sonido a las 15:00.' }],
 ];
+
+// Detalle de las cotizaciones de ejemplo: evento, contacto y tareas.
+const DETALLE: Record<string, { tipoEvento: string; contacto: string; descripcion: string }> = {
+  c1: { tipoEvento: 'Concierto o feria', contacto: 'Luis Herrera · 300 000 0201', descripcion: 'Festival al aire libre para unas 4.000 personas. Farid Ortiz cierra la noche con 90 minutos de show. El organizador pide tarima, sonido y luces incluidos en la propuesta.' },
+  c2: { tipoEvento: 'Evento corporativo', contacto: 'Recursos Humanos · 300 000 0202', descripcion: 'Fiesta de fin de año para 600 empleados en el club de la empresa. Show de 60 minutos después de la cena. El sonido lo pone el cliente.' },
+  c3: { tipoEvento: 'Fiesta privada', contacto: 'Marta Daza · 300 000 0203', descripcion: 'Cumpleaños número 60 en casa de la familia, unas 80 personas. Quieren una hora de música y una entrada sorpresa.' },
+  c4: { tipoEvento: 'Evento corporativo', contacto: 'Eventos Grupo Andino · 300 000 0204', descripcion: 'Gala de fin de año en el Salón Rojo. Show de 75 minutos. Incluye pasajes y hotel a cargo del cliente.' },
+  c5: { tipoEvento: 'Concierto o feria', contacto: 'Gerencia · 300 000 0205', descripcion: 'Noche vallenata en discoteca, dos tandas de 45 minutos.' },
+};
+
+const TAREAS = [
+  'Confirmar disponibilidad del artista',
+  'Definir el valor',
+  'Enviar la cotización al cliente',
+  'Confirmar lugar y horario',
+  'Acordar el anticipo',
+];
+
+// Cuántas tareas van hechas en cada cotización de ejemplo.
+const HECHAS: Record<string, number> = { c1: 2, c2: 3, c3: 1, c4: 5, c5: 3 };
+
+function pendientesDe(cotizacionId: string) {
+  return TAREAS.map((texto, i) => ({
+    id: `${cotizacionId}-t${i}`,
+    texto,
+    hecho: i < (HECHAS[cotizacionId] ?? 0),
+  }));
+}
 
 export function crearSemilla(): Datos {
   const agrupaciones = [
@@ -163,13 +191,15 @@ export function crearSemilla(): Datos {
     shows,
     participaciones,
     nominas,
-    cotizaciones: [
+    cotizaciones: (
+      [
       { id: 'c1', agrupacionId: 'a1', cliente: 'Festival del Río', ciudad: 'Montería', fechaEvento: fechaRelativa(33), valor: 30000000, estado: 'pendiente', notas: 'Piden tarima y sonido incluidos.', creada: fechaRelativa(-2) },
       { id: 'c2', agrupacionId: 'a2', cliente: 'Empresa minera (fin de año)', ciudad: 'Albania', fechaEvento: fechaRelativa(26), valor: 9500000, estado: 'analizando', notas: 'El cliente está comparando con otra agrupación.', creada: fechaRelativa(-5) },
       { id: 'c3', agrupacionId: 'a3', cliente: 'Cumpleaños Sra. Marta', ciudad: 'Valledupar', fechaEvento: fechaRelativa(15), valor: 5500000, estado: 'pendiente', notas: '', creada: fechaRelativa(-1) },
       { id: 'c4', agrupacionId: 'a1', cliente: 'Grupo Andino', ciudad: 'Bogotá', fechaEvento: fechaRelativa(3), valor: 28000000, estado: 'aprobada', notas: 'Aprobada, ya es show.', creada: fechaRelativa(-20) },
       { id: 'c5', agrupacionId: 'a2', cliente: 'Discoteca Kapital', ciudad: 'Sincelejo', fechaEvento: fechaRelativa(8), valor: 10000000, estado: 'rechazada', notas: 'Se salía del presupuesto del cliente.', creada: fechaRelativa(-12) },
-    ],
+      ] as Omit<Cotizacion, 'pendientes'>[]
+    ).map((c) => ({ ...c, ...DETALLE[c.id], pendientes: pendientesDe(c.id) })),
     cobros: [
       { id: 'k1', showId: 's1', fecha: fechaRelativa(-40), monto: 9000000, nota: 'Anticipo 50 %' },
       { id: 'k2', showId: 's1', fecha: fechaRelativa(-24), monto: 9000000, nota: 'Saldo' },

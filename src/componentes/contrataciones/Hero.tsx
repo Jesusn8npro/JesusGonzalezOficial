@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { Users } from 'lucide-react';
 import { mensajesWhatsApp } from '../../utilidades/whatsapp';
 import BotonWhatsapp from '../ui/BotonWhatsapp';
 import Revelar from '../ui/Revelar';
@@ -22,32 +21,19 @@ const Hero: React.FC = () => {
             <div className="relative mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
                 <div className="order-2 lg:order-1">
                     <Revelar as="p" className="kicker mb-6">
-                        Acordeón vallenato · Eventos premium en Colombia
+                        Contrataciones
                     </Revelar>
 
                     <Revelar as="h1" retardo={0.05}>
                         <span className="block font-display text-[2.6rem] leading-[1.02] text-hueso sm:text-6xl lg:text-[4.4rem]">
-                            El acordeón que vuelve
-                            <span className="block text-oro"> inolvidable tu evento.</span>
+                            Jesús González
+                            <span className="block text-oro"> en tu escenario.</span>
                         </span>
                     </Revelar>
 
                     <Revelar as="p" retardo={0.12} className="mt-7 max-w-xl text-lg leading-relaxed text-hueso-tenue">
-                        Soy <strong className="font-semibold text-hueso">Jesús González</strong>. Más de 15 años
-                        llevando el vallenato de verdad a bodas, eventos corporativos y galas. He compartido
-                        escenario y grabación con artistas de talla nacional. Si tu celebración merece música
-                        que la gente recuerde, hablemos.
-                    </Revelar>
-
-                    <Revelar
-                        retardo={0.16}
-                        className="mt-6 inline-flex items-center gap-3 rounded-[var(--radius-sello)] border border-oro/40 bg-oro/[0.06] px-4 py-3"
-                    >
-                        <Users size={20} strokeWidth={1.7} className="shrink-0 text-oro" aria-hidden="true" />
-                        <p className="text-[0.95rem] leading-snug text-hueso">
-                            <strong className="font-semibold text-oro">Producción de concierto completa</strong>
-                            : orquesta profesional en tarima, dirigida por Jesús en cada show.
-                        </p>
+                        Conciertos, ferias, galas y eventos privados en toda Colombia. Jesús se presenta
+                        con su agrupación y dirige él mismo la producción de cada show.
                     </Revelar>
 
                     <Revelar retardo={0.2} className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
@@ -57,10 +43,10 @@ const Hero: React.FC = () => {
                             variante="whatsapp"
                             tamano="lg"
                         >
-                            Cotizar mi evento por WhatsApp
+                            Escribir a contrataciones
                         </BotonWhatsapp>
                         <span className="text-sm text-hueso-tenue">
-                            Te respondo personalmente, sin intermediarios.
+                            Responde la oficina del artista.
                         </span>
                     </Revelar>
 
