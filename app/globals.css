@@ -319,6 +319,7 @@ html[data-tema='claro'] ::selection {
     to { background-position: 200% 0; }
   }
   .g-tarjeta {
+    background-image: linear-gradient(160deg, rgba(212, 175, 55, 0.07), transparent 42%);
     animation: g-sube 0.5s var(--ease-salida) both;
     transition: transform 0.25s var(--ease-salida), border-color 0.25s, box-shadow 0.25s;
   }

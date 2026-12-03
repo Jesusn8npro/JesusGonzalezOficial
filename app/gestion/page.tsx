@@ -41,8 +41,8 @@ export default function PanelGestion() {
   );
 
   return (
-    <div className="space-y-6">
-      <section className="rounded-[var(--radius-tarjeta)] border border-oro/50 bg-oro/10 p-4 text-sm">
+    <div className="flex flex-col gap-6 lg:grid lg:grid-cols-2 lg:items-start lg:gap-8">
+      <section className="lg:col-span-2 rounded-[var(--radius-tarjeta)] border border-oro/50 bg-oro/10 p-4 text-sm">
         <p className="font-semibold text-oro-claro">Esta es una muestra para que la pruebes</p>
         <p className="mt-1 text-hueso-tenue">
           Los datos son de ejemplo: crea shows, registra adelantos y paga nóminas sin miedo. La
@@ -57,10 +57,10 @@ export default function PanelGestion() {
         </Link>
       </section>
 
-      <section>
+      <section className="lg:col-span-2">
         <p className="text-sm text-hueso-tenue">Últimos 30 días</p>
         <h1 className="font-display text-2xl font-semibold">Así va el negocio</h1>
-        <div className="mt-4 grid grid-cols-2 gap-3">
+        <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Cifra etiqueta="Entró" valor={<Contando valor={flujo.ingresos} formato={pesosCortos} />} tono="bien" />
           <Cifra etiqueta="Salió" valor={<Contando valor={flujo.egresos} formato={pesosCortos} />} />
           <Cifra etiqueta="Por cobrar a clientes" valor={<Contando valor={t.porCobrar} formato={pesosCortos} />} tono="alerta" />
@@ -198,7 +198,7 @@ export default function PanelGestion() {
         )}
       </section>
 
-      <section className="border-t border-[color:var(--linea)] pt-5 text-sm text-hueso-tenue">
+      <section className="lg:col-span-2 border-t border-[color:var(--linea)] pt-5 text-sm text-hueso-tenue">
         <p>
           Todo lo que cambies en la muestra se guarda solo en este celular o computador.
         </p>

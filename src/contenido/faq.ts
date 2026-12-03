@@ -24,6 +24,11 @@ export const PREGUNTAS: PreguntaRespuesta[] = [
       'Incluye la presentación en vivo con repertorio curado para tu evento, dirección artística, banda profesional y la coordinación previa para ajustar momentos (entrada, ceremonia, fiesta, parranda). El sonido se acuerda según el lugar y el número de invitados.',
   },
   {
+    pregunta: '¿Qué pasa si Jesús González no está disponible para mi fecha?',
+    respuesta:
+      'Jesús tiene varias agrupaciones a su cargo. Si él no puede realizar tu evento, o no se llega a un acuerdo sobre su presentación, puede enviar una de sus agrupaciones suplentes, dirigida y ensayada con su mismo estándar. Siempre se te informa desde la cotización quién se presenta.',
+  },
+  {
     pregunta: '¿Con cuántos músicos se presentan?',
     respuesta:
       'El formato es flexible: una banda completa, dimensionada según el tipo de evento y el espacio. Desde un formato íntimo de parranda hasta un show completo de gala para tarima grande.',
