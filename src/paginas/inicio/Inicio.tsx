@@ -66,8 +66,9 @@ const Inicio: React.FC = () => {
                             retardo={0.12}
                             className="mt-8 max-w-xl text-[1.05rem] leading-relaxed text-hueso-tenue"
                         >
-                            Más de quince años en tarima, al lado de las grandes voces del
-                            vallenato y al frente de su propia agrupación.
+                            Más de quince años llevando su acordeón por tarimas de Colombia
+                            y del mundo, al lado de las grandes voces del vallenato y al
+                            frente de su propia agrupación.
                         </Revelar>
 
                         <Revelar

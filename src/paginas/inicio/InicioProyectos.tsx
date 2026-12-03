@@ -24,7 +24,7 @@ const PROYECTOS = [
     {
         titulo: 'Acordeón 360',
         texto: 'El simulador de acordeón vallenato en 3D que creó para sus alumnos.',
-        href: 'https://academiavallenataonline.com/acordeon-360-app',
+        href: '/acordeon-360',
     },
     {
         titulo: 'Venta de Acordeones',
@@ -84,7 +84,11 @@ const InicioProyectos: React.FC = () => (
                 <ul className="grid gap-8 md:grid-cols-3">
                     {PROYECTOS.map((p, i) => (
                         <Revelar as="li" key={p.titulo} retardo={i * 0.06}>
-                            <a href={p.href} target="_blank" rel="noopener" className="group block">
+                            <a
+                                href={p.href}
+                                {...(p.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
+                                className="group block"
+                            >
                                 <span className="flex items-center gap-2 font-display text-xl text-hueso transition-colors group-hover:text-oro">
                                     {p.titulo}
                                     <ArrowUpRight size={16} className="text-hueso-tenue group-hover:text-oro" />

@@ -9,6 +9,7 @@ import {
     Music2,
     CalendarDays,
     Video,
+    Box,
     PenLine,
     Mail,
     Link2,
@@ -31,6 +32,7 @@ const ENLACES: EnlaceNav[] = [
     { href: '/contrataciones', etiqueta: 'Shows', Icono: Music2, destacado: true },
     { href: '/agenda', etiqueta: 'Agenda', Icono: CalendarDays },
     { href: '/videos', etiqueta: 'Videos', Icono: Video },
+    { href: '/acordeon-360', etiqueta: 'Acordeón 360', Icono: Box },
     { href: '/blog', etiqueta: 'Blog', Icono: PenLine },
     { href: '/contacto', etiqueta: 'Contacto', Icono: Mail },
     { href: '/link-in-bio', etiqueta: 'Links', Icono: Link2 },
@@ -58,14 +60,14 @@ const Marca: React.FC<{ compacto?: boolean }> = ({ compacto = false }) => (
             <span
                 className={`font-display ${
                     compacto ? 'text-[1rem]' : 'text-[1.05rem]'
-                } font-semibold text-hueso`}
+                } whitespace-nowrap font-semibold text-hueso`}
             >
                 Jesús González
             </span>
             <span
                 className={`mt-1 ${
                     compacto ? 'text-[0.58rem] tracking-[0.26em]' : 'text-[0.62rem] tracking-[0.28em]'
-                } font-semibold uppercase text-oro`}
+                } whitespace-nowrap font-semibold uppercase text-oro`}
             >
                 Maestro del Acordeón
             </span>
@@ -164,12 +166,13 @@ const BarraNavegacion: React.FC = () => {
                 </Link>
 
                 {/* Menú Desktop */}
-                <div className="hidden items-center gap-7 lg:flex">
+                <div className="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-7">
                     {ENLACES.map(({ href, etiqueta, destacado }) => (
                         <Link
                             key={href}
                             href={href}
-                            className={claseEnlace(href, destacado)}
+                            // «Links» cede su lugar en pantallas medianas; sigue en el pie y en el menú móvil.
+                            className={`${claseEnlace(href, destacado)} ${href === '/link-in-bio' ? 'hidden xl:inline-flex' : ''}`}
                             aria-current={isActive(href) ? 'page' : undefined}
                         >
                             {etiqueta}
