@@ -81,7 +81,13 @@ const SHOWS: FilaShow[] = [
 
 export function crearSemilla(): Datos {
   const agrupaciones = [
-    { id: 'a1', nombre: 'Farid Ortiz', color: '#d4af37' },
+    {
+      id: 'a1',
+      nombre: 'Farid Ortiz',
+      color: '#d4af37',
+      // Foto enlazada desde el sitio de la Alcaldía de Cartagena (provisional).
+      foto: 'https://www.cartagena.gov.co/sites/default/files/styles/imagen_full_noticias/public/2025-07/IMG_4356.jpeg.webp?itok=pYFzhsiH',
+    },
     { id: 'a2', nombre: 'Cande Zuleta', color: '#4fa3a5' },
     { id: 'a3', nombre: 'Kaleth Mau', color: '#c96a4c' },
     {

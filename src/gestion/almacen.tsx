@@ -21,7 +21,7 @@ import { cuentaMusico, hoyIso } from './calculos';
 // En la versión real estas mismas acciones escriben en Supabase; las
 // pantallas no cambian. Ver supabase/gestion/0001_esquema.sql.
 
-const CLAVE = 'gestion-demo-v4';
+const CLAVE = 'gestion-demo-v5';
 const id = () =>
   typeof crypto !== 'undefined' && crypto.randomUUID
     ? crypto.randomUUID()
