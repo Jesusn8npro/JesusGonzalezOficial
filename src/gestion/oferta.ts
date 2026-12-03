@@ -25,12 +25,12 @@ export const OFERTA = {
       ],
     },
     {
-      nombre: 'Administración completa',
+      nombre: 'Acompañamiento con tu información (solo si me das acceso)',
+      destacado: false,
       precioMes: 0,
-      destacado: true,
       incluye: [
         'Todo lo del soporte técnico',
-        'Yo cargo shows, cobros y gastos por ti',
+        'Con el acceso que tú me des, cargo shows, cobros y gastos por ti',
         'Nómina lista para aprobar cada corte',
         'Cotizaciones enviadas y con seguimiento',
         'Informe mensual de ingresos, gastos y utilidad',

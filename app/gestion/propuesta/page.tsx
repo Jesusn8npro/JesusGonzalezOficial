@@ -4,6 +4,7 @@ import {
   CalendarDays,
   FileText,
   Globe,
+  Newspaper,
   Server,
   HandCoins,
   Wallet,
@@ -66,24 +67,30 @@ const MODULOS = [
     Icono: Sparkles,
     titulo: 'Asistente con inteligencia artificial',
     texto:
-      'Revisa tu información y te recomienda qué cobrar, qué agrupación deja más, dónde se te va la plata y qué mejorar.',
+      'Te ayuda a manejar toda tu información: revisa tus shows, pagos y cuentas, y te dice qué cobrar, qué agrupación deja más, dónde se te va la plata y qué mejorar.',
   },
   {
     Icono: Users,
-    titulo: 'Agrupaciones e integrantes',
+    titulo: 'Ficha de cada integrante',
     texto:
-      'Cada integrante con nombre, cédula, instrumento, teléfono y tarifa, incluidos asistentes y conductores. Ves cuánto se le debe a cada uno.',
+      'Nombre completo, número de cédula, teléfono, instrumento o cargo, tarifa y datos para pagarle, incluidos asistentes y conductores. Todo a la mano para contratos, viajes y pagos, y ves cuánto se le debe a cada uno.',
+  },
+  {
+    Icono: Newspaper,
+    titulo: 'Artículos y comunicados',
+    texto:
+      'Una sección en tu sitio para publicar noticias, lanzamientos y comunicados oficiales de AFO y de tus artistas, preparados para que Google los encuentre.',
   },
 ];
 
 const ROLES = [
   {
     quien: 'Tú, el dueño',
-    que: 'Ves todo desde el celular y apruebas: nóminas, adelantos y cotizaciones. Nada de plata se mueve sin que quede a tu nombre o con tu visto bueno.',
+    que: 'Eres el único que entra a tus cuentas y a la información que registras: shows, pagos, nóminas y datos de tus integrantes. Tú creas los usuarios de tu equipo y decides qué ve cada uno.',
   },
   {
-    quien: `${OFERTA.presentadoPor}, administrador`,
-    que: 'Mismo acceso que tú, más la configuración. Cargo la información del día a día, saco las nóminas y hago seguimiento a las cotizaciones.',
+    quien: `${OFERTA.presentadoPor}, administración técnica`,
+    que: 'Solo la parte técnica: servidor, dominio, copias de seguridad y el código de la aplicación. No entra a tus cuentas ni a tu información, salvo que tú se lo pidas y le des acceso; ese acceso lo puedes quitar cuando quieras.',
   },
   {
     quien: 'Road manager (opcional)',
@@ -99,7 +106,9 @@ const ENTREGA = [
   'Sitio web público de AFO con el catálogo de artistas, fotos, videos y cotización por artista',
   'Dominio propio de AFO, incluido',
   'Plataforma de administración en el mismo dominio, con usuario y contraseña',
-  'Tu información real cargada: agrupaciones, integrantes, tarifas y shows',
+  'Tu información real cargada: agrupaciones, integrantes con sus cédulas y datos, tarifas y shows',
+  'Sección de artículos y comunicados en tu sitio, preparada para aparecer en Google',
+  'Asistente con inteligencia artificial que te ayuda a manejar tu información',
   'Servidor y base de datos independientes, incluidos y a tu nombre, con copia de seguridad diaria',
   'Notificaciones de lo importante: solicitudes nuevas, shows cercanos, saldos y pagos pendientes',
   'Videos explicativos que muestran cómo se usa cada parte',
@@ -171,13 +180,13 @@ const PROPIEDAD = [
     puntos: [
       'El dominio y el servidor, a nombre de AFO',
       'Toda tu información: artistas, shows, cuentas y contactos',
-      'El control diario: tú decides quién entra y qué puede ver',
+      'El acceso: solo tú entras a tus cuentas y decides a quién más se lo das',
     ],
   },
   {
     quien: 'Lo administra Jesús González',
     puntos: [
-      'La configuración del servidor, el dominio y las copias de seguridad',
+      'Solo la parte técnica: configuración del servidor, el dominio y las copias de seguridad',
       'El código de la aplicación, del que conserva los derechos de autor',
       'Los cambios y mejoras: solo él modifica el código, así nadie más puede alterar la plataforma ni tocar tus cuentas por dentro',
     ],
@@ -344,7 +353,7 @@ export default function Propuesta() {
 
       <Seccion
         titulo="Quién maneja qué"
-        bajada="Tú tienes el control; yo me encargo de que la información esté al día."
+        bajada="Tu información la manejas tú. La parte técnica la maneja Jesús González."
       >
         <div className="space-y-3">
           {ROLES.map((r) => (
@@ -361,7 +370,7 @@ export default function Propuesta() {
           <ShieldCheck size={18} className="mt-0.5 shrink-0 text-oro-claro" />
           Cada cambio en pagos, adelantos y nóminas queda registrado con fecha y usuario. Todo
           queda a tu nombre: servidor propio y base de datos independiente, con copia de seguridad
-          diaria. Yo sigo revisando y ayudándote a manejarla.
+          diaria. Si necesitas ayuda con tu información, me das acceso y te acompaño.
         </p>
       </Seccion>
 
@@ -407,8 +416,8 @@ export default function Propuesta() {
           ))}
         </div>
         <p className="mt-4 text-sm text-hueso-tenue">
-          En corto: la plataforma y los datos trabajan para ti y están bajo tu control; el código
-          lo desarrolla, lo mantiene y lo modifica únicamente Jesús González.
+          En corto: tu información es tuya y solo tú entras a ella; Jesús González se encarga de
+          la administración técnica y del código, y solo ve tus datos si tú le das acceso.
         </p>
       </Seccion>
 
