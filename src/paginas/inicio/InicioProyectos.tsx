@@ -15,7 +15,7 @@ const PROYECTOS = [
         etiqueta: 'En vivo',
         titulo: 'Shows y contrataciones',
         descripcion:
-            'El show completo de Jesús González para bodas, galas, eventos corporativos, ferias y festivales, en cualquier ciudad de Colombia.',
+            'Jesús González en concierto o una de sus agrupaciones, para bodas, galas, eventos corporativos, ferias y fiestas patronales en cualquier ciudad de Colombia.',
         accion: 'Ver el show',
         href: '/contrataciones',
         externo: false,
@@ -76,15 +76,16 @@ const InicioProyectos: React.FC = () => (
                     retardo={0.05}
                     className="font-display text-[clamp(2rem,4.5vw,3.2rem)] leading-tight text-hueso"
                 >
-                    Todo el acordeón vallenato, en un solo nombre
+                    Más que un artista: una casa completa del acordeón
                 </Revelar>
                 <Revelar
                     as="p"
                     retardo={0.1}
                     className="mt-5 text-[1.02rem] leading-relaxed text-hueso-tenue"
                 >
-                    Jesús González es artista, maestro y creador. Cuatro proyectos con un
-                    mismo sello: tocarlo, aprenderlo, practicarlo y tenerlo.
+                    Shows en vivo, una academia en línea, tecnología propia y una tienda de
+                    instrumentos. Cuatro proyectos construidos y dirigidos por Jesús
+                    González, para que lo que busques del acordeón lo encuentres aquí.
                 </Revelar>
             </div>
 

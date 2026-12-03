@@ -33,6 +33,25 @@ const PILARES = [
     },
 ];
 
+// Las tres formas de tener el show: lo que la persona debe entender de entrada.
+const FORMAS = [
+    {
+        n: '01',
+        titulo: 'Jesús González en concierto',
+        texto: 'Jesús en tarima con su banda y su producción completa. Para conciertos, ferias, fiestas patronales y galas.',
+    },
+    {
+        n: '02',
+        titulo: 'Las agrupaciones de Jesús González',
+        texto: 'Si la fecha o el formato lo piden, Jesús envía una de sus agrupaciones, dirigida y ensayada con su mismo estándar.',
+    },
+    {
+        n: '03',
+        titulo: 'Un show a la medida',
+        texto: 'Boda, evento corporativo, parranda o serenata: se arma el formato exacto para tu evento y tu presupuesto.',
+    },
+];
+
 const VIDEOS = [
     { id: 'Ll5rSyCDM78', titulo: 'Jesús González con Poncho Zuleta' },
     { id: 'vgDABDveFn0', titulo: 'Jesús González con Jorge Celedón' },
@@ -77,6 +96,30 @@ const InicioShow: React.FC = () => (
                     {VIDEOS.slice(1).map((v, i) => (
                         <Revelar key={v.id} retardo={0.08 * (i + 1)}>
                             <VideoFachadaPress videoId={v.id} titulo={v.titulo} />
+                        </Revelar>
+                    ))}
+                </div>
+            </div>
+
+            {/* Cualquier tipo de show, por una sola puerta */}
+            <div className="mt-16">
+                <Revelar as="h3" className="max-w-2xl font-display text-[clamp(1.6rem,3vw,2.2rem)] leading-tight text-hueso">
+                    El show que necesitas, lo consigues aquí
+                </Revelar>
+                <Revelar as="p" retardo={0.05} className="mt-3 max-w-2xl text-[1.02rem] leading-relaxed text-hueso-tenue">
+                    Un solo mensaje con la fecha, la ciudad y el tipo de evento. Jesús va
+                    personalmente o mueve una de sus agrupaciones: tú no coordinas nada más.
+                </Revelar>
+                <div className="mt-8 grid gap-5 md:grid-cols-3">
+                    {FORMAS.map((f, i) => (
+                        <Revelar
+                            key={f.n}
+                            retardo={i * 0.08}
+                            className="tarjeta-destello h-full rounded-[var(--radius-tarjeta)] border border-[color:var(--linea-fuerte)] bg-tinta p-7 transition-[border-color,box-shadow] duration-500 hover:border-oro hover:shadow-[var(--shadow-oro)]"
+                        >
+                            <span className="font-display text-4xl text-oro">{f.n}</span>
+                            <h4 className="mt-4 font-display text-xl text-hueso">{f.titulo}</h4>
+                            <p className="mt-3 text-[0.95rem] leading-relaxed text-hueso-tenue">{f.texto}</p>
                         </Revelar>
                     ))}
                 </div>

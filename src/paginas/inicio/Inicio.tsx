@@ -39,7 +39,10 @@ const Inicio: React.FC = () => {
                     />
                 </div>
                 {/* Luz de reflector y polvo dorado en suspensión */}
-                <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -z-10 overflow-hidden [mask-image:linear-gradient(180deg,#000_70%,transparent)]"
+                >
                     <div className="haz-escenario" />
                     <Particulas />
                 </div>

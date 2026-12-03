@@ -113,6 +113,39 @@ const FUTURO = [
   'Reporte anual para el contador',
 ];
 
+const VENTAJAS = [
+  {
+    tema: 'Cotizaciones',
+    antes: 'Llegan por WhatsApp, se pierden en el chat y nadie sabe cuáles siguen sin respuesta.',
+    ahora: 'Llegan desde tu sitio web, a nombre del artista, y ves cuáles están pendientes y cuánta plata hay en juego.',
+  },
+  {
+    tema: 'Fechas',
+    antes: 'La agenda está en un cuaderno o en la cabeza; a veces se ofrece una fecha ya ocupada.',
+    ahora: 'Un calendario con todos tus artistas que avisa si hay dos shows el mismo día.',
+  },
+  {
+    tema: 'Pago a músicos',
+    antes: 'Se hace la cuenta a mano cada vez, y los adelantos se olvidan o se discuten.',
+    ahora: 'La nómina se arma sola con cada show y los adelantos se descuentan automáticamente.',
+  },
+  {
+    tema: 'Viajes',
+    antes: 'Bus, hotel, vestuario y viáticos se coordinan por mensajes sueltos.',
+    ahora: 'Cada show guarda su logística y quiénes viajan; ves qué viáticos faltan por entregar.',
+  },
+  {
+    tema: 'Tu ganancia',
+    antes: 'Sabes cuánto se cobró, pero no cuánto quedó de verdad después de pagar todo.',
+    ahora: 'Ves la utilidad de cada show, de cada artista y la tuya como dueño, al día.',
+  },
+  {
+    tema: 'Cobros',
+    antes: 'Los saldos de los clientes se recuerdan de memoria.',
+    ahora: 'La plataforma te avisa quién te debe y cuánto, show por show.',
+  },
+];
+
 function Seccion({
   titulo,
   bajada,
@@ -123,7 +156,7 @@ function Seccion({
   children: React.ReactNode;
 }) {
   return (
-    <section className="border-t border-[color:var(--linea)] py-12">
+    <section className="division-suave py-12">
       <h2 className="font-display text-2xl font-semibold sm:text-3xl">{titulo}</h2>
       {bajada && <p className="mt-2 max-w-2xl text-hueso-tenue">{bajada}</p>}
       <div className="mt-6">{children}</div>
@@ -215,6 +248,34 @@ export default function Propuesta() {
       </Seccion>
 
       <Seccion
+        titulo="Las ventajas, punto por punto"
+        bajada="Cómo se maneja hoy cada cosa y cómo queda con la plataforma."
+      >
+        <div className="space-y-3">
+          {VENTAJAS.map((v) => (
+            <div
+              key={v.tema}
+              className="g-tarjeta rounded-[var(--radius-tarjeta)] border border-[color:var(--linea)] bg-tinta-2 p-5"
+            >
+              <h3 className="font-display text-lg font-semibold text-oro-claro">{v.tema}</h3>
+              <div className="mt-3 grid gap-4 sm:grid-cols-2">
+                <p className="text-sm text-hueso-tenue">
+                  <span className="mb-1 block text-xs uppercase tracking-wide text-rose-300">Hoy</span>
+                  {v.antes}
+                </p>
+                <p className="text-sm text-hueso">
+                  <span className="mb-1 block text-xs uppercase tracking-wide text-emerald-400">
+                    Con la plataforma
+                  </span>
+                  {v.ahora}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Seccion>
+
+      <Seccion
         titulo="Control de tu plata"
         bajada="Cada peso que entra o sale queda atado a un show, a un músico o a un gasto. Con eso el sistema arma las cuentas solo."
       >
@@ -290,7 +351,7 @@ export default function Propuesta() {
         </p>
       </Seccion>
 
-      <section id="inversion" className="scroll-mt-6 border-t border-[color:var(--linea)] py-12">
+      <section id="inversion" className="division-suave scroll-mt-6 py-12">
         <h2 className="font-display text-2xl font-semibold sm:text-3xl">Inversión</h2>
         <div className="mt-6 rounded-[var(--radius-grande)] border border-oro/50 bg-tinta-2 p-6">
           <p className="text-sm text-hueso-tenue">Sitio web + plataforma de administración, con dominio, servidor y base de datos · pago único</p>
@@ -356,7 +417,7 @@ export default function Propuesta() {
         </p>
       </section>
 
-      <footer className="border-t border-[color:var(--linea)] pt-10 text-center">
+      <footer className="division-suave pt-10 text-center">
         <p className="font-display text-2xl font-semibold">¿Lo vemos funcionando?</p>
         <div className="mt-5 flex flex-wrap justify-center gap-3">
           <Link

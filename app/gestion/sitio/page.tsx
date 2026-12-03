@@ -118,7 +118,7 @@ export default function SitioPublico() {
           </div>
         </header>
 
-        <section id="servicios" className="scroll-mt-20 border-t border-[color:var(--linea)] py-12">
+        <section id="servicios" className="division-suave scroll-mt-20 py-12">
           <h2 className="font-display text-3xl font-semibold">Servicios</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             {SERVICIOS.map(({ Icono, titulo, texto }) => (
@@ -134,7 +134,7 @@ export default function SitioPublico() {
           </div>
         </section>
 
-        <section id="artistas" className="scroll-mt-20 border-t border-[color:var(--linea)] py-12">
+        <section id="artistas" className="division-suave scroll-mt-20 py-12">
           <h2 className="font-display text-3xl font-semibold">Nuestros artistas</h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {datos.agrupaciones.map((a) => {
@@ -185,7 +185,7 @@ export default function SitioPublico() {
           </p>
         </section>
 
-        <section id="contratar" className="scroll-mt-20 border-t border-[color:var(--linea)] py-12">
+        <section id="contratar" className="division-suave scroll-mt-20 py-12">
           <h2 className="font-display text-3xl font-semibold">Cómo contratar</h2>
           <ol className="mt-6 grid gap-4 sm:grid-cols-3">
             {PASOS.map((p) => (
@@ -203,7 +203,7 @@ export default function SitioPublico() {
           </ol>
         </section>
 
-        <footer className="border-t border-[color:var(--linea)] pt-8 text-center text-sm text-hueso-tenue">
+        <footer className="division-suave pt-8 text-center text-sm text-hueso-tenue">
           <p className="font-display text-lg text-hueso">AFO · Andrés Farid Ortiz Music S.A.S</p>
           <p className="mt-1">Aquí van el teléfono de contrataciones, el correo y las redes de AFO.</p>
         </footer>
