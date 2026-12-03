@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { Quote, Users } from 'lucide-react';
 import Revelar from '../../componentes/ui/Revelar';
 import { MarqueeArtistas, ParallaxSuave } from '../../componentes/contrataciones/Movimiento';
+import FondoEscena from '../../componentes/ui/FondoEscena';
 import InicioCtaFinal from './InicioCtaFinal';
 import InicioShow from './InicioShow';
 import InicioProyectos from './InicioProyectos';
@@ -59,6 +60,7 @@ const TESTIMONIOS = [
 
 const Credibilidad: React.FC = () => (
     <section className="border-b border-[color:var(--linea)]">
+        <FondoEscena inverso />
         <div className="mx-auto max-w-6xl px-6 py-24 md:py-28">
             <div className="max-w-2xl">
                 <Revelar as="p" className="kicker mb-5">
@@ -138,6 +140,7 @@ const Credibilidad: React.FC = () => (
 
 const PruebaSocial: React.FC = () => (
     <section className="grano relative overflow-hidden border-b border-[color:var(--linea)]">
+        <FondoEscena inverso />
         <div className="mx-auto grid max-w-6xl gap-14 px-6 py-24 md:py-28 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
             <Revelar variante="lado" className="order-2 lg:order-1">
               <ParallaxSuave intensidad={20}>

@@ -1,18 +1,18 @@
 import { IMG, type Contenido } from './landingBase';
 
 // Contenido localizado para "grupo-vallenato-profesional" × 5 ciudades.
-// Posicionamiento premium: dirección artística, banda de 6–9 músicos,
+// Posicionamiento premium: dirección artística, banda completa,
 // trayectoria con artistas de talla nacional. NO "un grupito más".
 // clave = `${servicio}|${ciudad}`
 export const CONTENIDO_GRUPO_PROFESIONAL: Record<string, Contenido> = {
   'grupo-vallenato-profesional|bogota': {
     titulo: 'Grupo Vallenato Profesional en Bogotá | Jesús González',
     descripcion:
-      'Grupo vallenato profesional en Bogotá: banda de 6 a 9 músicos, dirección artística y producción de nivel. No un grupito más. Cotiza por WhatsApp.',
+      'Grupo vallenato profesional en Bogotá: banda completa, dirección artística y producción de nivel. No un grupito más. Cotiza por WhatsApp.',
     h1: 'Grupo vallenato profesional en Bogotá',
     kicker: 'Banda profesional · Bogotá',
     intro: [
-      'En Bogotá hay muchos "grupos de vallenato". La diferencia entre uno cualquiera y un grupo profesional se nota en los primeros treinta segundos: afinación, empaste, un acordeón que lidera y una banda que respira junta. Lo que llevo a un evento bogotano es eso: una agrupación de 6 a 9 músicos con dirección artística, no tres personas improvisando con pistas.',
+      'En Bogotá hay muchos "grupos de vallenato". La diferencia entre uno cualquiera y un grupo profesional se nota en los primeros treinta segundos: afinación, empaste, un acordeón que lidera y una banda que respira junta. Lo que llevo a un evento bogotano es eso: una agrupación completa con dirección artística, no tres personas improvisando con pistas.',
       'Cada presentación se monta como producción: repertorio curado para tu público, sonido propio dimensionado al venue —salón de la zona norte, hotel del centro internacional o finca de la sabana—, prueba de sonido y un cronograma cerrado con el organizador. La trayectoria respalda el estándar: escenario y estudio con Poncho Zuleta, Jorge Celedón y Felipe Peláez no se improvisan.',
       'Si tu evento en Bogotá o la sabana —Chía, Cota, La Calera— exige una banda que esté a la altura y no "un grupito más", hablemos de la fecha antes de que se cierre la agenda.',
     ],
@@ -22,7 +22,7 @@ export const CONTENIDO_GRUPO_PROFESIONAL: Record<string, Contenido> = {
       {
         pregunta: '¿Qué hace que sea un grupo profesional y no uno más?',
         respuesta:
-          'Banda real de 6 a 9 músicos con dirección artística, repertorio curado, sonido propio y prueba de sonido. Nada de pistas ni formato improvisado.',
+          'Banda real y completa con dirección artística, repertorio curado, sonido propio y prueba de sonido. Nada de pistas ni formato improvisado.',
       },
       {
         pregunta: '¿Cuántos músicos integran la banda en Bogotá?',
@@ -54,11 +54,11 @@ export const CONTENIDO_GRUPO_PROFESIONAL: Record<string, Contenido> = {
   'grupo-vallenato-profesional|medellin': {
     titulo: 'Grupo Vallenato Profesional en Medellín | Jesús González',
     descripcion:
-      'Grupo vallenato profesional en Medellín y el Oriente: banda de 6 a 9 músicos con dirección artística y producción seria. Cotiza por WhatsApp.',
+      'Grupo vallenato profesional en Medellín y el Oriente: banda completa con dirección artística y producción seria. Cotiza por WhatsApp.',
     h1: 'Grupo vallenato profesional en Medellín',
     kicker: 'Banda profesional · Medellín',
     intro: [
-      'El público paisa no perdona lo flojo: si la banda no suena, se sienta. Por eso en Medellín no llevo un grupito de relleno, llevo una agrupación profesional de 6 a 9 músicos con dirección artística, capaz de enganchar a un público que no necesariamente creció con vallenato y terminar la noche con todos cantando.',
+      'El público paisa no perdona lo flojo: si la banda no suena, se sienta. Por eso en Medellín no llevo un grupito de relleno, llevo una agrupación profesional completa con dirección artística, capaz de enganchar a un público que no necesariamente creció con vallenato y terminar la noche con todos cantando.',
       'En haciendas de Llanogrande, salones de El Poblado o fincas del Oriente —Rionegro, El Retiro, La Ceja— el trabajo es el mismo: repertorio pensado para tu gente, sonido propio dimensionado al espacio, prueba de sonido y empalmes coordinados con el DJ. Esa solidez viene de años en tarima junto a Poncho Zuleta, Jorge Celedón y Felipe Peláez.',
       'Si tu evento en Medellín o el Oriente antioqueño merece una banda que esté a la altura y no "un grupito más", cuéntame la fecha y armamos la propuesta.',
     ],
@@ -100,11 +100,11 @@ export const CONTENIDO_GRUPO_PROFESIONAL: Record<string, Contenido> = {
   'grupo-vallenato-profesional|cali': {
     titulo: 'Grupo Vallenato Profesional en Cali | Jesús González',
     descripcion:
-      'Grupo vallenato profesional en Cali y el Valle: banda de 6 a 9 músicos, dirección artística y sonido propio. No un grupito más. Cotiza por WhatsApp.',
+      'Grupo vallenato profesional en Cali y el Valle: banda completa, dirección artística y sonido propio. No un grupito más. Cotiza por WhatsApp.',
     h1: 'Grupo vallenato profesional en Cali',
     kicker: 'Banda profesional · Cali',
     intro: [
-      'En Cali manda la salsa, así que el vallenato tiene que entrar fuerte o no entra. Por eso a un evento caleño no llevo un grupito que llena tiempo: llevo una banda profesional de 6 a 9 músicos con dirección artística, que abre, calienta y entrega la noche en su punto más alto, justo antes de que la pista pida salsa.',
+      'En Cali manda la salsa, así que el vallenato tiene que entrar fuerte o no entra. Por eso a un evento caleño no llevo un grupito que llena tiempo: llevo una banda profesional completa con dirección artística, que abre, calienta y entrega la noche en su punto más alto, justo antes de que la pista pida salsa.',
       'En haciendas de la vía a Jamundí, clubes del sur de Cali o fincas de Palmira, el estándar es claro: repertorio curado, sonido propio para venues al aire libre tan comunes en el Valle, prueba de sonido y empalmes con la orquesta o el DJ. Ese oficio se forjó en tarima con Poncho Zuleta, Jorge Celedón y Felipe Peláez.',
       'Si tu evento en Cali, Jamundí o Palmira necesita una agrupación seria y no "un grupito más", hablemos de la fecha y de cómo encajarlo en una noche donde después todos quieren salsa.',
     ],
@@ -146,11 +146,11 @@ export const CONTENIDO_GRUPO_PROFESIONAL: Record<string, Contenido> = {
   'grupo-vallenato-profesional|barranquilla': {
     titulo: 'Grupo Vallenato Profesional en Barranquilla | J. González',
     descripcion:
-      'Grupo vallenato profesional en Barranquilla: banda de 6 a 9 músicos a la altura de un público que sabe. No un grupito más. Cotiza por WhatsApp.',
+      'Grupo vallenato profesional en Barranquilla: banda completa a la altura de un público que sabe. No un grupito más. Cotiza por WhatsApp.',
     h1: 'Grupo vallenato profesional en Barranquilla',
     kicker: 'Banda profesional · Barranquilla',
     intro: [
-      'En Barranquilla el público sabe de vallenato: canta los versos, reconoce al que toca de verdad y nota al instante cuando una banda es de relleno. Por eso aquí no tiene cabida "un grupito más": llevo una agrupación profesional de 6 a 9 músicos con dirección artística, capaz de estar a la altura de una ciudad que conoce a los grandes.',
+      'En Barranquilla el público sabe de vallenato: canta los versos, reconoce al que toca de verdad y nota al instante cuando una banda es de relleno. Por eso aquí no tiene cabida "un grupito más": llevo una agrupación profesional completa con dirección artística, capaz de estar a la altura de una ciudad que conoce a los grandes.',
       'En clubes y salones de la ciudad o fincas de la vía a Puerto Colombia, el estándar es máximo: repertorio profundo de clásicos y parranda fuerte, empaste real, sonido propio y prueba de sonido. En la Costa la banda es protagonista de la noche, no un número, y eso exige el oficio que se gana en tarima con Poncho Zuleta, Jorge Celedón y Felipe Peláez.',
       'Si tu evento en Barranquilla, Puerto Colombia o Sabanilla exige una banda seria frente a un público exigente, hablemos: aquí la vara está alta y me gusta así.',
     ],
@@ -160,7 +160,7 @@ export const CONTENIDO_GRUPO_PROFESIONAL: Record<string, Contenido> = {
       {
         pregunta: '¿Por qué un grupo profesional y no uno cualquiera aquí?',
         respuesta:
-          'Porque el público barranquillero sabe y lo nota. Banda de 6 a 9 músicos, repertorio profundo y empaste real; nada de relleno.',
+          'Porque el público barranquillero sabe y lo nota. Banda completa, repertorio profundo y empaste real; nada de relleno.',
       },
       {
         pregunta: '¿Cuántos músicos integran la banda?',
@@ -192,11 +192,11 @@ export const CONTENIDO_GRUPO_PROFESIONAL: Record<string, Contenido> = {
   'grupo-vallenato-profesional|cartagena': {
     titulo: 'Grupo Vallenato Profesional en Cartagena | J. González',
     descripcion:
-      'Grupo vallenato profesional en Cartagena para bodas destino y eventos de nivel: banda de 6 a 9 músicos y producción seria. Cotiza por WhatsApp.',
+      'Grupo vallenato profesional en Cartagena para bodas destino y eventos de nivel: banda completa y producción seria. Cotiza por WhatsApp.',
     h1: 'Grupo vallenato profesional en Cartagena',
     kicker: 'Banda profesional · Cartagena',
     intro: [
-      'Cartagena es la capital de los eventos destino: bodas y celebraciones donde llegan invitados de afuera y todo tiene que salir impecable. Ahí no cabe "un grupito más"; cabe una banda profesional de 6 a 9 músicos con dirección artística, porque es la postal sonora con la que el invitado recordará Colombia.',
+      'Cartagena es la capital de los eventos destino: bodas y celebraciones donde llegan invitados de afuera y todo tiene que salir impecable. Ahí no cabe "un grupito más"; cabe una banda profesional completa con dirección artística, porque es la postal sonora con la que el invitado recordará Colombia.',
       'En casas coloniales del Centro Histórico, hoteles de Bocagrande o eventos en islas, el trabajo se monta como producción: repertorio curado, sonido propio, prueba de sonido y coordinación con el wedding planner y la logística de venues patrimoniales, que tienen reglas de horario y ruido. Esa seriedad viene de años junto a Poncho Zuleta, Jorge Celedón y Felipe Peláez.',
       'Si tu evento en Cartagena exige una agrupación a la altura y no "un grupito más", hablemos con tiempo: las fechas buenas en la ciudad amurallada se reservan con muchos meses.',
     ],

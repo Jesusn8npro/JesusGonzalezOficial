@@ -18,7 +18,7 @@ export const dynamic = 'force-static';
 const TITULO =
   'Press Kit / EPK — Jesús González, acordeonista vallenato profesional';
 const DESCRIPCION =
-  'Press Kit oficial de Jesús González: biografía, credenciales junto a los grandes del vallenato, banda profesional de 6 a 9 músicos, galería, videos y rider técnico.';
+  'Press Kit oficial de Jesús González: biografía, credenciales junto a los grandes del vallenato, banda profesional y producción de concierto, galería, videos y rider técnico.';
 const IMAGEN = datosPress.fotoHero.src;
 
 export const metadata: Metadata = {

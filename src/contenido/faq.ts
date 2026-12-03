@@ -26,7 +26,7 @@ export const PREGUNTAS: PreguntaRespuesta[] = [
   {
     pregunta: '¿Con cuántos músicos se presentan?',
     respuesta:
-      'El formato es flexible: una banda de 6 a 9 músicos según el tipo de evento y el espacio. Desde un formato íntimo de parranda hasta un show completo de gala para tarima grande.',
+      'El formato es flexible: una banda completa, dimensionada según el tipo de evento y el espacio. Desde un formato íntimo de parranda hasta un show completo de gala para tarima grande.',
   },
   {
     pregunta: '¿Llevan equipo de sonido propio?',

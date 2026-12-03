@@ -12,6 +12,7 @@ import {
   PlayCircle,
   Users,
 } from 'lucide-react';
+import FondoEscena from '../../../src/componentes/ui/FondoEscena';
 import { useGestion } from '../../../src/gestion/almacen';
 import { hoyIso } from '../../../src/gestion/calculos';
 import type { Agrupacion } from '../../../src/gestion/tipos';
@@ -84,7 +85,8 @@ export default function SitioPublico() {
       </nav>
 
       <div className="mx-auto max-w-5xl px-4 pb-16">
-        <header className="py-14 text-center">
+        <header className="relative isolate py-14 text-center">
+          <FondoEscena siempreOscuro />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/gestion/logo-afo.jpg"

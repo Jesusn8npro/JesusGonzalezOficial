@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, Mic2, Music2, SlidersHorizontal, Users } from 'lucide-react';
 import Revelar from '../../componentes/ui/Revelar';
+import FondoEscena from '../../componentes/ui/FondoEscena';
 import VideoFachadaPress from '../../componentes/press/VideoFachadaPress';
 
 // El show completo: la pieza central de la marca. Se presenta como una
@@ -40,6 +41,7 @@ const VIDEOS = [
 
 const InicioShow: React.FC = () => (
     <section id="show" className="scroll-mt-24 border-b border-[color:var(--linea)]">
+        <FondoEscena />
         <div className="mx-auto max-w-6xl px-6 py-24 md:py-28">
             <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
                 <div>

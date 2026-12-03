@@ -83,39 +83,39 @@
    (los de @theme que alimentan utilidades + los alias a mano), así TODA
    página/componente cambia sin tocar su código. */
 html[data-tema='claro'] {
-  /* Tokens que alimentan utilidades Tailwind (@theme) */
-  --color-tinta: #efe6d3;
-  --color-tinta-2: #e7dcc5;
-  --color-tinta-3: #ddceae;
-  --color-hueso: #241c12;
-  --color-hueso-tenue: #6b5d49;
-  --color-crema: #f4ecdc;
-  --color-oro: #9c7c1f;
-  --color-oro-claro: #b8902c;
-  --color-oro-hondo: #7a5f16;
+  /* Tokens que alimentan utilidades Tailwind (@theme): gris perla, sin beige */
+  --color-tinta: #f1f0ed;
+  --color-tinta-2: #e6e5e1;
+  --color-tinta-3: #d8d7d2;
+  --color-hueso: #111116;
+  --color-hueso-tenue: #55545a;
+  --color-crema: #f7f6f3;
+  --color-oro: #8f6f17;
+  --color-oro-claro: #a8851f;
+  --color-oro-hondo: #6f5510;
   --color-brasa: #7a2e1e;
-  --shadow-suave: 0 1px 0 rgba(0, 0, 0, 0.03), 0 20px 44px -26px rgba(60, 40, 15, 0.22);
-  --shadow-oro: 0 24px 64px -30px rgba(156, 124, 31, 0.4);
+  --shadow-suave: 0 1px 0 rgba(0, 0, 0, 0.03), 0 20px 44px -26px rgba(20, 20, 30, 0.2);
+  --shadow-oro: 0 24px 64px -30px rgba(143, 111, 23, 0.4);
 
   /* Alias planos para CSS a mano */
-  --oro: #9c7c1f;
-  --oro-claro: #b8902c;
-  --oro-hondo: #7a5f16;
-  --tinta: #efe6d3;
-  --tinta-2: #e7dcc5;
-  --tinta-3: #ddceae;
-  --hueso: #241c12;
-  --hueso-tenue: #6b5d49;
+  --oro: #8f6f17;
+  --oro-claro: #a8851f;
+  --oro-hondo: #6f5510;
+  --tinta: #f1f0ed;
+  --tinta-2: #e6e5e1;
+  --tinta-3: #d8d7d2;
+  --hueso: #111116;
+  --hueso-tenue: #55545a;
   --brasa: #7a2e1e;
-  --crema: #f4ecdc;
-  --linea: rgba(36, 28, 18, 0.14);
-  --linea-fuerte: rgba(36, 28, 18, 0.26);
-  --vidrio: rgba(246, 241, 231, 0.72);
+  --crema: #f7f6f3;
+  --linea: rgba(17, 17, 22, 0.13);
+  --linea-fuerte: rgba(17, 17, 22, 0.26);
+  --vidrio: rgba(241, 240, 237, 0.78);
 }
 
 html[data-tema='claro'] ::selection {
   background: var(--oro);
-  color: #1a140b;
+  color: #ffffff;
 }
 
 /* ---------- Capa base (las utilidades de Tailwind la sobrescriben) ---------- */
@@ -307,7 +307,6 @@ html[data-tema='claro'] ::selection {
 
   /* Modo claro: la foto del hero baja de intensidad para no ensuciar el fondo */
   html[data-tema='claro'] .fondo-hero-foto { opacity: 0.07; }
-  html[data-tema='claro'] .particulas { opacity: 0.35; }
 }
 
 /* ---------- App de gestión (/gestion): movimiento de tarjetas ---------- */
@@ -351,15 +350,31 @@ html[data-tema='claro'] ::selection {
   }
 }
 
-/* ---------- Luz de escenario: haz tenue desde arriba ---------- */
+/* ---------- Luz de escenario: haces tenues desde arriba ---------- */
 @layer components {
   .haz-escenario {
+    --luz: 255, 244, 214;
     position: absolute;
     inset: 0;
     pointer-events: none;
     background:
-      conic-gradient(from 196deg at 72% -8%, transparent 0deg, rgba(255, 244, 214, 0.12) 14deg, transparent 30deg),
-      conic-gradient(from 150deg at 22% -10%, transparent 0deg, rgba(255, 244, 214, 0.07) 12deg, transparent 26deg);
+      conic-gradient(from 196deg at 72% -8%, transparent 0deg, rgba(var(--luz), 0.12) 14deg, transparent 30deg),
+      conic-gradient(from 150deg at 22% -10%, transparent 0deg, rgba(var(--luz), 0.07) 12deg, transparent 26deg);
   }
-  html[data-tema='claro'] .haz-escenario { display: none; }
+  .haz-escenario--inverso { transform: scaleX(-1); }
+  /* En claro la luz es oro sobre perla: mismo dibujo, otro color */
+  html[data-tema='claro'] .haz-escenario { --luz: 168, 133, 31; }
+
+  /* Sobre fondos siempre negros (la muestra de AFO): luz clara aunque el sitio
+     esté en tema claro, y bordes que se desvanecen en vez de cortarse. */
+  .fondo-escena--oscuro {
+    -webkit-mask-image: radial-gradient(75% 100% at 50% 0%, #000 45%, transparent 100%);
+    mask-image: radial-gradient(75% 100% at 50% 0%, #000 45%, transparent 100%);
+  }
+  html[data-tema='claro'] .fondo-escena--oscuro .haz-escenario { --luz: 255, 244, 214; }
+
+  /* Contraste entre secciones: una sí y una no cambian de plano */
+  .pagina-conectada > section { isolation: isolate; }
+  .pagina-conectada > section:nth-of-type(even) { background: var(--tinta-2); }
+  .pagina-conectada > section:nth-of-type(even)::before { display: none; }
 }

@@ -13,7 +13,7 @@ import {
 export const metadata: Metadata = {
   title: 'Repertorio Vallenato | Jesús González Acordeonista',
   description:
-    'Repertorio curado de vallenato para bodas y eventos: clásicos, románticos, fiesta y parranda. Adaptable a tu evento con banda profesional de 6 a 9 músicos.',
+    'Repertorio curado de vallenato para bodas y eventos: clásicos, románticos, fiesta y parranda. Adaptable a tu evento con banda profesional y producción de concierto.',
   alternates: { canonical: '/repertorio' },
   openGraph: {
     title: 'Repertorio Vallenato | Jesús González',
@@ -58,7 +58,7 @@ export default function Page() {
               <p className="mx-auto mt-5 max-w-xl text-[1.02rem] leading-relaxed text-hueso-tenue">
                 Clásicos del vallenato, románticos, fiesta y parranda,
                 organizados por cada momento de tu evento. Una banda
-                profesional de 6 a 9 músicos, con un repertorio que se adapta
+                profesional completa, con un repertorio que se adapta
                 a tu medida — no al revés.
               </p>
             </Revelar>

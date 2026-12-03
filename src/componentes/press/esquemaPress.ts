@@ -49,7 +49,7 @@ export function pressSchema(): Record<string, unknown>[] {
     image: IMG,
     logo: LOGO,
     description:
-      'Banda profesional de vallenato de 6 a 9 músicos dirigida por Jesús González, para bodas, eventos corporativos, galas y producciones privadas en Colombia.',
+      'Banda profesional de vallenato con producción de concierto, dirigida por Jesús González, para bodas, eventos corporativos, galas y producciones privadas en Colombia.',
     sameAs: REDES,
     member: { '@id': `${URL}/#persona` },
     track: datosPress.videos.map((v) => ({
