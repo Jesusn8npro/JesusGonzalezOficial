@@ -110,22 +110,22 @@ const Videos: React.FC = () => {
                 />
                 <div className="mx-auto max-w-5xl px-6 py-28 text-center md:py-36">
                     <Revelar as="p" className="kicker mb-6">
-                        Galería multimedia
+                        En tarima
                     </Revelar>
                     <Revelar
                         as="h1"
                         retardo={0.05}
                         className="font-display text-[clamp(2.6rem,7vw,5rem)] leading-[1] text-hueso"
                     >
-                        Videos & fotos
+                        Videos y fotos
                     </Revelar>
                     <Revelar
                         as="p"
                         retardo={0.1}
                         className="mx-auto mt-7 max-w-2xl text-[1.05rem] leading-relaxed text-hueso-tenue"
                     >
-                        Momentos reales sobre el escenario: conciertos, parrandas y
-                        colaboraciones con las leyendas del vallenato.
+                        Jesús González en concierto, en parranda y junto a las grandes
+                        voces del vallenato.
                     </Revelar>
                     <Revelar
                         retardo={0.16}

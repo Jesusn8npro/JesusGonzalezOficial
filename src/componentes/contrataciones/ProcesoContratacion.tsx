@@ -14,27 +14,27 @@ interface Paso {
 
 const pasos: Paso[] = [
     {
-        titulo: 'Me escribes por WhatsApp',
+        titulo: 'Escribes por WhatsApp',
         explicacion:
-            'Cuéntame la fecha, la ciudad y qué tipo de evento es. Te respondo yo mismo, sin formularios eternos ni call centers.',
+            'Cuéntanos la fecha, la ciudad y qué tipo de evento es. Responde directamente la oficina de Jesús.',
         fondo: '/Imagenes/Jesus Gonzalez en concierto.jpg',
     },
     {
-        titulo: 'Armamos tu propuesta',
+        titulo: 'Recibes la propuesta',
         explicacion:
-            'Definimos el formato ideal (premium, VIP o gala), el repertorio y la logística según tu venue. Te envío una cotización a tu medida.',
+            'Se define el formato, el repertorio y la logística según el lugar, y recibes la cotización.',
         fondo: '/Imagenes/Jorge Celedon y Jesus Gonzalez.jpg',
     },
     {
         titulo: 'Apartas tu fecha',
         explicacion:
-            'Confirmamos condiciones y reservamos el día. A partir de ahí esa fecha es tuya y la bloqueo en mi agenda.',
+            'Se confirman las condiciones y se reserva el día en la agenda.',
         fondo: '/Imagenes/Jesus Gonzalez y Poncho Zuleta.jpg',
     },
     {
-        titulo: 'Vivimos el show',
+        titulo: 'El día del show',
         explicacion:
-            'Llego con mi formato, montamos, y le doy a tu evento la música que la gente va a recordar. Tú solo disfrutas.',
+            'La agrupación llega, monta, hace prueba de sonido y se presenta según lo acordado.',
         fondo: '/Imagenes/El pollo irra y Jesus Gonzalez.jpg',
     },
 ];
@@ -47,7 +47,7 @@ const ProcesoContratacion: React.FC = () => {
         <section className="bg-tinta px-5 py-20 md:px-10 md:py-28">
             <div className="mx-auto max-w-[1240px]">
                 <Revelar className="max-w-2xl">
-                    <p className="kicker">Así de simple</p>
+                    <p className="kicker">Cómo se contrata</p>
                     <h2 className="mt-4 font-display text-4xl text-hueso md:text-[3rem]">
                         De la idea al show en cuatro pasos
                     </h2>

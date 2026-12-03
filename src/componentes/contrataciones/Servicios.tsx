@@ -22,37 +22,37 @@ interface Service {
 
 const servicios: Service[] = [
     {
-        nombre: 'Parranda Vallenata Premium',
-        gancho: 'Lo íntimo, hecho memorable',
+        nombre: 'Parranda vallenata',
+        gancho: 'De cerca',
         imagen: '/Imagenes/Parrandas Vallenatas.jpg',
         descripcion:
-            '6 músicos en acción liderados por mí. Sonido incluido. Para reuniones privadas y celebraciones donde quieres vallenato del bueno, de cerca.',
-        formato: '6 músicos · hasta 2 h',
+            'Jesús y su agrupación en formato íntimo, con sonido incluido. Para reuniones privadas y celebraciones familiares.',
+        formato: 'Formato íntimo · hasta 2 h',
         ideal: 'Privados y salones',
         incluye: ['Dirección artística propia', 'Sonido incluido', 'Repertorio a tu gusto'],
         videoUrl: 'Ll5rSyCDM78',
         tipoServicio: 'premium',
     },
     {
-        nombre: 'Show Semicompleto VIP',
-        gancho: 'El equilibrio perfecto',
+        nombre: 'Show para bodas y empresas',
+        gancho: 'El más pedido',
         imagen: '/Imagenes/Jesus-Gonzalez-Vallenato-Exclusivo.jpg',
         descripcion:
-            '8 músicos + 1 asistente. Mi formato más solicitado para bodas y eventos corporativos. Sonido del venue u opción de sonido propio.',
-        formato: '8 músicos + asistente',
+            'La agrupación ampliada, pensada para bodas y eventos corporativos. Con el sonido del lugar o con sonido propio.',
+        formato: 'Agrupación ampliada',
         ideal: 'Bodas y corporativos',
         incluye: ['Puesta en escena ampliada', 'Coordinación con tu venue', 'Repertorio curado'],
         videoUrl: 'oPoqVKg30Cg',
         tipoServicio: 'vip',
     },
     {
-        nombre: 'Show Completo de Gala',
-        gancho: 'Producción a gran escala',
+        nombre: 'Concierto',
+        gancho: 'Tarima grande',
         imagen: '/Imagenes/Jesus Gonzalez en concierto.jpg',
         descripcion:
-            'Producción ampliada según venue y logística. Puesta en escena completa para galas y eventos masivos donde la música es protagonista.',
+            'La agrupación completa y la producción a la medida del escenario. Para ferias, fiestas patronales, galas y eventos masivos.',
         formato: 'Formato ampliado a medida',
-        ideal: 'Galas y eventos masivos',
+        ideal: 'Ferias, galas y eventos masivos',
         incluye: ['Producción a medida', 'Logística completa', 'Experiencia de gala'],
         videoUrl: 'vgDABDveFn0',
         tipoServicio: 'gala',
@@ -190,13 +190,14 @@ const Servicios: React.FC = () => {
             <section id="servicios" className="bg-tinta px-5 py-20 md:px-10 md:py-28">
                 <div className="mx-auto max-w-[1240px]">
                     <Revelar className="max-w-2xl">
-                        <p className="kicker">Tres formas de vivir el show</p>
+                        <p className="kicker">Formatos</p>
                         <h2 className="mt-4 font-display text-4xl text-hueso md:text-[3rem]">
-                            Elige el formato a la medida de tu evento
+                            Tres formatos, según el escenario
                         </h2>
                         <p className="mt-5 text-lg text-hueso-tenue">
-                            Sin precios de catálogo: cada propuesta se arma según tu fecha, venue y logística.
-                            La cotización es personalizada y la hablamos directo por WhatsApp.
+                            Cada propuesta se arma según la fecha, el lugar y la logística. Si Jesús no
+                            puede estar en una fecha, su oficina puede presentar otra de las agrupaciones
+                            que él dirige.
                         </p>
                     </Revelar>
 

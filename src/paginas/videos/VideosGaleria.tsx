@@ -206,7 +206,7 @@ const VideosGaleria: React.FC<VideosGaleriaProps> = ({
                             Sin resultados
                         </h3>
                         <p className="mt-2 text-hueso-tenue">
-                            Probá con otro tipo de contenido o categoría.
+                            Prueba con otro tipo de contenido o categoría.
                         </p>
                         <button
                             type="button"

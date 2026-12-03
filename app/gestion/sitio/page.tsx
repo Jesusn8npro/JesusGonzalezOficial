@@ -360,6 +360,9 @@ function Solicitud({ agrupacion, alCerrar }: { agrupacion: Agrupacion | null; al
                 ciudad: ciudad.trim(),
                 fechaEvento: fecha,
                 valor: 0,
+                tipoEvento: tipo,
+                contacto: `${nombre.trim()} · ${telefono.trim()}`,
+                descripcion: mensaje.trim(),
                 notas: [`Desde el sitio web · ${tipo}`, `Tel. ${telefono.trim()}`, mensaje.trim()]
                   .filter(Boolean)
                   .join(' · '),

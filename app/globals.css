@@ -379,7 +379,10 @@ html[data-tema='claro'] ::selection {
   /* El cambio de plano se funde: el color entra y sale en degradado y la
      línea divisoria desaparece, así no hay cortes entre secciones. */
   /* !important: las secciones traen su borde como utilidad, que gana a esta capa. */
-  .pagina-conectada > section { border-bottom-color: transparent !important; }
+  .pagina-conectada > section {
+    border-top-color: transparent !important;
+    border-bottom-color: transparent !important;
+  }
   .pagina-conectada > section::before { display: none; }
   .pagina-conectada > section:nth-of-type(even) {
     background: linear-gradient(

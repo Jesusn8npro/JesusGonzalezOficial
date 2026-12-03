@@ -32,6 +32,13 @@ export interface Musico {
   tarifaShow: number;
 }
 
+/** Tarea por resolver antes de cerrar una cotización. */
+export interface Pendiente {
+  id: string;
+  texto: string;
+  hecho: boolean;
+}
+
 export interface Cotizacion {
   id: string;
   agrupacionId: string;
@@ -42,6 +49,11 @@ export interface Cotizacion {
   estado: EstadoCotizacion;
   notas: string;
   creada: string;
+  /** Detalle para tener el control de la negociación. */
+  tipoEvento?: string;
+  contacto?: string;
+  descripcion?: string;
+  pendientes: Pendiente[];
 }
 
 /** Todo lo del viaje y el montaje de un show. */

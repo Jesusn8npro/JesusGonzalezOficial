@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Plus } from 'lucide-react';
 import { useGestion } from '../../../src/gestion/almacen';
 import { fechaCorta, hoyIso, pesos, pesosCortos } from '../../../src/gestion/calculos';
-import type { EstadoCotizacion } from '../../../src/gestion/tipos';
+import type { Cotizacion, EstadoCotizacion } from '../../../src/gestion/tipos';
 import {
   Explica,
   Boton,
@@ -31,6 +31,8 @@ export default function PaginaCotizaciones() {
   const { datos } = g;
   const [filtro, setFiltro] = useState<EstadoCotizacion | 'todas'>('todas');
   const [nueva, setNueva] = useState(false);
+  const [abiertaId, setAbiertaId] = useState<string | null>(null);
+  const abierta = datos.cotizaciones.find((c) => c.id === abiertaId) ?? null;
 
   const nombre = (id: string) => datos.agrupaciones.find((a) => a.id === id)?.nombre ?? '—';
   const lista = datos.cotizaciones
@@ -96,6 +98,16 @@ export default function PaginaCotizaciones() {
                 </div>
               </div>
               {c.notas && <p className="mt-2 text-sm text-hueso-tenue">“{c.notas}”</p>}
+              <div className="mt-3 flex items-center justify-between gap-3">
+                <span className="text-sm text-hueso-tenue">
+                  {c.pendientes.filter((x) => !x.hecho).length === 0
+                    ? 'Sin pendientes'
+                    : `${c.pendientes.filter((x) => !x.hecho).length} pendientes por resolver`}
+                </span>
+                <Boton variante="secundario" onClick={() => setAbiertaId(c.id)}>
+                  Ver detalle
+                </Boton>
+              </div>
               {(c.estado === 'pendiente' || c.estado === 'analizando') && (
                 <div className="mt-3 flex flex-wrap gap-2">
                   {c.valor > 0 ? (
@@ -125,6 +137,12 @@ export default function PaginaCotizaciones() {
       )}
 
       <NuevaCotizacion abierta={nueva} alCerrar={() => setNueva(false)} />
+      <DetalleCotizacion
+        key={abierta?.id}
+        cotizacion={abierta}
+        artista={abierta ? nombre(abierta.agrupacionId) : ''}
+        alCerrar={() => setAbiertaId(null)}
+      />
     </div>
   );
 }
@@ -223,5 +241,187 @@ function PonerValor({ alGuardar }: { alGuardar: (valor: number) => void }) {
         Guardar
       </Boton>
     </div>
+  );
+}
+
+/** Todo lo de una cotización en un solo lugar: evento, contacto, tareas y decisión. */
+function DetalleCotizacion({
+  cotizacion: c,
+  artista,
+  alCerrar,
+}: {
+  cotizacion: Cotizacion | null;
+  artista: string;
+  alCerrar: () => void;
+}) {
+  const g = useGestion();
+  const [descripcion, setDescripcion] = useState(c?.descripcion ?? '');
+  const [notas, setNotas] = useState(c?.notas ?? '');
+  const [valor, setValor] = useState(c && c.valor > 0 ? String(c.valor) : '');
+  const [tarea, setTarea] = useState('');
+  const [guardado, setGuardado] = useState(false);
+  if (!c) return null;
+
+  const hechas = c.pendientes.filter((p) => p.hecho).length;
+  const abierta = c.estado === 'pendiente' || c.estado === 'analizando';
+  const Dato = ({ a, b }: { a: string; b: string }) => (
+    <div>
+      <dt className="text-xs uppercase tracking-wide text-hueso-tenue">{a}</dt>
+      <dd className="mt-0.5 text-sm text-hueso">{b || '—'}</dd>
+    </div>
+  );
+  const claseArea =
+    'mt-1 w-full rounded-lg border border-[color:var(--linea-fuerte)] bg-tinta px-3 py-2 text-base text-hueso outline-none focus:border-oro';
+
+  return (
+    <Hoja titulo={c.cliente} abierta alCerrar={alCerrar}>
+      <div className="space-y-5">
+        <div className="flex items-center justify-between gap-3">
+          <p className="font-display text-2xl font-semibold tabular-nums">
+            {c.valor > 0 ? pesos(c.valor) : 'Por cotizar'}
+          </p>
+          <Etiqueta estado={c.estado} />
+        </div>
+
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-3 rounded-lg bg-tinta p-3.5">
+          <Dato a="Artista" b={artista} />
+          <Dato a="Fecha del evento" b={fechaCorta(c.fechaEvento)} />
+          <Dato a="Ciudad" b={c.ciudad} />
+          <Dato a="Tipo de evento" b={c.tipoEvento ?? ''} />
+          <Dato a="Contacto" b={c.contacto ?? ''} />
+          <Dato a="Recibida" b={fechaCorta(c.creada)} />
+        </dl>
+
+        <label className="block text-sm text-hueso-tenue">
+          Descripción del evento
+          <textarea
+            rows={4}
+            value={descripcion}
+            onChange={(e) => {
+              setDescripcion(e.target.value);
+              setGuardado(false);
+            }}
+            placeholder="Cuántas personas, duración del show, qué pide el cliente…"
+            className={claseArea}
+          />
+        </label>
+
+        <div>
+          <div className="flex items-center justify-between">
+            <p className="text-xs uppercase tracking-wide text-hueso-tenue">Pendientes</p>
+            <p className="text-xs text-hueso-tenue">
+              {hechas} de {c.pendientes.length} listos
+            </p>
+          </div>
+          <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/10">
+            <div
+              className="h-full rounded-full bg-oro transition-[width] duration-300"
+              style={{ width: `${c.pendientes.length ? (hechas / c.pendientes.length) * 100 : 0}%` }}
+            />
+          </div>
+          <ul className="mt-2 divide-y divide-[color:var(--linea)]">
+            {c.pendientes.map((p) => (
+              <li key={p.id}>
+                <label className="flex min-h-11 cursor-pointer items-center gap-3 py-1.5 text-sm">
+                  <input
+                    type="checkbox"
+                    checked={p.hecho}
+                    onChange={() => g.alternarPendiente(c.id, p.id)}
+                    className="size-5 shrink-0 accent-[#d4af37]"
+                  />
+                  <span className={p.hecho ? 'text-hueso-tenue line-through' : 'text-hueso'}>
+                    {p.texto}
+                  </span>
+                </label>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-2 flex items-end gap-2">
+            <div className="flex-1">
+              <Campo
+                etiqueta="Agregar pendiente"
+                value={tarea}
+                onChange={(e) => setTarea(e.target.value)}
+              />
+            </div>
+            <Boton
+              variante="secundario"
+              disabled={!tarea.trim()}
+              onClick={() => {
+                g.agregarPendiente(c.id, tarea.trim());
+                setTarea('');
+              }}
+            >
+              Agregar
+            </Boton>
+          </div>
+        </div>
+
+        <Campo
+          etiqueta="Valor cotizado (COP)"
+          type="number"
+          inputMode="numeric"
+          min={0}
+          value={valor}
+          onChange={(e) => {
+            setValor(e.target.value);
+            setGuardado(false);
+          }}
+        />
+        <label className="block text-sm text-hueso-tenue">
+          Notas internas
+          <textarea
+            rows={2}
+            value={notas}
+            onChange={(e) => {
+              setNotas(e.target.value);
+              setGuardado(false);
+            }}
+            className={claseArea}
+          />
+        </label>
+        <Boton
+          variante="secundario"
+          className="w-full"
+          onClick={() => {
+            g.actualizarCotizacion(c.id, {
+              descripcion: descripcion.trim(),
+              notas: notas.trim(),
+              valor: Number(valor) || 0,
+            });
+            setGuardado(true);
+          }}
+        >
+          {guardado ? 'Cambios guardados' : 'Guardar cambios'}
+        </Boton>
+
+        {abierta && (
+          <div className="flex flex-wrap gap-2 border-t border-[color:var(--linea)] pt-4">
+            <Boton
+              disabled={!(c.valor > 0)}
+              onClick={() => {
+                g.aprobarCotizacion(c.id);
+                alCerrar();
+              }}
+            >
+              Aprobar → show
+            </Boton>
+            {c.estado === 'pendiente' && (
+              <Boton variante="secundario" onClick={() => g.cambiarEstadoCotizacion(c.id, 'analizando')}>
+                En análisis
+              </Boton>
+            )}
+            <Boton variante="peligro" onClick={() => g.cambiarEstadoCotizacion(c.id, 'rechazada')}>
+              Rechazada
+            </Boton>
+          </div>
+        )}
+        {abierta && !(c.valor > 0) && (
+          <p className="text-xs text-hueso-tenue">
+            Para aprobarla, primero ponle un valor y guarda los cambios.
+          </p>
+        )}
+      </div>
+    </Hoja>
   );
 }
