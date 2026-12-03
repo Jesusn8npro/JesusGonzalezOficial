@@ -7,6 +7,7 @@ import Revelar from '../../componentes/ui/Revelar';
 import { MarqueeArtistas, ParallaxSuave } from '../../componentes/contrataciones/Movimiento';
 import InicioCtaFinal from './InicioCtaFinal';
 import InicioShow from './InicioShow';
+import InicioExplora from './InicioExplora';
 import InicioProyectos from './InicioProyectos';
 
 const artistasMarquee = [
@@ -191,6 +192,7 @@ const PruebaSocial: React.FC = () => (
 
 const InicioSecciones: React.FC = () => (
     <>
+        <InicioExplora />
         <Credibilidad />
         <InicioShow />
         <InicioProyectos />

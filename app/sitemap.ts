@@ -27,6 +27,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${SITIO}/acordeon-360`,
+      lastModified: ahora,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
       url: `${SITIO}/videos`,
       lastModified: ahora,
       changeFrequency: 'monthly',

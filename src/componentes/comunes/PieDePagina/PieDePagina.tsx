@@ -11,6 +11,7 @@ const ENLACES = [
     { href: '/agenda', etiqueta: 'Agenda' },
     { href: '/repertorio', etiqueta: 'Repertorio' },
     { href: '/videos', etiqueta: 'Videos' },
+    { href: '/acordeon-360', etiqueta: 'Acordeón 360' },
     { href: '/blog', etiqueta: 'Blog' },
     { href: '/press', etiqueta: 'Press / EPK' },
     { href: '/preguntas-frecuentes', etiqueta: 'Preguntas frecuentes' },
