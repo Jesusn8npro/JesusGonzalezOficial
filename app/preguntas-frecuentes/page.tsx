@@ -11,7 +11,7 @@ import { PREGUNTAS } from '../../src/contenido/faq';
 export const metadata: Metadata = {
   title: 'Preguntas Frecuentes | Contratar a Jesús González',
   description:
-    'Resuelve tus dudas: precios, ciudades de cobertura, qué incluye un show, banda de 6 a 9 músicos, sonido, anticipo y contrato. Contrata vallenato profesional sin enredos.',
+    'Resuelve tus dudas: precios, ciudades de cobertura, qué incluye un show, banda completa, sonido, anticipo y contrato. Contrata vallenato profesional sin enredos.',
   alternates: { canonical: '/preguntas-frecuentes' },
   openGraph: {
     title: 'Preguntas Frecuentes | Jesús González Acordeonista',

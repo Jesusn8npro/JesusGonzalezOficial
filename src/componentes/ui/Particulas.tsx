@@ -7,10 +7,12 @@ import React, { useEffect, useRef } from 'react';
  * Canvas 2D liviano: se pausa fuera de pantalla y con la pestaña oculta, y
  * con «reducir movimiento» pinta un solo cuadro quieto.
  */
-const Particulas: React.FC<{ className?: string; densidad?: number }> = ({
-  className = '',
-  densidad = 1,
-}) => {
+const Particulas: React.FC<{
+  className?: string;
+  densidad?: number;
+  /** Fuerza los colores de fondo oscuro aunque el sitio esté en claro. */
+  siempreOscuro?: boolean;
+}> = ({ className = '', densidad = 1, siempreOscuro = false }) => {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -54,6 +56,8 @@ const Particulas: React.FC<{ className?: string; densidad?: number }> = ({
 
     const pintar = (t: number) => {
       ctx.clearRect(0, 0, ancho, alto);
+      // Sobre fondo claro el polvo es oro viejo y más marcado, para que se lea.
+      const claro = !siempreOscuro && document.documentElement.dataset.tema === 'claro';
       for (const m of motas) {
         if (!quieto) {
           m.x += m.vx + Math.sin(t / 2600 + m.fase) * 0.06;
@@ -66,8 +70,8 @@ const Particulas: React.FC<{ className?: string; densidad?: number }> = ({
           if (m.x > ancho + 8) m.x = -8;
         }
         const titila = 0.65 + 0.35 * Math.sin(t / 900 + m.fase);
-        ctx.globalAlpha = m.brillo * titila;
-        ctx.fillStyle = m.r > 2 ? '#f3dfa6' : '#ecd08a';
+        ctx.globalAlpha = Math.min(m.brillo * titila * (claro ? 1.5 : 1), 1);
+        ctx.fillStyle = claro ? (m.r > 2 ? '#b8962f' : '#8f6f17') : m.r > 2 ? '#f3dfa6' : '#ecd08a';
         ctx.beginPath();
         ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
         ctx.fill();
@@ -106,7 +110,7 @@ const Particulas: React.FC<{ className?: string; densidad?: number }> = ({
       alVer.disconnect();
       document.removeEventListener('visibilitychange', arrancar);
     };
-  }, [densidad]);
+  }, [densidad, siempreOscuro]);
 
   return (
     <canvas

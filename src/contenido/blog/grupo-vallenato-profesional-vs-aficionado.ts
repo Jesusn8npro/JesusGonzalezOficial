@@ -42,7 +42,7 @@ export const articulo: Articulo = {
     {
       tipo: 'parrafo',
       contenido: [
-        'Un grupo profesional llega con el formato que prometió: de 6 a 9 músicos, caja y guacharaca afinadas con el acordeón, bajo, guitarra y voces que de verdad cantan. El aficionado improvisa con quien estuvo libre ese día. Esa diferencia se oye desde la primera canción.',
+        'Un grupo profesional llega con el formato que prometió: banda completa, caja y guacharaca afinadas con el acordeón, bajo, guitarra y voces que de verdad cantan. El aficionado improvisa con quien estuvo libre ese día. Esa diferencia se oye desde la primera canción.',
       ],
     },
     { tipo: 'h2', texto: '2. Dirección artística que lee al público' },

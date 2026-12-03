@@ -69,7 +69,7 @@ export const datosPress: DatosPress = {
   },
 
   bioCorta:
-    'Jesús González es acordeonista, director artístico y referente del vallenato profesional en Colombia. Lidera una banda completa de 6 a 9 músicos y ha compartido escenario y tarima con los grandes del género.',
+    'Jesús González es acordeonista, director artístico y referente del vallenato profesional en Colombia. Lidera una producción de concierto con banda completa y ha compartido escenario y tarima con los grandes del género.',
 
   bioLarga: [
     'Con más de 15 años en tarima, Jesús González ha construido una carrera alrededor de una idea simple: el vallenato bien hecho no se improvisa, se dirige. No es un acordeonista más que se contrata por horas — es un director artístico que pone en escena una banda profesional completa, con repertorio curado, dinámica de show y una puesta sonora pensada para el evento.',
@@ -79,7 +79,7 @@ export const datosPress: DatosPress = {
 
   metricas: [
     { valor: '+15', label: 'Años en tarima' },
-    { valor: '6–9', label: 'Músicos en banda' },
+    { valor: '100 %', label: 'Producción propia' },
     { valor: '100%', label: 'Dirección propia' },
     { valor: 'Nacional', label: 'Cobertura' },
   ],
@@ -96,7 +96,7 @@ export const datosPress: DatosPress = {
   formatoBanda: {
     intro:
       'Jesús González no llega solo. Cada presentación se monta con una banda profesional dirigida por él, dimensionada al evento — desde una parranda íntima hasta una gala de gran formato. Esto es lo que sube a tarima:',
-    rango: 'Formato escalable de 6 a 9 músicos',
+    rango: 'Formato escalable según el escenario',
     integrantes: [
       {
         rol: 'Acordeón y dirección',
@@ -180,7 +180,7 @@ export const datosPress: DatosPress = {
       titulo: 'Sonido',
       items: [
         'Sistema de PA dimensionado al venue y número de invitados',
-        'Consola con canales suficientes para banda completa (6–9 músicos)',
+        'Consola con canales suficientes para banda completa',
         'Monitoreo en tarima para acordeón, voces y percusión',
         'Posibilidad de llevar sonido propio cuando el lugar no lo incluye',
       ],
@@ -189,7 +189,7 @@ export const datosPress: DatosPress = {
       titulo: 'Escenario',
       items: [
         'Tarima estable y nivelada acorde al formato contratado',
-        'Espacio escénico suficiente para 6 a 9 músicos',
+        'Espacio escénico suficiente para banda completa',
         'Puntos eléctricos estables cerca de la tarima',
         'Área de camerino / preparación cuando el evento lo permita',
       ],

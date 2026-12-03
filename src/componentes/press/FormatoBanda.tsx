@@ -9,7 +9,7 @@ interface Props {
 }
 
 /**
- * Formato de banda profesional (6–9 músicos) explicado rol por rol.
+ * Formato de banda profesional explicado rol por rol.
  * El argumento central: "no es un grupito más". Server component.
  */
 const FormatoBanda: React.FC<Props> = ({ datos }) => {

@@ -14,6 +14,7 @@ import {
   ArrowRight,
   Check,
 } from 'lucide-react';
+import FondoEscena from '../../../src/componentes/ui/FondoEscena';
 import { OFERTA } from '../../../src/gestion/oferta';
 import { pesos } from '../../../src/gestion/calculos';
 
@@ -134,7 +135,8 @@ export default function Propuesta() {
   const total = OFERTA.paquete.precio;
   return (
     <div className="mx-auto max-w-3xl px-4 pb-20">
-      <header className="py-14">
+      <header className="relative isolate py-14">
+        <FondoEscena siempreOscuro />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/gestion/logo-afo.jpg"

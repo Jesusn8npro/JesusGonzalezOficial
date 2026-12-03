@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, Box, GraduationCap, Music2, Store, Instagram, Youtube } from 'lucide-react';
 import Revelar from '../../componentes/ui/Revelar';
+import FondoEscena from '../../componentes/ui/FondoEscena';
 import { config } from '../../utilidades/configuracion';
 
 // Los proyectos de la marca: todo lo que alguien busca del acordeón
@@ -64,6 +65,7 @@ const claseTarjeta =
 
 const InicioProyectos: React.FC = () => (
     <section id="proyectos" className="scroll-mt-24 border-b border-[color:var(--linea)]">
+        <FondoEscena />
         <div className="mx-auto max-w-6xl px-6 py-24 md:py-28">
             <div className="max-w-2xl">
                 <Revelar as="p" className="kicker mb-5">

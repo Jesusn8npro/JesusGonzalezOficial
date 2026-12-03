@@ -50,7 +50,7 @@ export const articulo: Articulo = {
       items: [
         [
           { fuerte: 'El formato de la banda.' },
-          ' No es lo mismo un formato base que una banda completa de 6 a 9 músicos con caja, guacharaca, bajo, guitarra y voces afinadas.',
+          ' No es lo mismo un formato base que una banda completa de concierto con caja, guacharaca, bajo, guitarra y voces afinadas.',
         ],
         [
           { fuerte: 'La dirección artística.' },
@@ -98,7 +98,7 @@ export const articulo: Articulo = {
     {
       tipo: 'parrafo',
       contenido: [
-        'De seis a nueve músicos para sostener una parranda larga con fuerza. Es el punto dulce para celebraciones grandes: suficiente potencia para llenar el ambiente toda la noche sin que la energía decaiga.',
+        'Banda completa para sostener una parranda larga con fuerza. Es el punto dulce para celebraciones grandes: suficiente potencia para llenar el ambiente toda la noche sin que la energía decaiga.',
       ],
     },
     { tipo: 'h3', texto: 'Formato de gala con producción' },
