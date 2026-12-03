@@ -17,6 +17,8 @@ export interface Agrupacion {
   color: string;
   /** Foto del artista para el sitio público (ruta dentro de /public). */
   foto?: string;
+  /** Foto que se usa si la principal (enlace externo) no carga. */
+  fotoRespaldo?: string;
 }
 
 export interface Musico {

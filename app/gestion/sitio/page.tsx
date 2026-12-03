@@ -261,18 +261,20 @@ export default function SitioPublico() {
   );
 }
 
-/** Foto del artista; si no hay o no carga, queda el fondo con su color. */
+/** Foto del artista: la principal, luego la de respaldo y, si ninguna carga, su color. */
 function FotoArtista({ agrupacion: a }: { agrupacion: Agrupacion }) {
-  const [fallo, setFallo] = useState(false);
-  if (a.foto && !fallo) {
+  const fuentes = [a.foto, a.fotoRespaldo].filter(Boolean) as string[];
+  const [intento, setIntento] = useState(0);
+  if (intento < fuentes.length) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={a.foto}
+        key={fuentes[intento]}
+        src={fuentes[intento]}
         alt={a.nombre}
         loading="lazy"
         referrerPolicy="no-referrer"
-        onError={() => setFallo(true)}
+        onError={() => setIntento(intento + 1)}
         className="aspect-[4/3] w-full object-cover object-top"
       />
     );
