@@ -12,7 +12,9 @@ const Particulas: React.FC<{
   densidad?: number;
   /** Fuerza los colores de fondo oscuro aunque el sitio esté en claro. */
   siempreOscuro?: boolean;
-}> = ({ className = '', densidad = 1, siempreOscuro = false }) => {
+  /** Se queda fijo en la pantalla: el polvo acompaña todo el recorrido de la página. */
+  fijo?: boolean;
+}> = ({ className = '', densidad = 1, siempreOscuro = false, fijo = false }) => {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -116,7 +118,7 @@ const Particulas: React.FC<{
     <canvas
       ref={ref}
       aria-hidden="true"
-      className={`particulas pointer-events-none absolute inset-0 h-full w-full ${className}`}
+      className={`particulas pointer-events-none h-full w-full ${fijo ? 'particulas-fijas fixed inset-0 z-30' : 'absolute inset-0'} ${className}`}
     />
   );
 };

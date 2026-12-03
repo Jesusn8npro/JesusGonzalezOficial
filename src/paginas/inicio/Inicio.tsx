@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUpRight, Users } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import Revelar from '../../componentes/ui/Revelar';
 import TarjetaTilt from '../../componentes/ui/TarjetaTilt';
 import { Contador, ParallaxSuave } from '../../componentes/contrataciones/Movimiento';
@@ -13,6 +13,7 @@ import InicioSecciones from './InicioSecciones';
 const Inicio: React.FC = () => {
     return (
         <div className="pagina-conectada bg-tinta text-hueso">
+            <Particulas fijo densidad={0.45} />
             {/* ===== HERO CINEMATOGRÁFICO ===== */}
             <section className="relative isolate grano overflow-hidden border-b border-[color:var(--linea)]">
                 {/* Fondo: foto de concierto a sangre + velo de tinta */}
@@ -44,12 +45,11 @@ const Inicio: React.FC = () => {
                     className="pointer-events-none absolute inset-0 -z-10 overflow-hidden [mask-image:linear-gradient(180deg,#000_70%,transparent)]"
                 >
                     <div className="haz-escenario" />
-                    <Particulas />
                 </div>
                 <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-24 md:py-32 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
                     <div>
                         <Revelar as="p" className="kicker mb-6">
-                            Artista · Maestro · Creador
+                            Acordeonero · Director musical
                         </Revelar>
                         <Revelar
                             as="h1"
@@ -58,7 +58,7 @@ const Inicio: React.FC = () => {
                         >
                             Jesús González
                             <span className="texto-oro-vivo mt-3 block text-[clamp(1.1rem,2.4vw,1.7rem)] font-normal italic">
-                                El acordeón vallenato, completo
+                                Acordeón vallenato
                             </span>
                         </Revelar>
                         <Revelar
@@ -66,21 +66,8 @@ const Inicio: React.FC = () => {
                             retardo={0.12}
                             className="mt-8 max-w-xl text-[1.05rem] leading-relaxed text-hueso-tenue"
                         >
-                            Más de 15 años en tarima junto a las leyendas del género y la
-                            capacidad de montar un concierto de alto nivel en cualquier
-                            escenario. Además, la Academia Vallenata Online, el simulador
-                            Acordeón 360 y una tienda de acordeones: aquí lo encuentras todo.
-                        </Revelar>
-
-                        <Revelar
-                            retardo={0.16}
-                            className="mt-6 inline-flex items-center gap-3 rounded-[var(--radius-sello)] border border-oro/40 bg-oro/[0.06] px-4 py-3"
-                        >
-                            <Users size={20} strokeWidth={1.7} className="shrink-0 text-oro" aria-hidden="true" />
-                            <p className="text-[0.95rem] leading-snug text-hueso">
-                                <strong className="font-semibold text-oro">Conciertos de alto nivel</strong>
-                                : producción, sonido y banda de tarima grande, bajo la dirección de Jesús González.
-                            </p>
+                            Más de quince años en tarima, al lado de las grandes voces del
+                            vallenato y al frente de su propia agrupación.
                         </Revelar>
 
                         <Revelar
@@ -91,17 +78,17 @@ const Inicio: React.FC = () => {
                                 href="#show"
                                 className="group inline-flex items-center justify-center gap-2 rounded-[var(--radius-sello)] bg-oro px-8 py-4 text-[1.05rem] font-semibold text-tinta transition-colors duration-300 hover:bg-oro-claro"
                             >
-                                Conocer el show
+                                Ver en vivo
                                 <ArrowUpRight
                                     size={18}
                                     className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                                 />
                             </Link>
                             <Link
-                                href="#proyectos"
+                                href="/contrataciones"
                                 className="group inline-flex items-center justify-center gap-2 rounded-[var(--radius-sello)] border border-[color:var(--linea-fuerte)] px-8 py-4 text-[1.05rem] font-semibold text-hueso transition-colors duration-300 hover:border-oro hover:text-oro"
                             >
-                                Ver los proyectos
+                                Contrataciones
                             </Link>
                         </Revelar>
 
@@ -112,8 +99,7 @@ const Inicio: React.FC = () => {
                             {[
                                 { valor: 15, prefijo: '', sufijo: '+', t: 'Años en tarima' },
                                 { valor: 200, prefijo: '', sufijo: '+', t: 'Shows realizados' },
-                                { valor: 100, prefijo: '', sufijo: '%', t: 'Producción propia' },
-                            ].map((s) => (
+                                                            ].map((s) => (
                                 <div key={s.t}>
                                     <Contador
                                         valor={s.valor}
