@@ -153,22 +153,7 @@ export default function SitioPublico() {
                   className="g-tarjeta flex flex-col overflow-hidden rounded-[var(--radius-tarjeta)] border border-[color:var(--linea)] bg-tinta-2"
                 >
                   {/* Aquí va la foto oficial del artista */}
-                  {a.foto ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={a.foto}
-                      alt={a.nombre}
-                      loading="lazy"
-                      className="aspect-[4/3] w-full object-cover object-top"
-                    />
-                  ) : (
-                    <div
-                      className="flex aspect-[4/3] items-center justify-center"
-                      style={{ background: `linear-gradient(140deg, ${a.color}55, #000 75%)` }}
-                    >
-                      <Music2 size={56} strokeWidth={1.2} style={{ color: a.color }} aria-hidden="true" />
-                    </div>
-                  )}
+                  <FotoArtista agrupacion={a} />
                   <div className="flex flex-1 flex-col p-5">
                     <h3 className="font-display text-2xl font-semibold">{a.nombre}</h3>
                     <ul className="mt-3 space-y-1.5 text-sm text-hueso-tenue">
@@ -272,6 +257,32 @@ export default function SitioPublico() {
       </div>
 
       <Solicitud agrupacion={elegida} alCerrar={() => setElegida(null)} />
+    </div>
+  );
+}
+
+/** Foto del artista; si no hay o no carga, queda el fondo con su color. */
+function FotoArtista({ agrupacion: a }: { agrupacion: Agrupacion }) {
+  const [fallo, setFallo] = useState(false);
+  if (a.foto && !fallo) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={a.foto}
+        alt={a.nombre}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        onError={() => setFallo(true)}
+        className="aspect-[4/3] w-full object-cover object-top"
+      />
+    );
+  }
+  return (
+    <div
+      className="flex aspect-[4/3] items-center justify-center"
+      style={{ background: `linear-gradient(140deg, ${a.color}55, #000 75%)` }}
+    >
+      <Music2 size={56} strokeWidth={1.2} style={{ color: a.color }} aria-hidden="true" />
     </div>
   );
 }
