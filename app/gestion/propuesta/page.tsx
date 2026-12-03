@@ -86,12 +86,12 @@ const MODULOS = [
 
 const ROLES = [
   {
-    quien: 'Tú, el dueño',
-    que: 'Eres el único que entra a tus cuentas y a la información que registras: shows, pagos, nóminas y datos de tus integrantes. Tú creas los usuarios de tu equipo y decides qué ve cada uno.',
+    quien: 'Tú y tu equipo',
+    que: 'Ustedes cargan y manejan toda la información, a su ritmo: shows, cotizaciones, pagos, nómina e integrantes. Tienes un tablero donde ves todo y decides quién de tu equipo entra y qué puede ver.',
   },
   {
-    quien: `${OFERTA.presentadoPor}, administración técnica`,
-    que: 'Solo la parte técnica: servidor, dominio, copias de seguridad y el código de la aplicación. No entra a tus cuentas ni a tu información, salvo que tú se lo pidas y le des acceso; ese acceso lo puedes quitar cuando quieras.',
+    quien: `${OFERTA.presentadoPor}`,
+    que: 'Yo me encargo de que la plataforma funcione: el código, el servidor y que todo corra en orden. No cargo shows ni saco nóminas; eso lo hace tu empresa. Tampoco entro a tu información, a menos que tú me lo pidas para revisar algo.',
   },
   {
     quien: 'Road manager (opcional)',
@@ -99,7 +99,7 @@ const ROLES = [
   },
   {
     quien: 'Músicos (opcional, más adelante)',
-    que: 'Cada uno ve sus fechas, lo que se le debe y sus pagos. Se acaban las llamadas preguntando “¿cuánto me falta?”.',
+    que: 'Cada uno ve sus fechas, lo que se le debe y sus pagos.',
   },
 ];
 
@@ -107,7 +107,7 @@ const ENTREGA = [
   'Sitio web público de AFO con el catálogo de artistas, fotos, videos y cotización por artista',
   'Dominio propio de AFO, incluido',
   'Plataforma de administración en el mismo dominio, con usuario y contraseña',
-  'Tu información real cargada: agrupaciones, integrantes con sus cédulas y datos, tarifas y shows',
+  'Todo listo para que cargues tu información a tu ritmo: artistas, integrantes con sus cédulas, tarifas y shows',
   'Sección de artículos y comunicados en tu sitio, preparada para aparecer en Google',
   'Asistente con inteligencia artificial que te ayuda a manejar tu información',
   'Servidor y base de datos independientes, incluidos y a tu nombre, con copia de seguridad diaria',
@@ -171,7 +171,7 @@ const PARA_INICIAR = [
   {
     Icono: FileText,
     titulo: 'Tu información',
-    texto: 'Artistas, integrantes, tarifas, fotos y videos. Con eso se carga la plataforma y se publica el sitio.',
+    texto: 'Artistas, integrantes, tarifas, fotos y videos. La vas subiendo tú mismo, a tu ritmo, desde el panel.',
   },
 ];
 
@@ -230,12 +230,12 @@ export default function Propuesta() {
           Propuesta para {OFERTA.cliente}
         </p>
         <h1 className="mt-3 font-display text-4xl font-semibold leading-tight sm:text-5xl">
-          Tus artistas, tus shows y tu plata, bajo tu control y en tu celular.
+          Una plataforma para manejar AFO desde un solo lugar.
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-hueso-tenue">
-          Una aplicación hecha a tu medida para llevar el calendario, las
-          cotizaciones, los adelantos, la nómina y las cuentas de todas las agrupaciones que
-          manejas.
+          Andrés, te armé una muestra para que la pruebes antes de decidir. Es un sitio web
+          para AFO y, detrás, un panel donde tú llevas los shows, las cotizaciones, los pagos a
+          los músicos y las cuentas de tus artistas.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
           <Link
@@ -404,7 +404,7 @@ export default function Propuesta() {
 
       <Seccion
         titulo="Quién maneja qué"
-        bajada="Tu información la manejas tú. La parte técnica la maneja Jesús González."
+        bajada="Tu empresa maneja la información. Yo me encargo de que la plataforma funcione."
       >
         <div className="space-y-3">
           {ROLES.map((r) => (
@@ -421,7 +421,7 @@ export default function Propuesta() {
           <ShieldCheck size={18} className="mt-0.5 shrink-0 text-oro-claro" />
           Cada cambio en pagos, adelantos y nóminas queda registrado con fecha y usuario. Todo
           queda a tu nombre: servidor propio y base de datos independiente, con copia de seguridad
-          diaria. Si necesitas ayuda con tu información, me das acceso y te acompaño.
+          diaria. La información la cargas y la manejas tú.
         </p>
       </Seccion>
 
@@ -467,14 +467,14 @@ export default function Propuesta() {
           ))}
         </div>
         <p className="mt-4 text-sm text-hueso-tenue">
-          En corto: tu información es tuya y solo tú entras a ella; Jesús González se encarga de
-          la administración técnica y del código, y solo ve tus datos si tú le das acceso.
+          En corto: la información es tuya y la maneja tu empresa. Yo respondo por el código y
+          por que la plataforma funcione.
         </p>
       </Seccion>
 
       <Seccion
         titulo={`Qué recibes en ${OFERTA.paquete.dias} días`}
-        bajada={`La plataforma funcionando con tu información real, ${OFERTA.paquete.dias} días después de arrancar y de recibir tus datos, fotos y videos.`}
+        bajada={`La plataforma funcionando en tu dominio, ${OFERTA.paquete.dias} días después de arrancar.`}
       >
         <ul className="space-y-3">
           {ENTREGA.map((e) => (
@@ -499,7 +499,7 @@ export default function Propuesta() {
       <section id="inversion" className="division-suave scroll-mt-6 py-12">
         <h2 className="font-display text-2xl font-semibold sm:text-3xl">Inversión</h2>
         <div className="mt-6 rounded-[var(--radius-grande)] border border-oro/50 bg-tinta-2 p-6">
-          <p className="text-sm text-hueso-tenue">Sitio web + plataforma de administración, con dominio, servidor y base de datos · pago único</p>
+          <p className="text-sm text-hueso-tenue">Pago único</p>
           {total > 0 ? (
             <p className="mt-1 font-display text-4xl font-semibold tabular-nums">{pesos(total)}</p>
           ) : (
@@ -521,44 +521,34 @@ export default function Propuesta() {
               </li>
             ))}
           </ul>
-          <p className="mt-4 border-t border-[color:var(--linea)] pt-4 text-sm text-hueso-tenue">
-            Entrega en {OFERTA.paquete.dias} días con tu información real. Todo queda operativo y a
-            tu nombre: tú tienes el control.
-          </p>
         </div>
 
-        <h3 className="mt-8 font-semibold">Acompañamiento mensual: elige cómo quieres llevarlo</h3>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          {OFERTA.planes.map((p) => (
-            <div
-              key={p.nombre}
-              className={`rounded-[var(--radius-tarjeta)] border bg-tinta-2 p-5 ${p.destacado ? 'border-oro/60' : 'border-[color:var(--linea)]'}`}
-            >
-              {p.destacado && (
-                <span className="rounded-full bg-oro/15 px-2.5 py-0.5 text-xs font-medium text-oro-claro">
-                  Recomendado
-                </span>
-              )}
-              <h4 className="mt-2 font-semibold">{p.nombre}</h4>
-              {p.precioMes > 0 && (
-                <p className="mt-1 text-2xl font-semibold tabular-nums">
-                  {pesos(p.precioMes)}
-                  <span className="text-sm font-normal text-hueso-tenue"> / mes</span>
-                </p>
-              )}
-              <ul className="mt-3 space-y-1.5 text-sm text-hueso-tenue">
-                {p.incluye.map((i) => (
-                  <li key={i} className="flex gap-2">
-                    <Check size={16} className="mt-0.5 shrink-0 text-oro-claro" /> {i}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-[var(--radius-tarjeta)] border border-[color:var(--linea)] bg-tinta-2 p-5">
+            <h3 className="font-semibold text-oro-claro">Con ese pago queda cubierto</h3>
+            <ul className="mt-3 space-y-2 text-sm text-hueso-tenue">
+              {OFERTA.cubre.map((x) => (
+                <li key={x} className="flex gap-2">
+                  <Check size={16} className="mt-0.5 shrink-0 text-oro-claro" /> {x}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-[var(--radius-tarjeta)] border border-[color:var(--linea)] bg-tinta-2 p-5">
+            <h3 className="font-semibold text-oro-claro">Lo que viene después</h3>
+            <ul className="mt-3 space-y-2 text-sm text-hueso-tenue">
+              {OFERTA.despues.map((x) => (
+                <li key={x} className="flex gap-2">
+                  <span className="text-oro-claro">·</span> {x}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
         <p className="mt-4 text-sm text-hueso-tenue">
-          Funciones nuevas fuera de lo acordado se cotizan aparte. La mensualidad se puede cancelar
-          cuando quieras y tus datos se te entregan completos.
+          El dominio y el servidor los contrato yo con este pago, a nombre de AFO: no tienes que
+          pagarle nada aparte a ningún proveedor para arrancar. Las funciones nuevas que pidas
+          después se cotizan aparte.
         </p>
       </section>
 

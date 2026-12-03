@@ -1,6 +1,5 @@
 // Precios y condiciones que se muestran en /gestion/propuesta.
-// Los precios van en 0 a propósito: mientras estén en 0 la propuesta no
-// muestra cifras. Pon aquí los valores cuando los definas.
+// Si el precio del paquete está en 0, la propuesta no muestra la cifra.
 
 export const OFERTA = {
   cliente: 'AFO · Andrés Farid Ortiz Music S.A.S',
@@ -13,29 +12,17 @@ export const OFERTA = {
   // Paquete inicial: sitio web público + plataforma de administración.
   paquete: { precio: 3_000_000, dias: 5 },
 
-  planes: [
-    {
-      nombre: 'Soporte técnico',
-      precioMes: 0,
-      incluye: [
-        'Administración de tu servidor y tu base de datos',
-        'Copia de seguridad diaria',
-        'Corrección de errores',
-        'Hasta 3 horas de ajustes al mes',
-      ],
-    },
-    {
-      nombre: 'Acompañamiento con tu información (solo si me das acceso)',
-      destacado: false,
-      precioMes: 0,
-      incluye: [
-        'Todo lo del soporte técnico',
-        'Con el acceso que tú me des, cargo shows, cobros y gastos por ti',
-        'Nómina lista para aprobar cada corte',
-        'Cotizaciones enviadas y con seguimiento',
-        'Informe mensual de ingresos, gastos y utilidad',
-      ],
-    },
+  // Qué cubre el pago único y qué se paga después. El «primer año» es una
+  // propuesta: cámbialo si acuerdas otra cosa con el cliente.
+  cubre: [
+    'La construcción del sitio web y del panel',
+    'El dominio de AFO durante el primer año',
+    'El servidor y la base de datos durante el primer año',
+    'La puesta en marcha, los videos explicativos y la capacitación',
+  ],
+  despues: [
+    'Desde el segundo año, la renovación del dominio y del servidor la paga AFO directamente al proveedor.',
+    'Soporte mensual, opcional: yo mantengo la plataforma al día, hago las copias de seguridad y corrijo lo que falle. El valor lo acordamos aparte.',
   ],
 
   pagos: [

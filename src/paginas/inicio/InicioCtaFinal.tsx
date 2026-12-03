@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import Revelar from '../../componentes/ui/Revelar';
 import BotonWhatsapp from '../../componentes/ui/BotonWhatsapp';
-import Particulas from '../../componentes/ui/Particulas';
 import { mensajesWhatsApp } from '../../utilidades/whatsapp';
 
 /**
@@ -22,26 +21,24 @@ const InicioCtaFinal: React.FC = () => (
                     'radial-gradient(55% 60% at 50% 0%, rgba(207,171,87,0.28), transparent 65%)',
             }}
         />
-        <Particulas className="-z-10" densidad={0.7} />
         <div className="mx-auto max-w-3xl px-6 py-28 text-center md:py-36">
             <Revelar as="p" className="kicker mb-6">
-                Hablemos
+                Contrataciones
             </Revelar>
             <Revelar
                 as="h2"
                 retardo={0.05}
                 className="font-display text-[clamp(2.4rem,5.5vw,4rem)] leading-[1.02] text-hueso"
             >
-                Un show, una clase o un acordeón: empieza aquí
+                Para llevar a Jesús González a tu escenario
             </Revelar>
             <Revelar
                 as="p"
                 retardo={0.1}
                 className="mx-auto mt-7 max-w-xl text-[1.05rem] leading-relaxed text-hueso-tenue"
             >
-                Cuéntame qué necesitas y te llevo a lo que buscas, sea el show
-                completo para tu evento, la academia o tu próximo acordeón. Respondo
-                personalmente por WhatsApp.
+                Fechas, conciertos y eventos privados se coordinan directamente con
+                su oficina.
             </Revelar>
             <Revelar
                 retardo={0.16}
@@ -53,13 +50,13 @@ const InicioCtaFinal: React.FC = () => (
                     variante="whatsapp"
                     tamano="lg"
                 >
-                    Escribir por WhatsApp
+                    Escribir a contrataciones
                 </BotonWhatsapp>
                 <Link
-                    href="/contrataciones"
+                    href="/press"
                     className="group inline-flex items-center justify-center gap-2 rounded-[var(--radius-sello)] border border-[color:var(--linea-fuerte)] px-8 py-4 text-[1.05rem] font-semibold text-hueso transition-colors duration-300 hover:border-oro hover:text-oro"
                 >
-                    Ver el show completo
+                    Press kit
                     <ArrowUpRight
                         size={18}
                         className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

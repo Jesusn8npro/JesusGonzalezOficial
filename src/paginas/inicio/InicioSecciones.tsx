@@ -2,10 +2,9 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { Quote, Users } from 'lucide-react';
+import { Quote } from 'lucide-react';
 import Revelar from '../../componentes/ui/Revelar';
 import { MarqueeArtistas, ParallaxSuave } from '../../componentes/contrataciones/Movimiento';
-import FondoEscena from '../../componentes/ui/FondoEscena';
 import InicioCtaFinal from './InicioCtaFinal';
 import InicioShow from './InicioShow';
 import InicioProyectos from './InicioProyectos';
@@ -60,7 +59,6 @@ const TESTIMONIOS = [
 
 const Credibilidad: React.FC = () => (
     <section className="border-b border-[color:var(--linea)]">
-        <FondoEscena inverso />
         <div className="mx-auto max-w-6xl px-6 py-24 md:py-28">
             <div className="max-w-2xl">
                 <Revelar as="p" className="kicker mb-5">
@@ -78,20 +76,8 @@ const Credibilidad: React.FC = () => (
                     retardo={0.1}
                     className="mt-5 text-[1.02rem] leading-relaxed text-hueso-tenue"
                 >
-                    No es una promesa de marketing: es una carrera construida tarima tras
-                    tarima, al lado de los artistas que definieron el género.
-                </Revelar>
-
-                <Revelar
-                    retardo={0.16}
-                    className="mt-7 inline-flex items-center gap-3 rounded-[var(--radius-sello)] border border-oro/40 bg-oro/[0.06] px-4 py-3"
-                >
-                    <Users size={20} strokeWidth={1.7} className="shrink-0 text-oro" aria-hidden="true" />
-                    <p className="text-[0.95rem] leading-snug text-hueso">
-                        Cada presentación es una{' '}
-                        <strong className="font-semibold text-oro">producción de concierto</strong>
-                        : orquesta en tarima, sonido cuidado y dirección artística propia.
-                    </p>
+                    Una carrera hecha tarima tras tarima, al lado de los artistas que
+                    definieron el género.
                 </Revelar>
             </div>
 
@@ -140,7 +126,6 @@ const Credibilidad: React.FC = () => (
 
 const PruebaSocial: React.FC = () => (
     <section className="grano relative overflow-hidden border-b border-[color:var(--linea)]">
-        <FondoEscena inverso />
         <div className="mx-auto grid max-w-6xl gap-14 px-6 py-24 md:py-28 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
             <Revelar variante="lado" className="order-2 lg:order-1">
               <ParallaxSuave intensidad={20}>
