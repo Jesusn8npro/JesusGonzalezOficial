@@ -16,6 +16,7 @@ import {
 } from '../../../src/gestion/calculos';
 import type { CategoriaGasto, Logistica, Show } from '../../../src/gestion/tipos';
 import {
+  Explica,
   Boton,
   Campo,
   Etiqueta,
@@ -75,6 +76,9 @@ export default function PaginaShows() {
       >
         Calendario de shows
       </Titulo>
+      <Explica>
+        Todas las fechas de tus artistas. Toca un show para ver cuánto deja, registrar pagos del cliente, quiénes viajan, el hotel, el transporte y los viáticos.
+      </Explica>
 
       <Tarjeta>
         <div className="mb-3 flex items-center justify-between">

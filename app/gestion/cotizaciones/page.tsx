@@ -6,6 +6,7 @@ import { useGestion } from '../../../src/gestion/almacen';
 import { fechaCorta, hoyIso, pesos, pesosCortos } from '../../../src/gestion/calculos';
 import type { EstadoCotizacion } from '../../../src/gestion/tipos';
 import {
+  Explica,
   Boton,
   Campo,
   Cifra,
@@ -51,6 +52,9 @@ export default function PaginaCotizaciones() {
       >
         Cotizaciones
       </Titulo>
+      <Explica>
+        Aquí llegan las solicitudes de tu sitio web y las que creas tú. Ponles valor, hazles seguimiento y, al aprobarlas, se convierten solas en show.
+      </Explica>
 
       <div className="grid grid-cols-2 gap-3">
         <Cifra etiqueta="Esperando respuesta" valor={String(abiertas.length)} tono="alerta" />

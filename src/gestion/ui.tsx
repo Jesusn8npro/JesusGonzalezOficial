@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { X } from 'lucide-react';
+import { Lightbulb, X } from 'lucide-react';
 
 // Piezas de interfaz compartidas por las pantallas de /gestion.
 // Pensadas para el pulgar: objetivos táctiles de 44 px o más.
@@ -206,6 +206,16 @@ export function Vacio({ children }: { children: React.ReactNode }) {
   return (
     <p className="rounded-[var(--radius-tarjeta)] border border-dashed border-[color:var(--linea)] p-6 text-center text-sm text-hueso-tenue">
       {children}
+    </p>
+  );
+}
+
+/** Una frase que dice qué es la pantalla y cómo se usa. */
+export function Explica({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="flex items-start gap-2.5 rounded-[var(--radius-tarjeta)] border border-[color:var(--linea)] bg-oro/[0.06] p-3.5 text-sm text-hueso-tenue">
+      <Lightbulb size={18} className="mt-0.5 shrink-0 text-oro-claro" aria-hidden="true" />
+      <span>{children}</span>
     </p>
   );
 }

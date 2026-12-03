@@ -6,6 +6,7 @@ import { useGestion } from '../../../src/gestion/almacen';
 import { cuentaMusico, fechaCorta, hoyIso, pesos, pesosCortos } from '../../../src/gestion/calculos';
 import type { Musico } from '../../../src/gestion/tipos';
 import {
+  Explica,
   Boton,
   Campo,
   Cifra,
@@ -44,6 +45,9 @@ export default function PaginaNomina() {
       >
         Nómina y adelantos
       </Titulo>
+      <Explica>
+        Lo que le debes a cada integrante por los shows ya hechos, con los adelantos descontados. Toca «Pagar» para dejar el pago registrado.
+      </Explica>
 
       <div className="grid grid-cols-2 gap-3">
         <Cifra etiqueta="Total por pagar" valor={pesosCortos(totalNeto)} tono="alerta" />
