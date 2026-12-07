@@ -530,7 +530,7 @@ export default function Propuesta() {
 
         <div className="mt-4 rounded-[var(--radius-grande)] border border-[color:var(--linea-fuerte)] bg-tinta-2 p-6">
           <p className="text-sm font-semibold uppercase tracking-wide text-oro-claro">
-            Soporte mensual · opcional
+            Mensualidad · mantenimiento y mejora continua
           </p>
           <ul className="mt-4 grid gap-x-6 gap-y-2.5 text-sm text-hueso sm:grid-cols-2">
             {OFERTA.soporte.incluye.map((x) => (
@@ -541,7 +541,8 @@ export default function Propuesta() {
           </ul>
           <p className="mt-5 border-t border-[color:var(--linea)] pt-4 text-sm text-hueso-tenue">
             <span className="font-semibold text-hueso">{pesos(OFERTA.soporte.precioMes)}</span> al
-            mes. Lo tomas o lo dejas cuando quieras.
+            mes, pagados mes a mes. Una plataforma viva siempre necesita mejoras, contenido nuevo
+            y más páginas; eso es lo que cubre esta mensualidad.
           </p>
         </div>
 

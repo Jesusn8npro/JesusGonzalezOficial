@@ -33,7 +33,7 @@ export const OFERTA = {
     'Videos explicativos y capacitación para ti y tu equipo',
   ],
 
-  // Soporte mensual, opcional.
+  // Mensualidad: mantenimiento y mejora continua de la plataforma.
   soporte: {
     precioMes: 190_000,
     incluye: [
@@ -41,6 +41,8 @@ export const OFERTA = {
       'Mejoras de velocidad',
       'Revisiones periódicas para que todo funcione bien',
       'Mejoras pequeñas de diseño',
+      'Subida de contenido nuevo al sitio',
+      'Páginas nuevas cuando el sitio las necesite',
       'Copia de seguridad diaria de tu información',
       'Corrección de fallas',
     ],
