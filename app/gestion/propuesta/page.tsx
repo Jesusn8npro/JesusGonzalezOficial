@@ -9,6 +9,8 @@ import {
   Server,
   HandCoins,
   Wallet,
+  Clock,
+  ListChecks,
   PieChart,
   Users,
   ShieldCheck,
@@ -194,6 +196,34 @@ const PROPIEDAD = [
   },
 ];
 
+const GANANCIAS = [
+  {
+    Icono: Clock,
+    titulo: 'Tiempo',
+    texto: 'La nómina, las liquidaciones y la agenda se arman solas. Lo que hoy te toma una tarde de cuentas queda en un par de toques.',
+  },
+  {
+    Icono: Wallet,
+    titulo: 'Plata',
+    texto: 'Ningún adelanto se queda sin descontar y ningún saldo de cliente se queda sin cobrar. Lo que se te escapaba por olvido deja de escaparse.',
+  },
+  {
+    Icono: ListChecks,
+    titulo: 'Orden',
+    texto: 'Shows, cotizaciones, viajes, integrantes y pagos en un solo lugar, no repartidos entre cuadernos y chats.',
+  },
+  {
+    Icono: PieChart,
+    titulo: 'Finanzas claras',
+    texto: 'Ves cuánto entró, cuánto salió y cuánto te quedó de cada show y de cada artista, sin esperar a que alguien te haga la cuenta.',
+  },
+  {
+    Icono: ShieldCheck,
+    titulo: 'Control',
+    texto: 'Sabes qué está pendiente, quién hizo cada cambio y qué viene esta semana. Decides con la información al frente.',
+  },
+];
+
 function Seccion({
   titulo,
   bajada,
@@ -226,6 +256,9 @@ export default function Propuesta() {
           height={597}
           className="mb-8 h-28 w-auto"
         />
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-hueso-tenue">
+          Paso 3 de 3 · Ya viste el panel y el sitio web
+        </p>
         <p className="text-sm uppercase tracking-widest text-oro-claro">
           Propuesta para {OFERTA.cliente}
         </p>
@@ -494,6 +527,24 @@ export default function Propuesta() {
         <p className="mt-3 text-sm text-hueso-tenue">
           Estas mejoras no van en el paquete inicial; se cotizan cuando las quieras.
         </p>
+      </Seccion>
+
+      <Seccion
+        titulo="Lo que ganas con esta inversión"
+        bajada="Más que una página y un programa: es dejar de perder tiempo y plata en lo que hoy se hace a mano."
+      >
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {GANANCIAS.map(({ Icono, titulo, texto }) => (
+            <div
+              key={titulo}
+              className="g-tarjeta rounded-[var(--radius-tarjeta)] border border-[color:var(--linea)] bg-tinta-2 p-5"
+            >
+              <Icono size={22} className="text-oro-claro" />
+              <h3 className="mt-3 font-display text-lg font-semibold">{titulo}</h3>
+              <p className="mt-1 text-sm text-hueso-tenue">{texto}</p>
+            </div>
+          ))}
+        </div>
       </Seccion>
 
       <section id="inversion" className="division-suave scroll-mt-6 py-12">

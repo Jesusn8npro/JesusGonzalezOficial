@@ -58,17 +58,18 @@ export default function PanelGestion() {
   return (
     <div className="flex flex-col gap-6 lg:grid lg:grid-cols-2 lg:items-start lg:gap-8">
       <section className="lg:col-span-2 rounded-[var(--radius-tarjeta)] border border-oro/50 bg-oro/10 p-4 text-sm">
-        <p className="font-semibold text-oro-claro">Esta es una muestra para que la pruebes</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-oro-claro">Paso 1 de 3</p>
+        <p className="mt-1 font-semibold text-hueso">Este es tu panel. Pruébalo sin miedo.</p>
         <p className="mt-1 text-hueso-tenue">
-          Los datos son de ejemplo: crea shows, registra adelantos y paga nóminas sin miedo. La
-          versión real funciona con tu información, conectada a una base de datos privada, y tú
-          tienes el control de todo.
+          Los datos son de ejemplo: crea shows, registra adelantos y paga nóminas. La versión real
+          funciona con tu información, en una base de datos privada, y tú tienes el control de
+          todo.
         </p>
-        <Link href="/gestion/propuesta" className="mt-2 inline-flex items-center gap-1 font-semibold text-oro-claro">
-          Ver qué incluye y cuándo se entrega <ArrowRight size={14} />
-        </Link>
-        <Link href="/gestion/sitio" className="mt-2 flex items-center gap-1 font-semibold text-oro-claro">
-          Ver el sitio web público de AFO <ArrowRight size={14} />
+        <Link
+          href="/gestion/sitio"
+          className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg bg-oro px-4 font-semibold text-tinta hover:bg-oro-claro"
+        >
+          Paso 2: ver tu sitio web <ArrowRight size={16} />
         </Link>
       </section>
 
