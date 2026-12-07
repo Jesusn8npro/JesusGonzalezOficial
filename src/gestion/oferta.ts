@@ -15,15 +15,28 @@ export const OFERTA = {
   // Qué cubre el pago único y qué se paga después. El «primer año» es una
   // propuesta: cámbialo si acuerdas otra cosa con el cliente.
   cubre: [
-    'La construcción del sitio web y del panel',
+    'Tu sitio web con el catálogo de artistas, la agenda y las noticias',
+    'Tu panel para manejar shows, cotizaciones, pagos a músicos y cuentas',
     'El dominio de AFO durante el primer año',
-    'El servidor y la base de datos durante el primer año',
-    'La puesta en marcha, los videos explicativos y la capacitación',
+    'El servidor y la base de datos durante el primer año, a tu nombre',
+    'Las cotizaciones del sitio te llegan directo al panel',
+    'Avisos de lo importante y asistente que revisa tu información',
+    'Videos explicativos y capacitación para ti y tu equipo',
   ],
-  despues: [
+
+  // Soporte mensual, opcional.
+  soporte: {
+    precioMes: 350_000,
+    incluye: [
+      'La plataforma siempre al día y funcionando',
+      'Copia de seguridad diaria de tu información',
+      'Si algo falla, lo corrijo sin costo adicional',
+      'Ajustes pequeños cuando los necesites',
+      'Me escribes por WhatsApp y te respondo yo',
+    ],
+  },
+  despues:
     'Desde el segundo año, la renovación del dominio y del servidor la paga AFO directamente al proveedor.',
-    'Soporte mensual, opcional: yo mantengo la plataforma al día, hago las copias de seguridad y corrijo lo que falle. El valor lo acordamos aparte.',
-  ],
 
   pagos: [
     { porcentaje: 50, momento: 'para arrancar' },
