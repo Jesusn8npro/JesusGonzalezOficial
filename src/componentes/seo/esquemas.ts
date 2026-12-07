@@ -35,7 +35,7 @@ export function musicGroupSchema() {
     image: IMG_PRINCIPAL,
     logo: LOGO,
     description:
-      'Acordeonista y maestro del vallenato en Colombia. Espectáculos en vivo para bodas, eventos corporativos, parrandas y galas.',
+      'Acordeonero y director musical vallenato de Colombia. Conciertos y presentaciones en vivo con su agrupación.',
     sameAs: REDES,
   };
 }
@@ -54,7 +54,7 @@ export function localBusinessSchema() {
     email: config.email,
     priceRange: '$$$',
     description:
-      'Contratación de Jesús González, acordeonista vallenato profesional, para bodas, eventos corporativos, parrandas y galas en las principales ciudades de Colombia.',
+      'Contratación del acordeonero Jesús González y su agrupación para conciertos, ferias, galas y eventos privados en Colombia.',
     address: {
       '@type': 'PostalAddress',
       addressCountry: 'CO',
@@ -122,7 +122,7 @@ export function reviewsSchema(testimonios: Testimonio[]) {
     name: 'Show de vallenato en vivo con Jesús González',
     image: IMG_PRINCIPAL,
     description:
-      'Espectáculo de acordeón vallenato profesional para bodas, eventos corporativos y celebraciones privadas en Colombia.',
+      'Concierto de vallenato de Jesús González y su agrupación, para ferias, galas y eventos privados en Colombia.',
     brand: { '@type': 'Brand', name: 'Jesús González' },
     aggregateRating: {
       '@type': 'AggregateRating',

@@ -3,15 +3,15 @@ import Inicio from '../src/paginas/inicio/Inicio';
 
 export const metadata: Metadata = {
   title:
-    'Jesús González | Acordeonista Vallenato para Bodas y Eventos en Colombia',
+    'Jesús González | Acordeonero vallenato · Sitio oficial',
   description:
-    'Acordeonista vallenato profesional para bodas, eventos corporativos, parrandas y galas en Colombia. Shows en vivo de nivel. Cotiza tu fecha por WhatsApp hoy.',
+    'Sitio oficial de Jesús González, acordeonero y director musical. Su música, sus conciertos, su agenda y las contrataciones de su agrupación.',
   alternates: { canonical: '/' },
   openGraph: {
     title:
-      'Jesús González | Acordeonista Vallenato para Bodas y Eventos en Colombia',
+      'Jesús González | Acordeonero vallenato · Sitio oficial',
     description:
-      'Shows de vallenato en vivo para bodas, eventos corporativos y parrandas en Colombia. Cotiza por WhatsApp.',
+      'Sitio oficial del acordeonero Jesús González: conciertos, videos, agenda y contrataciones.',
     url: '/',
     images: ['/Imagenes/Jesus Gonzalez en concierto.jpg'],
   },

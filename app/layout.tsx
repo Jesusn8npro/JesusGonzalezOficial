@@ -38,17 +38,18 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITIO),
   title: {
     default:
-      'Jesús González | Acordeonista Vallenato para Bodas y Eventos en Colombia',
+      'Jesús González | Acordeonero vallenato · Sitio oficial',
     template: '%s | Jesús González',
   },
   description:
-    'Jesús González, acordeonista vallenato profesional en Colombia. Shows en vivo para bodas, eventos corporativos, parrandas y galas en Bogotá, Medellín, Cali, Barranquilla y Cartagena. Cotiza por WhatsApp.',
+    'Sitio oficial de Jesús González, acordeonero y director musical. Conciertos, videos, agenda y contrataciones del artista y su agrupación.',
   keywords: [
     'acordeonista vallenato',
-    'vallenato para bodas',
+    'Jesús González acordeonero',
+    'concierto vallenato',
     'parranda vallenata',
     'show de vallenato',
-    'vallenato eventos corporativos',
+    'agrupación vallenata',
     'contratar acordeonista Colombia',
     'Jesús González acordeonista',
   ],
@@ -61,9 +62,9 @@ export const metadata: Metadata = {
     url: SITIO,
     siteName: 'Jesús González',
     title:
-      'Jesús González | Acordeonista Vallenato para Bodas y Eventos en Colombia',
+      'Jesús González | Acordeonero vallenato · Sitio oficial',
     description:
-      'Shows de vallenato en vivo para bodas, eventos corporativos, parrandas y galas en las principales ciudades de Colombia. Cotiza tu fecha por WhatsApp.',
+      'Sitio oficial del acordeonero y director musical Jesús González: conciertos, videos, agenda y contrataciones.',
     images: [
       {
         url: OG_IMAGEN,
@@ -76,9 +77,9 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title:
-      'Jesús González | Acordeonista Vallenato para Bodas y Eventos en Colombia',
+      'Jesús González | Acordeonero vallenato · Sitio oficial',
     description:
-      'Shows de vallenato en vivo para bodas, eventos corporativos y parrandas en Colombia. Cotiza por WhatsApp.',
+      'Sitio oficial del acordeonero Jesús González: conciertos, videos, agenda y contrataciones.',
     images: [OG_IMAGEN],
   },
   robots: {
