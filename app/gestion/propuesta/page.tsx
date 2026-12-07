@@ -498,34 +498,31 @@ export default function Propuesta() {
 
       <section id="inversion" className="division-suave scroll-mt-6 py-12">
         <h2 className="font-display text-2xl font-semibold sm:text-3xl">Inversión</h2>
-        <div className="mt-6 rounded-[var(--radius-grande)] border border-oro/50 bg-tinta-2 p-6">
-          <p className="text-sm text-hueso-tenue">Pago único</p>
-          {total > 0 ? (
-            <p className="mt-1 font-display text-4xl font-semibold tabular-nums">{pesos(total)}</p>
-          ) : (
-            <p className="mt-1 font-display text-2xl font-semibold">
-              El valor te lo presento personalmente
+        <p className="mt-2 max-w-2xl text-hueso-tenue">
+          Un solo pago para tenerlo todo funcionando, dividido en dos. Sin costos escondidos.
+        </p>
+
+        <div className="mt-6 grid gap-4 lg:grid-cols-[1.25fr_1fr]">
+          <div className="rounded-[var(--radius-grande)] border border-oro/50 bg-tinta-2 p-6">
+            <p className="text-sm font-semibold uppercase tracking-wide text-oro-claro">
+              Todo incluido · pago único
             </p>
-          )}
-          <ul className="mt-4 space-y-1.5 text-sm text-hueso-tenue">
-            {OFERTA.pagos.map((p) => (
-              <li key={p.momento} className="flex justify-between gap-3">
-                <span>
-                  {p.porcentaje} % {p.momento}
-                </span>
-                {total > 0 && (
+            <p className="mt-2 font-display text-4xl font-semibold tabular-nums">{pesos(total)}</p>
+            <ul className="mt-3 space-y-1.5 text-sm text-hueso-tenue">
+              {OFERTA.pagos.map((p) => (
+                <li key={p.momento} className="flex justify-between gap-3">
+                  <span>
+                    {p.porcentaje} % {p.momento}
+                  </span>
                   <span className="tabular-nums text-hueso">
                     {pesos((total * p.porcentaje) / 100)}
                   </span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-[var(--radius-tarjeta)] border border-[color:var(--linea)] bg-tinta-2 p-5">
-            <h3 className="font-semibold text-oro-claro">Con ese pago queda cubierto</h3>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 border-t border-[color:var(--linea)] pt-4 text-sm font-semibold">
+              Lo que recibes
+            </p>
             <ul className="mt-3 space-y-2 text-sm text-hueso-tenue">
               {OFERTA.cubre.map((x) => (
                 <li key={x} className="flex gap-2">
@@ -534,21 +531,36 @@ export default function Propuesta() {
               ))}
             </ul>
           </div>
-          <div className="rounded-[var(--radius-tarjeta)] border border-[color:var(--linea)] bg-tinta-2 p-5">
-            <h3 className="font-semibold text-oro-claro">Lo que viene después</h3>
+
+          <div className="rounded-[var(--radius-grande)] border border-[color:var(--linea-fuerte)] bg-tinta-2 p-6">
+            <p className="text-sm font-semibold uppercase tracking-wide text-oro-claro">
+              Soporte mensual · opcional
+            </p>
+            <p className="mt-2 font-display text-4xl font-semibold tabular-nums">
+              {pesos(OFERTA.soporte.precioMes)}
+              <span className="font-sans text-base font-normal text-hueso-tenue"> / mes</span>
+            </p>
+            <p className="mt-1 text-sm text-hueso-tenue">
+              Menos de {pesos(Math.ceil(OFERTA.soporte.precioMes / 30 / 1000) * 1000)} al día. Lo
+              tomas o lo dejas cuando quieras.
+            </p>
+            <p className="mt-5 border-t border-[color:var(--linea)] pt-4 text-sm font-semibold">
+              Lo que incluye
+            </p>
             <ul className="mt-3 space-y-2 text-sm text-hueso-tenue">
-              {OFERTA.despues.map((x) => (
+              {OFERTA.soporte.incluye.map((x) => (
                 <li key={x} className="flex gap-2">
-                  <span className="text-oro-claro">·</span> {x}
+                  <Check size={16} className="mt-0.5 shrink-0 text-oro-claro" /> {x}
                 </li>
               ))}
             </ul>
           </div>
         </div>
+
         <p className="mt-4 text-sm text-hueso-tenue">
-          El dominio y el servidor los contrato yo con este pago, a nombre de AFO: no tienes que
-          pagarle nada aparte a ningún proveedor para arrancar. Las funciones nuevas que pidas
-          después se cotizan aparte.
+          El dominio y el servidor los contrato yo con el pago único, a nombre de AFO: para
+          arrancar no tienes que pagarle nada aparte a ningún proveedor. {OFERTA.despues} Las
+          funciones nuevas que pidas después se cotizan aparte.
         </p>
       </section>
 
