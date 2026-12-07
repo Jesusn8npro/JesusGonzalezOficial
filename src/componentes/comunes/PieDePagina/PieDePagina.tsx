@@ -74,8 +74,8 @@ const PieDePagina: React.FC = () => {
                             </div>
                         </div>
                         <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-hueso-tenue">
-                            Más de 15 años llevando el acordeón vallenato a bodas, eventos
-                            corporativos y celebraciones inolvidables en toda Colombia.
+                            Acordeonero y director musical. Más de quince años en tarima,
+                            en Colombia y fuera de ella.
                         </p>
                         <a
                             href="https://wa.me/573222312413?text=Hola%2C%20quiero%20contratar%20a%20Jes%C3%BAs%20Gonz%C3%A1lez%20para%20mi%20evento"

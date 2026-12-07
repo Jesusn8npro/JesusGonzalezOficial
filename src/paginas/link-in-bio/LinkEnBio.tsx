@@ -22,8 +22,8 @@ interface Seccion {
 }
 
 const CTA_CONTRATACIONES = {
-    titulo: 'Contrata tu show en vivo',
-    sub: 'Serenatas · Parrandas · Bodas · Eventos',
+    titulo: 'Contrataciones',
+    sub: 'Conciertos · Ferias · Galas · Eventos privados',
     href: 'https://wa.me/573222312413?text=Hola%20quiero%20contratar%20a%20Jesús%20González',
 };
 

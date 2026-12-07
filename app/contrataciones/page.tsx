@@ -9,14 +9,14 @@ import {
 } from '../../src/componentes/seo/esquemas';
 
 export const metadata: Metadata = {
-  title: 'Contratar Show de Vallenato | Paquetes y Cotización',
+  title: 'Contrataciones | Conciertos y presentaciones',
   description:
-    'Contrata el show de vallenato de Jesús González: parranda premium, formato semicompleto VIP o gala. Cotización personalizada según tu evento. Escríbeme por WhatsApp.',
+    'Contrataciones de Jesús González y su agrupación: conciertos, ferias, galas y eventos privados en Colombia.',
   alternates: { canonical: '/contrataciones' },
   openGraph: {
-    title: 'Contratar Show de Vallenato | Jesús González',
+    title: 'Contrataciones | Jesús González',
     description:
-      'Tres formatos de show de vallenato en vivo para bodas, eventos corporativos y galas en Colombia. Cotización personalizada por WhatsApp.',
+      'Jesús González y su agrupación para conciertos, ferias, galas y eventos privados en Colombia.',
     url: '/contrataciones',
     images: ['/Imagenes/Jesus-Gonzalez-Vallenato-Exclusivo.jpg'],
   },
@@ -25,19 +25,19 @@ export const metadata: Metadata = {
 // Paquetes reales (espejo de src/componentes/contrataciones/Servicios.tsx).
 const PAQUETES = [
   {
-    nombre: 'Parranda Vallenata Premium',
+    nombre: 'Parranda vallenata',
     descripcion:
-      '6 músicos liderados por Jesús González, sonido incluido. Para reuniones privadas y celebraciones íntimas con vallenato de cerca.',
+      'Jesús González y su agrupación en formato íntimo, con sonido incluido, para reuniones privadas.',
   },
   {
-    nombre: 'Show Semicompleto VIP',
+    nombre: 'Show para bodas y empresas',
     descripcion:
-      '8 músicos más asistente. El formato más solicitado para bodas y eventos corporativos, con puesta en escena ampliada.',
+      'La agrupación ampliada, para bodas y eventos corporativos.',
   },
   {
-    nombre: 'Show Completo de Gala',
+    nombre: 'Concierto',
     descripcion:
-      'Producción ampliada a medida según venue y logística. Puesta en escena completa para galas y eventos masivos.',
+      'La agrupación completa y la producción a la medida del escenario, para ferias, fiestas patronales, galas y eventos masivos.',
   },
 ];
 
@@ -88,7 +88,7 @@ const FAQ: QA[] = [
   {
     pregunta: '¿Qué incluye cada formato de show?',
     respuesta:
-      'La Parranda Premium son 6 músicos con sonido incluido para eventos íntimos. El Show Semicompleto VIP son 8 músicos más asistente, ideal para bodas y corporativos. El Show Completo de Gala es producción ampliada a medida para galas y eventos masivos.',
+      'Hay tres formatos: parranda vallenata en formato íntimo con sonido incluido; show para bodas y empresas con la agrupación ampliada; y concierto, con la agrupación completa y producción a la medida para ferias, galas y eventos masivos.',
   },
   {
     pregunta: '¿Con cuánta anticipación debo reservar?',
