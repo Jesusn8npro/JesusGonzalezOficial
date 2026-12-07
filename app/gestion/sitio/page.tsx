@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
+  ArrowRight,
   Bus,
   CalendarCheck,
   CheckCircle2,
@@ -61,10 +62,13 @@ export default function SitioPublico() {
 
   return (
     <div>
-      <p className="border-b border-[color:var(--linea)] py-2 text-center text-xs text-hueso-tenue">
-        Muestra del sitio web público.{' '}
+      <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-b border-[color:var(--linea)] px-4 py-2 text-center text-xs text-hueso-tenue">
+        <span>Paso 2 de 3 · Así se vería tu sitio web</span>
         <Link href="/gestion" className="font-semibold text-oro-claro">
-          <ArrowLeft size={12} className="inline" /> Ir al administrador
+          <ArrowLeft size={12} className="inline" /> Volver al panel
+        </Link>
+        <Link href="/gestion/propuesta" className="font-semibold text-oro-claro">
+          Paso 3: ver la propuesta <ArrowRight size={12} className="inline" />
         </Link>
       </p>
 
@@ -249,6 +253,16 @@ export default function SitioPublico() {
             ))}
           </ol>
         </section>
+
+        <div className="division-suave py-10 text-center">
+          <p className="text-sm text-hueso-tenue">Ya viste el panel y el sitio web.</p>
+          <Link
+            href="/gestion/propuesta"
+            className="mt-3 inline-flex min-h-12 items-center gap-2 rounded-lg bg-oro px-6 font-semibold text-tinta hover:bg-oro-claro"
+          >
+            Paso 3: ver la propuesta <ArrowRight size={18} />
+          </Link>
+        </div>
 
         <footer className="division-suave pt-8 text-center text-sm text-hueso-tenue">
           <p className="font-display text-lg text-hueso">AFO · Andrés Farid Ortiz Music S.A.S</p>
